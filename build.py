@@ -3,7 +3,7 @@
 使い方:  python build.py            → dist/ に4ファイルを作る
          python build.py --release  → templates/ を作り直した内容で上書きする
 """
-import os, re, sys
+import os, re, sys, zipfile
 import openpyxl
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -17,6 +17,14 @@ TARGETS = [  # ファイル名, 英語版か, サンプル入りか
     ("Group_Task_Tracker.xlsx", True, False),
     ("Group_Task_Tracker_Sample.xlsx", True, True),
 ]
+
+
+def check_colors(path):
+    """条件付き書式の塗り色がExcelで表示される書き方（bgColor）になっているか確かめる。"""
+    dxfs = re.search("<dxfs.*?</dxfs>", zipfile.ZipFile(path).read("xl/styles.xml").decode("utf-8"), re.S)[0]
+    bad = [f for f in re.findall("<fill>.*?</fill>", dxfs, re.S) if "<bgColor rgb=" not in f]
+    if bad:
+        sys.exit(f"{os.path.basename(path)}: Excelで表示されない塗り色があります: {bad[:3]}")
 
 
 def main():
@@ -33,6 +41,7 @@ def main():
                     if isinstance(c.value, str) and JA.search(c.value)]
             if left:
                 sys.exit(f"英語版に日本語が残っています。translations_en.json に訳を追加してください: {left[:10]}")
+        check_colors(path)
         print("作成:", os.path.relpath(path, ROOT))
 
 

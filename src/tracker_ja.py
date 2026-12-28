@@ -12,7 +12,7 @@ from openpyxl.utils import get_column_letter as L, column_index_from_string as c
 from datetime import date as D
 FN="Meiryo UI"
 def f(**k): k.setdefault('size',10); return Font(name=FN,**k)
-def fill(c): return PatternFill('solid',fgColor=c)
+def fill(c): return PatternFill('solid',fgColor=c,bgColor=c)   # Excelの条件付き書式はbgColorを塗り色に使うため、両方に指定する
 NAVY,TEAL,SL,GREY,INP='1F3A5F','2E6F6A','667085','F2F4F7','FFF9E5'
 th=Side(style='thin',color='D0D5DD'); BD=Border(left=th,right=th,top=th,bottom=th)
 C=Alignment(horizontal='center',vertical='center',wrap_text=True)
@@ -76,7 +76,7 @@ T.merge_cells('G1:H1'); lg('G1','自動（入力しない）','DDE1E7','475467')
 def band(a,b,v,col): T.merge_cells(f'{a}3:{b}3'); put(T,a+'3',v,f(bold=True,color='FFFFFF'),C,col)
 band('A','I','① 登録するときに入力する',NAVY); band('J','Q','② 進捗に応じて入力する',TEAL); band('R','Y','入力しない（自動計算）',SL)
 HD=[('業務No.',9),('依頼者\n（任意）',14),('担当者\n（必須）',14),('業務内容\n（必須）',36),('業務種別\n（必須）',16),('優先度\n（任意・空欄＝中）',18),('サイズ\n（任意・空欄＝M）',18),('依頼日\n（必須）',12),('完了期日（当初）\n（必須）',16),
-('調整後の期限\n（変更時のみ）',14),('ステータス\n（着手・中止したとき）',21),('完了日\n（完了時に必須）',15),('初回確認\n（完了時に必須）',15),('次アクション\n（着手したら）',34),('次アクション期日\n（着手したら）',17),('遅れ・差戻しの原因\n（該当時に必須）',30),('メモ\n（任意）',28),
+('調整後の期限\n（変更時のみ）',17),('ステータス\n（着手・中止したとき）',21),('完了日\n（完了時に必須）',15),('初回確認\n（完了時に必須）',15),('次アクション\n（着手したら）',34),('次アクション期日\n（着手したら）',17),('遅れ・差戻しの原因\n（該当時に必須）',30),('メモ\n（任意）',28),
 ('有効期限',12),('残日数',8),('アラート',19),('OTD',7),('FCA',7),('FTR',7),('並び順',9),('ステータス\n（自動判定）',15),('残り作業',9),('今週',9),('来週',9),('2週後',9),('3週後',9),('種別キー',9),('担当キー',9),('報告用',9)]
 for i,(h,w) in enumerate(HD):
     c=L(i+1); T.column_dimensions[c].width=w
@@ -546,7 +546,7 @@ for a,b,t,x,co in [('A','B','未完了','='+two('',s),NAVY),('C','C','今月の 
 V.row_dimensions[4].height=20; V.row_dimensions[5].height=36; V.row_dimensions[6].height=20
 N=60; last=8+N-1; cnt=f'COUNT({r("X")})'
 note(V,'A6',f'=IF({cnt}>{N},"表示は期限の早い{N}件までです。残り"&({cnt}-{N})&"件は業務台帳で確認してください。","未完了と入力要確認の業務を、期限の早い順（同日なら優先度順）に表示。更新は右端の「開く」から台帳で行います。")')
-VH=[('#',5,None),('業務No.',10,'A'),('業務内容',38,'D'),('担当者',13,'C'),('優先度',8,'F'),('期限',10,'R'),('残日数',8,'S'),('ステータス',13,'Y'),('アラート',19,'T'),('次アクション',38,'N'),('次アクション\n期日',12,'O'),('業務種別',14,'E'),('依頼者',12,'B'),('台帳',8,None)]
+VH=[('#',5,None),('業務No.',10,'A'),('業務内容',38,'D'),('担当者',13,'C'),('優先度',8,'F'),('期限',10,'R'),('残日数',8,'S'),('ステータス',13,'Y'),('アラート',19,'T'),('次アクション',38,'N'),('次アクション\n期日',17,'O'),('業務種別',14,'E'),('依頼者',12,'B'),('台帳',8,None)]
 for i,(h,w,_) in enumerate(VH): head(V,f'{L(i+1)}7',h); V.column_dimensions[L(i+1)].width=w
 V.row_dimensions[7].height=32
 for i in range(8,last+1):
@@ -608,4 +608,17 @@ for row in S.iter_rows():
         if c.fill.fgColor.rgb=='00'+INP: c.protection=U
 for w in wb:
     w.protection.sheet=True; w.protection.formatCells=True; w.protection.formatColumns=False; w.protection.formatRows=False; w.protection.autoFilter=False
+# Web版Excelは文字の幅が広いので、見出しが切れないよう行の高さを確保する
+import math
+for w in wb:
+    mc={str(m).split(':')[0]:m for m in w.merged_cells.ranges}
+    for row in w.iter_rows(min_row=1,max_row=60,max_col=80):
+        for c in row:
+            if not(isinstance(c.value,str) and not c.value.startswith('=') and c.font.bold and c.alignment.horizontal=='center' and c.alignment.wrap_text): continue
+            m=mc.get(c.coordinate)
+            if m and m.min_row!=m.max_row: continue
+            W=sum(w.column_dimensions[L(x)].width or 8.4 for x in (range(m.min_col,m.max_col+1) if m else [c.column]))-.5
+            n=sum(max(1,math.ceil(sum(2.35 if ord(ch)>255 else 1.2 for ch in ln)*c.font.sz/10/W)) for ln in c.value.split(chr(10)))
+            h=n*c.font.sz*1.45+4
+            if h>(w.row_dimensions[c.row].height or 15)+2.5: w.row_dimensions[c.row].height=h
 wb.save(os.environ['TRACKER_OUT'])
