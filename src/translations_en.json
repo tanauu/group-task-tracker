@@ -1418,5 +1418,97 @@
  [
   "完了日と初回確認（OK／差戻し）を入力する。完了日を入れると自動でCompletedになる（ステータスの変更は不要）",
   "Enter the done date and first review (OK / Rework). The done date marks the task as Completed (no need to change Status)"
+ ],
+ [
+  "黄色は必ず入力、青は状況に応じて入力、白は任意です。灰色は自動計算のため入力できません。業務No.は記入済みなので、上の空行から順に使ってください。",
+  "Yellow = required, blue = as needed, white = optional. Gray is calculated and locked. Task No. is pre-filled, so use the first empty row."
+ ],
+ [
+  "lg('C1','必須',",
+  "lg('C1','Required',"
+ ],
+ [
+  "lg('E1','状況に応じて',",
+  "lg('E1','As needed',"
+ ],
+ [
+  "lg('F1','任意',",
+  "lg('F1','Optional',"
+ ],
+ [
+  "自動（入力しない）",
+  "Auto (do not enter)"
+ ],
+ [
+  "（任意・空欄＝中）",
+  "(optional; Med)"
+ ],
+ [
+  "（任意・空欄＝M）",
+  "(optional; M)"
+ ],
+ [
+  "（任意）",
+  "(optional)"
+ ],
+ [
+  "（着手・中止したとき）",
+  "(start / cancel)"
+ ],
+ [
+  "次アクション期日\\n",
+  "Next action due\\n"
+ ],
+ [
+  "（着手したら）",
+  "(once started)"
+ ],
+ [
+  "'必須'",
+  "'REQ'"
+ ],
+ [
+  "'状況'",
+  "'SIT'"
+ ],
+ [
+  "'任意'",
+  "'OPT'"
+ ],
+ [
+  "# 必須・状況に応じて・任意",
+  "# required, as needed, optional"
+ ],
+ [
+  "'青'",
+  "'Blue'"
+ ],
+ [
+  "'白'",
+  "'White'"
+ ],
+ [
+  "状況に応じて入力する（業務台帳のみ）。着手したら次アクション、完了したら完了日と初回確認など",
+  "Enter as needed (Task Log only), e.g. next action once started, done date and first review when done"
+ ],
+ [
+  "任意。空欄でも使える（業務台帳のみ）。優先度は中、サイズはMとして扱う",
+  "Optional (Task Log only). Blank priority counts as Medium and blank size as M"
+ ],
+ [
+  "'入力しない（自動）。自動で計算・表示され、ロックされている'",
+  "'Do not enter. Calculated automatically and locked'"
+ ],
+ [
+  "業務台帳のB〜Q列と、ほかのシートの黄色のセルだけ編集できる（数式を守るため）。台帳は並べ替えできないが、絞り込みはできる",
+  "Only Task Log columns B-Q and yellow cells in other sheets, to protect the formulas. The Task Log can be filtered but not sorted"
+ ],
+ [
+  "必ず入力する。業務台帳は担当者・業務内容・業務種別・依頼日・完了期日。ほかのシートでは、変更できるセル",
+  "Required. In the Task Log: assignee, task, category, request date and original due date. In other sheets: cells you can change"
+ ],
+ [
+  "台帳の次の空行に、担当者・業務内容・業務種別・依頼日・完了期日（黄色）を入力する。依頼者・優先度・サイズ（白）は必要に応じて入れる",
+  "In the next empty row of the Task Log, enter assignee, task, category, request date and original due date (yellow). Requester, priority and size (white) are optional"
  ]
 ]
