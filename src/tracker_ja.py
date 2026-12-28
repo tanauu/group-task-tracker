@@ -69,10 +69,10 @@ ORG='FFC78A'
 put(T,'C1','入力する',f(bold=True,size=9),C,INP,bd=1); put(T,'D1','入力もれ（今すぐ入力が必要）',f(bold=True,size=9,color='7A3E00'),C,ORG,bd=1)
 T.merge_cells('E1:F1'); put(T,'E1','入力しない（自動）',f(bold=True,size=9,color='475467'),C,'DDE1E7',bd=1); T['F1'].border=BD
 def band(a,b,v,col): T.merge_cells(f'{a}3:{b}3'); put(T,a+'3',v,f(bold=True,color='FFFFFF'),C,col)
-band('A','I','① 登録するときに入力する',NAVY); band('J','Q','② 進捗に応じて入力する',TEAL); band('R','W','入力しない（自動計算）',SL)
+band('A','I','① 登録するときに入力する',NAVY); band('J','Q','② 進捗に応じて入力する',TEAL); band('R','Y','入力しない（自動計算）',SL)
 HD=[('業務No.',9),('依頼者',14),('担当者\n（必須）',14),('業務内容\n（必須）',36),('業務種別',14),('優先度\n（空欄＝中）',12),('サイズ\n（空欄＝M）',12),('依頼日\n（必須）',12),('完了期日（当初）\n（必須）',16),
 ('調整後の期限\n（変更時のみ）',14),('ステータス',13),('完了日\n（完了時に必須）',15),('初回確認\n（完了時に必須）',15),('次アクション',34),('次アクション\n期日',12),('遅れ・差戻しの原因\n（該当時に必須）',30),('メモ',28),
-('有効期限',12),('残日数',8),('アラート',19),('OTD',7),('FCA',7),('FTR',7),('並び順',9),('判定用',9),('残り作業',9),('今週',9),('来週',9),('2週後',9),('3週後',9),('種別キー',9),('担当キー',9)]
+('有効期限',12),('残日数',8),('アラート',19),('OTD',7),('FCA',7),('FTR',7),('並び順',9),('ステータス\n（自動判定）',15),('残り作業',9),('今週',9),('来週',9),('2週後',9),('3週後',9),('種別キー',9),('担当キー',9)]
 for i,(h,w) in enumerate(HD): head(T,f'{L(i+1)}4',h,SL if i==0 else NAVY if i<9 else TEAL if i<17 else SL); T.column_dimensions[L(i+1)].width=w
 T.row_dimensions[4].height=40
 d=lambda m,x,y=2026:D(y,m,x)
@@ -96,7 +96,7 @@ SM=[
 SM=[(*x[:3],TY[k],x[3],z,*x[4:]) for x,k,z in zip(SM,[0,1,1,3,2,2,3,1,1,3,3,2,3,2],['L','L','M','M','M','L','M','SS','M','M','L','M','L','L'])]
 if not SAMPLE: SM=[]   # 空欄版はサンプルを入れない
 STALL=['次アクション遅れ','着手遅れ','次アクション未設定']
-INVALID=['業務内容未入力','担当者未入力','期日未入力','完了日未入力','ステータス要確認','完了日が未来','初回確認未入力','原因未入力','一覧にない値','依頼日未入力']
+INVALID=['業務内容未入力','担当者未入力','期日未入力','完了日未入力','完了日が未来','初回確認未入力','原因未入力','一覧にない値','依頼日未入力']
 MON=f'({BASE}-WEEKDAY({BASE},2)+1)'
 WS=lambda k: BASE if k==0 else f'({MON}+{7*k})'
 WD=lambda a,b: f'IF({b}<{a},0,NETWORKDAYS({a},{b},設定!$N$5:$N$44))'
@@ -111,7 +111,7 @@ for i in range(R0,R1+1):
     BADV=f'OR(COUNTIF(設定!$P$5:$P$8,$Y{i})=0,AND($F{i}<>"",$F{i}<>"高",$F{i}<>"中",$F{i}<>"低"),AND($G{i}<>"",$G{i}<>"SSS",$G{i}<>"SS",$G{i}<>"S",$G{i}<>"M",$G{i}<>"L",$G{i}<>"LL"),AND($M{i}<>"",$M{i}<>"OK",$M{i}<>"差戻し"))'
     OUT=f'AND(NOT({done}),OR(COUNTIF(設定!$C$6:$C$35,$C{i})=0,AND($E{i}<>"",COUNTIF(設定!$E$6:$E$20,$E{i})=0)))'
     for cond,msg in reversed([(e,''),(f'$D{i}=""','業務内容未入力'),(BADV,''.join(['一覧にない値'])),(f'$Y{i}="Cancelled"',''),(f'$C{i}=""','担当者未入力'),(OUT,'一覧にない値'),(f'$H{i}=""','依頼日未入力'),(f'$I{i}=""','期日未入力'),
-      (f'AND({done},$L{i}="")','完了日未入力'),(f'AND($L{i}<>"",$Y{i}<>"Completed")','ステータス要確認'),(f'$L{i}>{BASE}','完了日が未来'),
+      (f'AND({done},$L{i}="")','完了日未入力'),(f'$L{i}>{BASE}','完了日が未来'),
       (f'AND({done},$M{i}="")','初回確認未入力'),(f'AND({done},$P{i}="",OR($U{i}="×",$V{i}="×",$W{i}="×"))','原因未入力'),(done,''),
       (f'$S{i}<0','期限超過'),(f'$S{i}=0','本日期限'),(f'$S{i}<={NEAR}','期限間近'),(f'AND($O{i}<>"",$O{i}<{BASE})','次アクション遅れ'),
       (f'AND($Y{i}="Not Started",$S{i}<=設定!$K$13)','着手遅れ'),(f'AND($Y{i}="In Progress",$N{i}="")','次アクション未設定')]):
@@ -122,7 +122,7 @@ for i in range(R0,R1+1):
      *[f'=IF(OR({e},$Y{i}="Cancelled",${x}{i}=""),"",IF($L{i}<>"",IF($L{i}<=${x}{i},"○","×"),IF({done},"",IF(${x}{i}<{BASE},"×",""))))' for x in 'RI'],
      f'=IF(OR({e},$Y{i}="Cancelled",$L{i}=""),"",IF($M{i}="OK","○",IF($M{i}="差戻し","×","")))',
      f'=IF(OR({e},AND(OR({done},$Y{i}="Cancelled"),$T{i}="")),"",IF(OR(会議ビュー!$C$2="全員",会議ビュー!$C$2=$C{i}),IF($R{i}="",99999,$R{i})+IF($F{i}="高",0,IF($F{i}="低",0.2,0.1))+ROW()/100000,""))',
-     f'=IF(COUNTA($B{i}:$Q{i})=0,"",IF($K{i}="","Not Started",$K{i}))',
+     f'=IF(COUNTA($B{i}:$Q{i})=0,"",IF(AND($L{i}<>"",$K{i}<>"Cancelled"),"Completed",IF($K{i}="","Not Started",$K{i})))',
      f'=IF(OR($Y{i}="Not Started",$Y{i}="In Progress"),IF($G{i}="SSS",設定!$K$15,IF($G{i}="SS",設定!$K$16,IF($G{i}="S",設定!$K$17,IF($G{i}="L",設定!$K$19,IF($G{i}="LL",設定!$K$20,設定!$K$18)))))*IF($Y{i}="In Progress",設定!$K$23,1),"")',
      *[f'=IF(OR($Z{i}="",$R{i}=""),"",'+(f'IF({WD(BASE,f"$R{i}")}<=0,$Z{i},' if k==0 else f'IF({WD(BASE,f"$R{i}")}<=0,0,')+f'IF($R{i}<{WS(k)},0,$Z{i}*MAX(0,{WD(WS(k),f"MIN($R{i},{MON}+{7*k+6})")})/{WD(BASE,f"$R{i}")})))' for k in range(4)],
      f'=IF($Y{i}="","",IF(OR($E{i}="",COUNTIF(設定!$E$6:$E$20,$E{i})=0),"§未",$E{i}))',
@@ -131,8 +131,8 @@ for i in range(R0,R1+1):
         c=T.cell(i,18+j,v); c.font=f(color='475467'); c.fill=fill(GREY); c.border=BD; c.alignment=C
     T.cell(i,18).number_format=DF; T.cell(i,19).number_format='0'
     T.row_dimensions[i].height=30 if n<len(SM) else 22
-for x in('X','Y','Z','AA','AB','AC','AD','AE','AF'): T.column_dimensions[x].hidden=True
-T.freeze_panes='E5'; T.auto_filter.ref=f'A4:W{R1}'
+for x in('X','Z','AA','AB','AC','AD','AE','AF'): T.column_dimensions[x].hidden=True
+T.freeze_panes='E5'; T.auto_filter.ref=f'A4:Y{R1}'
 def dv(w,rng,msg=None,**k):
     x=DV(allow_blank=True,showErrorMessage=True,errorTitle='入力値の確認',**k)
     if msg: x.promptTitle,x.prompt,x.showInputMessage=msg[0],msg[1],True
@@ -143,7 +143,7 @@ for col,src,m,err in(('B',lst('A',5,NM),None,'「設定」の依頼者に追加�
  ('K','設定!$P$5:$P$8',None,PICK),('M','"OK,差戻し"',('初回確認','依頼者による1回目の確認結果。再提出でOKになっても「差戻し」のまま残す'),PICK),
  ('P',lst('G',5,10),('原因','期限変更・遅れ・差戻しがあった業務だけ選ぶ'),PICK)):
     dv(T,f'{col}{R0}:{col}{R1}',m,type='list',formula1=src,error=err)
-for col,m in {'H':None,'I':('完了期日（当初）','最初に約束した期日。後から変更しない（FCAの基準）'),'J':('調整後の期限','期限を変えたときだけ入力。空欄なら当初期日で判定'),'L':('完了日','依頼者がOKした日。ステータスもCompletedにする'),'O':None}.items():
+for col,m in {'H':None,'I':('完了期日（当初）','最初に約束した期日。後から変更しない（FCAの基準）'),'J':('調整後の期限','期限を変えたときだけ入力。空欄なら当初期日で判定'),'L':('完了日','依頼者がOKした日。入力すると、自動でCompletedとして扱う（ステータスの変更は不要）'),'O':None}.items():
     dv(T,f'{col}{R0}:{col}{R1}',m,type='date',operator='greaterThan',formula1='36526',error='日付で入力してください（例: 2026/12/28）。')
 RED,AMB,PUR,GRN=('FDE2E0','B42318'),('FFEFC7','93590A'),('E9E3FB','5B34B5'),('DDF3E4','1B6E3C')
 def cf(w,rng,x,co,b=True): w.conditional_formatting.add(rng,FormulaRule(formula=[x],fill=fill(co[0]) if co[0] else None,font=Font(color=co[1],bold=b)))
@@ -154,11 +154,11 @@ cf(T,f'U{R0}:W{R1}',f'U{R0}="×"',RED); cf(T,f'U{R0}:W{R1}',f'U{R0}="○"',GRN)
 cf(T,f'A{R0}:A{R1}',f'$Y{R0}=""',(None,'B8C0CC'),False)
 LIVE=f'$Y{R0}<>"",$Y{R0}<>"Cancelled"'
 for c in 'CDHI': cf(T,f'{c}{R0}:{c}{R1}',f'AND({LIVE},${c}{R0}="")',(ORG,'7A3E00'),False)
-cf(T,f'K{R0}:K{R1}',f'AND($L{R0}<>"",$Y{R0}<>"Completed",$Y{R0}<>"Cancelled")',(ORG,'7A3E00'),False)
+T.conditional_formatting.add(f'K{R0}:K{R1}',FormulaRule(formula=[f'AND($L{R0}<>"",$Y{R0}="Completed",$K{R0}<>"Completed")'],font=Font(color='98A2B3',strike=True)))
 for c in 'LM': cf(T,f'{c}{R0}:{c}{R1}',f'AND($Y{R0}="Completed",${c}{R0}="")',(ORG,'7A3E00'),False)
 cf(T,f'N{R0}:N{R1}',f'AND($Y{R0}="In Progress",$N{R0}="")',(ORG,'7A3E00'),False)
 cf(T,f'P{R0}:P{R1}',f'AND($Y{R0}="Completed",$P{R0}="",OR($U{R0}="×",$V{R0}="×",$W{R0}="×"))',(ORG,'7A3E00'),False)
-cf(T,f'A{R0}:Q{R1}',f'OR($K{R0}="Completed",$K{R0}="Cancelled")',(None,'98A2B3'),False)
+cf(T,f'A{R0}:Q{R1}',f'OR($Y{R0}="Completed",$Y{R0}="Cancelled")',(None,'98A2B3'),False)
 cf(T,f'F{R0}:F{R1}',f'$F{R0}="高"',(None,RED[1]))
 dv(S,'D6:D35',('使える日数/週','会議や定常業務を除き、台帳の業務に使える日数。空欄なら標準の日数で計算'),type='decimal',operator='between',formula1='0.1',formula2='7',error='0.1〜7の数字で入力してください。')
 dv(S,'K7',('KPIの表示月数','1〜36の整数。例: 6＝半年、12＝1年、24＝2年'),type='whole',operator='between',formula1='1',formula2='36',error='1〜36の整数で入力してください。')
@@ -439,7 +439,7 @@ V.column_dimensions['O'].hidden=True; V.freeze_panes='A8'
 rows=[('最初の準備',None),('1','「設定」の依頼者・担当者・業務種別・KPI目標を書き換え、使える日数と会社の休日を入れる'),
 ('色の意味',None),('黄色','入力する。会議ビューは担当者の絞り込みだけ、業務台帳はB〜Q列'),('オレンジ','入力もれ。今すぐ入力が必要（業務台帳のみ）'),('灰色','入力しない。自動で計算・表示され、ロックされている'),('業務を登録する',None),('1','台帳の次の空行に、依頼者・担当者・業務内容・業務種別・優先度・サイズ・依頼日・完了期日を入力する'),
 ('毎日の会議',None),('1','会議前に、各自が台帳のステータスと次アクションを更新する'),('2','「会議ビュー」で期限超過・本日期限・期限間近の業務から確認する'),('3','決まったことは「開く」から台帳へ移動し、次アクションとその期日に書く'),
-('業務が終わったら',None),('1','ステータスをCompletedにし、完了日と初回確認（OK／差戻し）を入力する'),('2','遅れ・期限変更・差戻しがあった業務は、原因を選ぶ'),
+('業務が終わったら',None),('1','完了日と初回確認（OK／差戻し）を入力する。完了日を入れると自動でCompletedになる（ステータスの変更は不要）'),('2','遅れ・期限変更・差戻しがあった業務は、原因を選ぶ'),
 ('KPIの定義',None),('OTD','完了日 ≦ 調整後の期限 の割合。調整後が空欄なら当初期日で判定'),('FCA','完了日 ≦ 当初の完了期日 の割合。当初期日は後から書き換えない'),('FTR','完了した業務のうち、初回確認が「OK」の割合'),('対象外','Cancelledは全KPIから除外'),
 ('業務負荷の見方',None),('負荷率','「担当者別」で赤（100%超）のメンバーを確認し、業務の振り直しか期限の調整を相談する'),('計算方法','残り作業（サイズの日数。In Progressは50%）を、期限までの平日に均等に割り振り、使える日数で割る'),('推移の見方',None),('推移グラフ','未完了・期限超過・新規依頼・完了の件数と平均リードタイムを、月次か週次で確認する'),('業務種別ごとの進捗',None),('見方','「業務種別別」シートで、期間と担当者を選ぶと表とグラフが切り替わる'),('注意',None),('行数',f'台帳は{R1-R0+1}件分'),('編集できるセル','台帳のB〜Q列と、黄色のセルだけ編集できる（数式を守るため）。台帳は並べ替えできないが、絞り込みはできる'),('保護の解除','校閲タブの「シート保護の解除」で解除できる（パスワードなし）'),('一覧にない値','「設定」にない担当者・業務種別や、選択肢にない値が入っている。未完了の業務は会議ビューにも表示される'),('停滞アラート','次アクション遅れ：次アクションの期日超過 ／ 着手遅れ：期限が近いのにNot Started ／ 次アクション未設定：In Progressで次アクションが空欄')]
 if SAMPLE: rows.insert(2,('2',f'「業務台帳」のサンプル（B{R0}〜Q{R0+len(SM)-1}）を選択し、Deleteキーで消す（業務No.は残し、行ごと削除しない）'))

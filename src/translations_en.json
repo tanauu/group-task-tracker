@@ -112,10 +112,6 @@
   "In the Trends sheet, check open, overdue, new and completed tasks and lead time, monthly or weekly"
  ],
  [
-  "ステータスをCompletedにし、完了日と初回確認（OK／差戻し）を入力する",
-  "Set the status to Completed and enter the done date and first review (OK / Rework)"
- ],
- [
   "黄色のセルで切り替えられます。一番下の行は、基準日（今日）時点の途中経過です。",
   "Change the view in the yellow cells. The last row is the current period to date."
  ],
@@ -194,10 +190,6 @@
  [
   "「設定」の依頼者・担当者・業務種別・KPI目標を書き換える",
   "In Settings, replace the requesters, assignees, categories and KPI targets"
- ],
- [
-  "依頼者がOKした日。ステータスもCompletedにする",
-  "The date the requester accepted the work. Also set the status to Completed"
  ],
  [
   "会議前に、各自が台帳のステータスと次アクションを更新する",
@@ -694,10 +686,6 @@
  [
   "次アクション遅れ",
   "Next action late"
- ],
- [
-  "ステータス要確認",
-  "Check status"
  ],
  [
   "完了期日（当初）",
@@ -1264,10 +1252,6 @@
   "Sort key"
  ],
  [
-  "判定用",
-  "Status key"
- ],
- [
   "未完了",
   "Open"
  ],
@@ -1422,5 +1406,17 @@
  [
   "値",
   "Value"
+ ],
+ [
+  "依頼者がOKした日。入力すると、自動でCompletedとして扱う（ステータスの変更は不要）",
+  "The date the requester accepted the work. Entering it marks the task as Completed (no need to change Status)"
+ ],
+ [
+  "('ステータス\\n（自動判定）',15)",
+  "('Status\\n(auto)',15)"
+ ],
+ [
+  "完了日と初回確認（OK／差戻し）を入力する。完了日を入れると自動でCompletedになる（ステータスの変更は不要）",
+  "Enter the done date and first review (OK / Rework). The done date marks the task as Completed (no need to change Status)"
  ]
 ]
