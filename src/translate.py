@@ -15,6 +15,6 @@ def to_english(s):
     s=s.replace("A=20,B=3,C=20,D=15,E=20,F=3,G=26,H=2,I=2,J=24,K=14,L=72,M=3,N=14,O=3,P=22","A=20,B=3,C=21,D=20,E=20,F=3,G=32,H=2,I=2,J=24,K=14,L=88,M=3,N=19,O=3,P=24").replace("column_dimensions['L'].width=28","column_dimensions['L'].width=34").replace("('Done, last 30 days',15)","('Done, last 30 days',19)").replace("B'].width=105","B'].width=130")
     s=s.replace("('Cause of\\ndelay / rework',22)","('Cause of\\ndelay / rework',30)")
     assert s.count('return f"Task Log!$')==1; s=s.replace('return f"Task Log!$',"return f\"'Task Log'!$")
-    assert s.count("H.column_dimensions['A'].width=20")==1; s=s.replace("H.column_dimensions['A'].width=20","H.column_dimensions['A'].width=30")
+    assert s.count("H.column_dimensions['A'].width=30")==1; s=s.replace("H.column_dimensions['A'].width=30","H.column_dimensions['A'].width=38")
     s=s.replace("('Effective due',12)","('Effective due',14)")
     return s

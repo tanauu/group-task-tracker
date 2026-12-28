@@ -1176,10 +1176,6 @@
   "Completed"
  ],
  [
-  "'完了'",
-  "'Completed'"
- ],
- [
   "'日')",
   "'Days')"
  ],
@@ -1510,5 +1506,397 @@
  [
   "台帳の次の空行に、担当者・業務内容・業務種別・依頼日・完了期日（黄色）を入力する。依頼者・優先度・サイズ（白）は必要に応じて入れる",
   "In the next empty row of the Task Log, enter assignee, task, category, request date and original due date (yellow). Requester, priority and size (white) are optional"
+ ],
+ [
+  "('Daily会議のアジェンダ', None, '見るシート')",
+  "('Daily meeting agenda', None, 'Where to look')"
+ ],
+ [
+  "('目的', '業務を止めない。納期遅延を防ぐ', '')",
+  "('Purpose', 'Keep work moving and prevent missed due dates', '')"
+ ],
+ [
+  "('1. 全体状況の確認', '未完了件数・期限超過・期限間近・停滞業務', '会議ビュー（上の件数）')",
+  "('1. Overall status', 'Open tasks, overdue, due soon and stalled tasks', 'Meeting (counts at the top)')"
+ ],
+ [
+  "('2. 要対応業務の確認', '遅延リスク・課題・相談事項・支援要否', '会議ビュー（アラート）')",
+  "('2. Tasks needing action', 'Delay risks, issues, points to discuss, whether support is needed', 'Meeting (Alert)')"
+ ],
+ [
+  "('3. 新規業務の確認', '担当者・優先順位・納期の確認', '業務台帳')",
+  "('3. New tasks', 'Confirm assignee, priority and due date', 'Task Log')"
+ ],
+ [
+  "('4. 本日の重点業務の確認', '今日優先して取り組む業務の認識合わせ', '会議ビュー')",
+  "('4. Focus for today', 'Agree on the tasks to prioritize today', 'Meeting')"
+ ],
+ [
+  "('5. 決定事項の確認', '次アクション・担当者・期日の明確化', '業務台帳（次アクション）')",
+  "('5. Decisions', 'Make the next action, owner and due date clear', 'Task Log (Next action)')"
+ ],
+ [
+  "('月次会議のアジェンダ', None, '見るシート ')",
+  "('Monthly meeting agenda', None, 'Where to look ')"
+ ],
+ [
+  "('目的 ', 'チーム全体の生産性・品質・業務プロセスを改善する', '')",
+  "('Purpose ', 'Improve productivity, quality and work processes across the team', '')"
+ ],
+ [
+  "('1. 月間実績の確認', '新規業務数・完了業務数・未完了業務数', '月次報告（1）、推移グラフ')",
+  "('1. Monthly results', 'New, completed and open tasks', 'Monthly Report (1), Trends')"
+ ],
+ [
+  "('2. KPIの確認', 'OTD・FCA・FTRの実績と推移', '月次報告（2）、月次KPI')",
+  "('2. KPIs', 'OTD, FCA and FTR results and trends', 'Monthly Report (2), Monthly KPI')"
+ ],
+ [
+  "('3. 業務傾向・原因分析', '納期遅延・手戻り・業務負荷・属人化', '月次報告（3）、担当者別、業務種別別')",
+  "('3. Trends and causes', 'Missed due dates, rework, workload, dependence on specific people', 'Monthly Report (3), By Member, By Category')"
+ ],
+ [
+  "('4. 振り返り（KPT）', '良かったこと・問題点・改善案', '月次報告（4）に記入')",
+  "('4. Retrospective (KPT)', 'Keep, Problem, Try', 'Write in Monthly Report (4)')"
+ ],
+ [
+  "('5. 翌月の重点改善施策の決定', '改善テーマを1〜2件に絞る', '月次報告（5）に記入')",
+  "('5. Improvement actions for next month', 'Narrow down to 1 or 2 themes', 'Write in Monthly Report (5)')"
+ ],
+ [
+  "('6. 翌月の方針共有', '重点業務・目標・改善施策の担当と期日', '月次報告（6）に記入、施策は業務台帳にも登録')",
+  "('6. Direction for next month', 'Key tasks, targets, and the owner and due date of each action', 'Write in Monthly Report (6), log actions')"
+ ],
+ [
+  "'毎日の会議での操作'",
+  "'What to do in the daily meeting'"
+ ],
+ [
+  "a.strip() in ('目的',)",
+  "a.strip() in ('Purpose',)"
+ ],
+ [
+  "# 会議のアジェンダ（項目, 内容, 見るシート）",
+  "# meeting agendas"
+ ],
+ [
+  "RP=\"'月次報告'!\"",
+  "RP=\"'Monthly Report'!\""
+ ],
+ [
+  "wb.create_sheet('月次報告',6)",
+  "wb.create_sheet('Monthly Report',6)"
+ ],
+ [
+  "# ---- 月次報告",
+  "# ---- Report"
+ ],
+ [
+  "# 台帳：報告対象の並び順（非表示）",
+  "#"
+ ],
+ [
+  "('報告用',9)",
+  "('Report key',9)"
+ ],
+ [
+  "=\"月次報告　\"&TEXT($AA$10,\"yyyy年m月\")",
+  "=\"Monthly Report  \"&TEXT($AA$10,\"yyyy/mm\")"
+ ],
+ [
+  "'対象月',f(",
+  "'Month',f("
+ ],
+ [
+  "('対象月','報告する月の日付を入力（例: 2027/1/1）。空欄にせず、日付は月のどの日でもよい')",
+  "('Month','Enter any date in the month to report (e.g. 2027/1/1). Do not leave it blank')"
+ ],
+ [
+  "日付で入力してください（例: 2027/1/1）。",
+  "Enter a date (e.g. 2027/1/1)."
+ ],
+ [
+  "対象月がまだ始まっていません。",
+  "This month has not started yet."
+ ],
+ [
+  "月の途中のため、基準日（今日）までの集計です。",
+  "Month in progress: figures are to date."
+ ],
+ [
+  "対象月の月末時点の集計です。",
+  "Figures as of the end of the month."
+ ],
+ [
+  "['月初','表示','月末','未完了','期限超過','新規','完了','平均LT','OTD件数','OTD','FCA件数','FCA','FTR件数','FTR']",
+  "['Start','Label','End','Open','Overdue','New','Done','Avg LT','OTD n','OTD','FCA n','FCA','FTR n','FTR']"
+ ],
+ [
+  "# 1ページ目",
+  "# page 1"
+ ],
+ [
+  "# 2ページ目",
+  "# page 2"
+ ],
+ [
+  "# 3ページ目",
+  "# page 3"
+ ],
+ [
+  "'1. 月間実績'",
+  "'1. Monthly results'"
+ ],
+ [
+  "('新規業務',",
+  "('New tasks',"
+ ],
+ [
+  "('完了業務',",
+  "('Completed',"
+ ],
+ [
+  "('未完了業務（月末）',",
+  "('Open (month end)',"
+ ],
+ [
+  "('期限超過（月末）',",
+  "('Overdue (month end)',"
+ ],
+ [
+  "('平均リードタイム（日）',",
+  "('Avg lead time (days)',"
+ ],
+ [
+  "('遅れ・差戻し',",
+  "('Late / rework',"
+ ],
+ [
+  "\"前月 \"&",
+  "\"Prev. \"&"
+ ],
+ [
+  "&\"（\"&TEXT({c}10",
+  "&\" (\"&TEXT({c}10"
+ ],
+ [
+  "±0\")&\"）\"",
+  "+0\")&\")\""
+ ],
+ [
+  "'一覧は3を参照'",
+  "'See list in section 3'"
+ ],
+ [
+  "'指標'",
+  "'Metric'"
+ ],
+ [
+  "'実績'",
+  "'Actual'"
+ ],
+ [
+  "'目標との差'",
+  "'Gap'"
+ ],
+ [
+  "'前月'",
+  "'Prev. month'"
+ ],
+ [
+  "'判定'",
+  "'Result'"
+ ],
+ [
+  "\"達成\"",
+  "\"Met\""
+ ],
+ [
+  "\"未達\"",
+  "\"Below\""
+ ],
+ [
+  "\"対象なし\"",
+  "\"No data\""
+ ],
+ [
+  "KPIの推移（直近6か月）",
+  "KPI trend (last 6 months)"
+ ],
+ [
+  "業務件数の推移（直近6か月）",
+  "Task volume (last 6 months)"
+ ],
+ [
+  "'新規'",
+  "'New'"
+ ],
+ [
+  "'完了'",
+  "'Completed'"
+ ],
+ [
+  "'未完了'",
+  "'Open'"
+ ],
+ [
+  "'3. 業務傾向・原因分析')",
+  "'3. Trends and causes')"
+ ],
+ [
+  "遅れ・差戻しの原因（上位5件）",
+  "Causes of delay / rework (top 5)"
+ ],
+ [
+  "業務負荷の高い担当者（基準日時点、上位5人）",
+  "Highest workload (as of today, top 5)"
+ ],
+ [
+  "最大の負荷率（4週間）",
+  "Peak load (4 weeks)"
+ ],
+ [
+  "業務種別ごとの状況と担当の偏り（期限が直近6か月の業務）",
+  "By category and concentration (tasks due in the last 6 months)"
+ ],
+ [
+  "'最も多い担当者'",
+  "'Top assignee'"
+ ],
+ [
+  "'割合'",
+  "'Share'"
+ ],
+ [
+  "'偏り'",
+  "'Concentration'"
+ ],
+ [
+  "\"要確認\"",
+  "\"Check\""
+ ],
+ [
+  "偏り：3件以上あり、1人の担当が70%以上のとき「要確認」。属人化していないかを確かめる目安です。業務種別は「設定」の上から8種類まで表示します。",
+  "Check = 3 or more tasks with 70% or more on one person: a sign of dependence on one member. Shows the first 8 categories in Settings."
+ ],
+ [
+  "=\"遅れ・差戻しがあった業務（対象月、\"&",
+  "=\"Late or reworked tasks this month (\"&"
+ ],
+ [
+  "&\"件\"&IF(",
+  "&IF("
+ ],
+ [
+  "\"のうち期限の早い10件）\"",
+  "\", showing the 10 with the earliest due dates)\""
+ ],
+ [
+  "\"）\")",
+  "\")\")"
+ ],
+ [
+  "'未達のKPI'",
+  "'Missed KPI'"
+ ],
+ [
+  "4. 振り返り（KPT）')",
+  "4. Retrospective (KPT)')"
+ ],
+ [
+  "Keep：良かったこと",
+  "Keep: what went well"
+ ],
+ [
+  "Problem：問題点",
+  "Problem: what did not"
+ ],
+ [
+  "Try：改善案",
+  "Try: ideas to improve"
+ ],
+ [
+  "5. 翌月の重点改善施策（1〜2件に絞る）",
+  "5. Improvement actions for next month (1 or 2 themes)"
+ ],
+ [
+  "'改善テーマ'",
+  "'Theme'"
+ ],
+ [
+  "目標・完了の条件",
+  "Goal / definition of done"
+ ],
+ [
+  "'担当'",
+  "'Owner'"
+ ],
+ [
+  "'期日'",
+  "'Due'"
+ ],
+ [
+  "6. 翌月の方針')",
+  "6. Direction for next month')"
+ ],
+ [
+  "'重点業務'",
+  "'Key tasks'"
+ ],
+ [
+  "'目標'",
+  "'Target'"
+ ],
+ [
+  "4〜6の黄色の欄は手で入力します。翌月は上書きするので、PDFに保存してから書き換えてください。決めた施策は業務台帳にも登録します。",
+  "Fill in the yellow boxes in sections 4-6 by hand. They are overwritten next month, so save a PDF first. Also register the actions in the Task Log."
+ ],
+ [
+  "・期限変更の理由を台帳に残せた\\n・会議で停滞業務をその日に解消できた",
+  "- Reasons for date changes were logged\\n- Stalled tasks were cleared in the daily meeting"
+ ],
+ [
+  "・情報待ちによる遅れが発生\\n・集計作業が1人に集中",
+  "- Delays from waiting on information\\n- Data compilation relies on one person"
+ ],
+ [
+  "・依頼時に必要な情報を確認する\\n・集計手順書を作り、担当を2人にする",
+  "- Confirm needed information at request time\\n- Write a procedure and share the task between two people"
+ ],
+ [
+  "情報待ちによる遅れを減らす",
+  "Reduce delays from waiting on information"
+ ],
+ [
+  "依頼受付時の確認項目を決めて運用開始",
+  "Agree on an intake checklist and start using it"
+ ],
+ [
+  "'メンバーB'",
+  "'Member B'"
+ ],
+ [
+  "・試験結果のグラフ化の完了\\n・月次報告の数値取りまとめ",
+  "- Finish charting test results\\n- Compile monthly report figures"
+ ],
+ [
+  "・OTD 90%以上\\n・期限超過を月末0件",
+  "- OTD 90% or higher\\n- No overdue tasks at month end"
+ ],
+ [
+  "月次報告の出力",
+  "Monthly report"
+ ],
+ [
+  "「月次報告」の対象月（黄色）を選ぶ。1〜3は自動で表示される",
+  "In Monthly Report, set the month (yellow). Sections 1-3 fill in automatically"
+ ],
+ [
+  "4〜6の黄色の欄に、振り返り・改善施策・翌月の方針を書く",
+  "In the yellow boxes of sections 4-6, write the retrospective, actions and direction for next month"
+ ],
+ [
+  "「月次報告」を開いた状態で「ファイル」→「印刷」（または「エクスポート」）からPDFにする。A4横3ページ",
+  "With Monthly Report open, use File > Print (or Export) to make a PDF. 3 landscape A4 pages"
  ]
 ]
