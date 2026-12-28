@@ -1898,5 +1898,145 @@
  [
   "「月次報告」を開いた状態で「ファイル」→「印刷」（または「エクスポート」）からPDFにする。A4横3ページ",
   "With Monthly Report open, use File > Print (or Export) to make a PDF. 3 landscape A4 pages"
+ ],
+ [
+  "'ガントチャートの表示期間'",
+  "'Gantt chart period'"
+ ],
+ [
+  "1〜12の整数。1〜3か月は1マス＝平日1日、4か月以上は1マス＝1週間で表示",
+  "Whole number 1-12. Up to 3 months: 1 cell = 1 weekday. 4 months or more: 1 cell = 1 week"
+ ],
+ [
+  "(26, 'ガントチャート')",
+  "(26, 'Gantt chart')"
+ ],
+ [
+  "('表示期間','1〜12の整数（か月）')",
+  "('Period','Whole number from 1 to 12 (months)')"
+ ],
+ [
+  "1〜12の整数で入力してください。",
+  "Enter a whole number from 1 to 12."
+ ],
+ [
+  "# ---- ガントチャート",
+  "# ---- Gantt"
+ ],
+ [
+  "wb.create_sheet('ガントチャート',2)",
+  "wb.create_sheet('Gantt Chart',2)"
+ ],
+ [
+  "put(Z,'A1','ガントチャート',",
+  "put(Z,'A1','Gantt Chart',"
+ ],
+ [
+  "'並び順','E','期限順'",
+  "'Sort by','E','Due date'"
+ ],
+ [
+  "期限順,担当者順",
+  "Due date,Assignee"
+ ],
+ [
+  "\"担当者順\"",
+  "\"Assignee\""
+ ],
+ [
+  "'表示を始める週',f(",
+  "'Start from',f("
+ ],
+ [
+  "0\"週後\";0\"週前\";\"今週\"",
+  "0\" wk later\";0\" wk ago\";\"This week\""
+ ],
+ [
+  "('表示を始める週','0＝今週、-4＝4週間前、4＝4週間後')",
+  "('Start from','0 = this week, -4 = 4 weeks ago, 4 = 4 weeks later')"
+ ],
+ [
+  "-52〜52の整数で入力してください。",
+  "Enter a whole number from -52 to 52."
+ ],
+ [
+  "# 計算用（非表示）：CG1=開始の月曜、CG2=1マスの日数-1、CG3=マスの数、CG4=表示月数",
+  "# hidden helpers"
+ ],
+ [
+  "\"未完了の業務の、依頼日から期限までの予定（\"",
+  "\"Open tasks from request date to due date (\""
+ ],
+ [
+  "\"1マス＝平日1日\"",
+  "\"1 cell = 1 weekday\""
+ ],
+ [
+  "\"1マス＝1週間\"",
+  "\"1 cell = 1 week\""
+ ],
+ [
+  "&\"）\"'",
+  "&\")\"'"
+ ],
+ [
+  "'調整で延ばした期間'",
+  "'Extended'"
+ ],
+ [
+  "(36,'期限超過',RD)",
+  "(36,'Overdue',RD)"
+ ],
+ [
+  "● 期限　▽ 当初の期日（変更した業務）",
+  "● Due   ▽ Original due (if changed)"
+ ],
+ [
+  "表示は{NG}件までです。残り",
+  "Showing the first {NG} tasks. "
+ ],
+ [
+  "件は、担当者で絞り込んで確認してください。",
+  " more: filter by assignee to see them."
+ ],
+ [
+  "\"表示：\"&",
+  "\"Tasks: \"&"
+ ],
+ [
+  "件。赤い縦線が今日です。期間は「設定」で変えられます。",
+  ". Red line = today. Change the period in Settings."
+ ],
+ [
+  "ガントチャートの見方",
+  "Reading the Gantt chart"
+ ],
+ [
+  "put(Z,'AR4','今日',",
+  "put(Z,'AR4','Today',"
+ ],
+ [
+  "# 今日の列（土日は直前の金曜）。棒の色と赤い縦線を同じ規則で指定し、線が棒の上でも途切れないようにする",
+  "# today line"
+ ],
+ [
+  "'使う場面'",
+  "'When to use'"
+ ],
+ [
+  "週1回の業務の割り振り。担当者順に並べて、期限の重なりと遅れを確認する",
+  "Weekly planning. Sort by assignee to see overlapping due dates and delays"
+ ],
+ [
+  "('期間','「設定」のガントチャートの表示期間（1〜12か月）と、「ガントチャート」の表示を始める週で変える')",
+  "('Period','Set the Gantt chart period in Settings (1-12 months) and Start from in the Gantt Chart sheet')"
+ ],
+ [
+  "'注意点'",
+  "'Note'"
+ ],
+ [
+  "線の始まりは依頼日で、実際に着手した日ではない",
+  "Bars start at the request date, not the actual start of work"
  ]
 ]

@@ -48,16 +48,16 @@ for i in range(NM):
     put(S,f'A{5+i}',f'依頼者{"ABC"[i]}' if i<3 else None,fl=INP,bd=1); put(S,f'C{6+i}',f'メンバー{"ABCD"[i]}' if i<4 else None,fl=INP,bd=1)
 for i in range(10): put(S,f'G{5+i}',CA[i] if i<7 else None,fl=INP,bd=1)
 for i,s in enumerate(ST): put(S,f'P{5+i}',s,fl=GREY,bd=1)
-SROW={0: 25, 1: 12, 2: 6, 3: 8, 4: 9, 5: 10, 6: 13, 7: 22, 8: 17, 9: 18, 10: 19, 11: 23, 12: 7, 13: 16, 14: 15, 15: 20}
+SROW={0: 25, 1: 12, 2: 6, 3: 8, 4: 9, 5: 10, 6: 13, 7: 22, 8: 17, 9: 18, 10: 19, 11: 23, 12: 7, 13: 16, 14: 15, 15: 20, 16: 27}
 for i,(a,b,nf,d) in enumerate([('基準日','=TODAY()',DF,'通常はこのまま（今日の日付）。過去時点で見たいときだけ上書き'),
 ('期限間近とみなす日数',3,'0"日前"','暦日。残日数がこの値以下で「期限間近」と表示'),
 ('KPI集計の開始月',D(2026,4,1),'yyyy/mm','この月から集計する。日付は月のどの日でもよい（例: 2026/4/1）'),
 ('OTD目標',.9,'0%','仮置きの値。実際の目標に変更'),('FCA目標',.9,'0%','仮置きの値。実際の目標に変更'),('FTR目標',.9,'0%','仮置きの値。実際の目標に変更'),('着手遅れとみなす日数',7,'0"日前"','暦日。Not Startedのまま残日数がこの値以下で「着手遅れ」と表示'),
 ('使える日数の標準',3,'0.0"日/週"','会議や定常業務を除き、台帳の業務に使える日数。担当者ごとの欄が空欄の人に使う'),
 ('サイズS',1,'0.0#"日"','1日程度の業務'),('サイズM',2,'0.0#"日"','2日程度の業務。サイズが空欄の業務もMとして計算'),('サイズL',5,'0.0#"日"','1週間程度の業務'),
-('In Progressの残り',.5,'0%','In Progressの業務は、サイズの日数にこの割合を掛けて残りの作業とみなす'),('KPIの表示月数',24,'0"か月"','KPI集計の開始月から何か月分を表示するか。1〜36の整数で入力'),('サイズSS',.5,'0.0#"日"','半日程度の業務'),('サイズSSS',.25,'0.0#"日"','2時間程度の業務'),('サイズLL',10,'0.0#"日"','2週間程度の業務')]):
+('In Progressの残り',.5,'0%','In Progressの業務は、サイズの日数にこの割合を掛けて残りの作業とみなす'),('KPIの表示月数',24,'0"か月"','KPI集計の開始月から何か月分を表示するか。1〜36の整数で入力'),('サイズSS',.5,'0.0#"日"','半日程度の業務'),('サイズSSS',.25,'0.0#"日"','2時間程度の業務'),('サイズLL',10,'0.0#"日"','2週間程度の業務'),('ガントチャートの表示期間',2,'0"か月"','1〜12の整数。1〜3か月は1マス＝平日1日、4か月以上は1マス＝1週間で表示')]):
     put(S,f'J{SROW[i]}',a,bd=1); put(S,f'K{SROW[i]}',b,al=C,fl=INP,nf=nf,bd=1); put(S,f'L{SROW[i]}',d,f(color=SL),bd=1)
-for q,t in [(5, 'KPI'), (11, 'アラート'), (14, '業務サイズ（日数の目安）'), (21, '業務負荷'), (24, '基準日（通常は変更しない）')]:
+for q,t in [(5, 'KPI'), (11, 'アラート'), (14, '業務サイズ（日数の目安）'), (21, '業務負荷'), (24, '基準日（通常は変更しない）'), (26, 'ガントチャート')]:
     S.merge_cells(f'J{q}:L{q}'); put(S,f'J{q}',t,f(bold=True,color=NAVY),PL,'DCE6F1',bd=1)
     for c in 'KL': S[f'{c}{q}'].border=BD
 for c,w in dict(A=20,B=3,C=20,D=15,E=20,F=3,G=26,H=2,I=2,J=24,K=14,L=72,M=3,N=14,O=3,P=22).items(): S.column_dimensions[c].width=w
@@ -170,6 +170,7 @@ cf(T,f'P{R0}:P{R1}',f'AND($Y{R0}="Completed",$P{R0}="",OR($U{R0}="×",$V{R0}="×
 cf(T,f'A{R0}:Q{R1}',f'OR($Y{R0}="Completed",$Y{R0}="Cancelled")',(None,'98A2B3'),False)
 cf(T,f'F{R0}:F{R1}',f'$F{R0}="高"',(None,RED[1]))
 dv(S,'D6:D35',('使える日数/週','会議や定常業務を除き、台帳の業務に使える日数。空欄なら標準の日数で計算'),type='decimal',operator='between',formula1='0.1',formula2='7',error='0.1〜7の数字で入力してください。')
+dv(S,'K27',('表示期間','1〜12の整数（か月）'),type='whole',operator='between',formula1='1',formula2='12',error='1〜12の整数で入力してください。')
 dv(S,'K7',('KPIの表示月数','1〜36の整数。例: 6＝半年、12＝1年、24＝2年'),type='whole',operator='between',formula1='1',formula2='36',error='1〜36の整数で入力してください。')
 dv(S,'N5:N44',('会社の休日','土日以外の休みを1日ずつ入力。負荷率の計算から除く'),type='date',operator='greaterThan',formula1='36526',error='日付で入力してください（例: 2026/12/29）。')
 # ---- KPI
@@ -523,6 +524,69 @@ Q.row_breaks.append(Break(id=31)); Q.row_breaks.append(Break(id=65)); Q.print_ar
 Q.page_setup.orientation='landscape'; Q.page_setup.paperSize=9; Q.page_setup.fitToWidth=1; Q.page_setup.fitToHeight=0; Q.sheet_properties.pageSetUpPr=PageSetupProperties(fitToPage=True)
 Q.page_margins.left=Q.page_margins.right=.4; Q.page_margins.top=.4; Q.page_margins.bottom=.5; Q.print_options.horizontalCentered=True
 Q.oddFooter.center.text='&P / &N'; Q.sheet_properties.tabColor=RED[1]
+# ---- ガントチャート
+Z=wb.create_sheet('ガントチャート',2); Z.sheet_view.showGridLines=False
+put(Z,'A1','ガントチャート',f(bold=True,size=16,color=NAVY),PL); Z.row_dimensions[1].height=30; Z.row_dimensions[2].height=22
+ND,NG=65,40; F0=7; G0,G1=8,8+NG-1; CE=L(F0+ND-1); RT=Alignment(horizontal='right',vertical='center')
+for a,t,b,v in (('B','担当者','C','全員'),('D','並び順','E','期限順')):
+    put(Z,a+'2',t,f(bold=True),RT); put(Z,b+'2',v,f(bold=True),C,INP,bd=1); Z[b+'2'].protection=Protection(locked=False)
+Z.merge_cells('G2:N2'); put(Z,'G2','表示を始める週',f(bold=True),RT); Z.merge_cells('O2:R2'); put(Z,'O2',0,f(bold=True),C,INP,'0"週後";0"週前";"今週"',bd=1)
+for c in 'OPQR': Z[c+'2'].protection=Protection(locked=False); Z[c+'2'].border=BD
+dv(Z,'C2',type='list',formula1=lst('C',5,NM+1),error=PICK); dv(Z,'E2',type='list',formula1='"期限順,担当者順"',error=PICK)
+dv(Z,'O2',('表示を始める週','0＝今週、-4＝4週間前、4＝4週間後'),type='whole',operator='between',formula1='-52',formula2='52',error='-52〜52の整数で入力してください。')
+# 計算用（非表示）：CG1=開始の月曜、CG2=1マスの日数-1、CG3=マスの数、CG4=表示月数
+Z['CG1']=f'={MON}+7*N($O$2)'; Z['CG1'].number_format=DF
+Z['CG4']='=IF(N(設定!$K$27)<1,2,MIN(12,INT(設定!$K$27)))'
+Z['CG2']='=IF($CG$4>3,6,0)'; Z['CG3']='=ROUNDUP($CG$4*52/12,0)*IF($CG$4>3,1,5)'
+note(Z,'A3','="未完了の業務の、依頼日から期限までの予定（"&IF($CG$2=0,"1マス＝平日1日","1マス＝1週間")&"）"')
+BL,GY,RD,LB='5B8DB8','C3CAD5','E5534B','BFD4E6'
+for k,t,co in ((7,'In Progress',BL),(16,'Not Started',GY),(25,'調整で延ばした期間',LB),(36,'期限超過',RD)):
+    Z.cell(4,k).fill=fill(co); Z.cell(4,k+1).fill=fill(co); put(Z,f'{L(k+2)}4',t,f(size=9),PL)
+Z['AQ4'].fill=fill('FCE4E1'); Z['AQ4'].border=Border(left=Side(style='thin',color='C00000'),right=Side(style='thin',color='C00000')); put(Z,'AR4','今日',f(size=9),PL)
+put(Z,'B4','● 期限　▽ 当初の期日（変更した業務）',f(size=9),PL)
+for a,h,w in zip('ABCDEF',['#','業務No.','業務内容','担当者','ステータス','期限'],[5,10,36,14,14,11]):
+    Z.merge_cells(f'{a}6:{a}7'); head(Z,f'{a}6',h); Z[f'{a}7'].border=BD; Z.column_dimensions[a].width=w
+for n in range(ND):
+    c=L(F0+n); Z.column_dimensions[c].width=2.9
+    put(Z,f'{c}7',f'=IF({n}>=$CG$3,"",$CG$1+IF($CG$2=6,{7*n},{7*(n//5)+n%5}))',f(size=8),C,nf='d')
+    if n%5==0: Z.merge_cells(f'{c}6:{L(F0+n+4)}6'); put(Z,f'{c}6',f'=IF(ISNUMBER({c}7),TEXT({c}7,IF($CG$2=6,"yy/m/d","m/d"))&"〜","")',f(bold=True),C)
+for i in range(R0,R1+1):
+    x=lambda c:f"'業務台帳'!${c}{i}"
+    Z[f'CA{i}']=f'=IF(AND(OR({x("Y")}="Not Started",{x("Y")}="In Progress"),ISNUMBER({x("R")}),N({x("H")})>0,OR($C$2="全員",$C$2={x("C")})),IF($E$2="担当者順",IFERROR(MATCH({x("C")},設定!$C$6:$C$35,0),99)*1000000,0)+{x("R")}+ROW()/100000,"")'
+RK=f'$CA${R0}:$CA${R1}'
+for i in range(G0,G1+1):
+    Z[f'CB{i}']=f'=IFERROR(MATCH(SMALL({RK},{i-G0+1}),{RK},0),"")'
+    g=lambda c:f'IF($CB{i}="","",INDEX({r(c)},$CB{i}))'
+    Z[f'CC{i}']='='+g('H'); Z[f'CD{i}']='='+g('I'); Z[f'CE{i}']='='+g('R')
+    for a,fm,al_,nf in (('A',f'=IF($CB{i}="","",{i-G0+1})',C,None),('B','='+g('A'),C,None),('C','='+g('D'),LW,None),('D','='+g('C'),C,None),('E','='+g('Y'),C,None),('F','='+g('R'),C,'mm/dd')):
+        put(Z,f'{a}{i}',fm,f(bold=a=='C',color='98A2B3' if a=='A' else '1F2937'),al_,nf=nf); Z[f'{a}{i}'].border=Border(bottom=th)
+    for n in range(ND):
+        c=L(F0+n); h=f'{c}$7'; hit=lambda e:f'AND({h}<=WORKDAY({e}+1,-1),{h}+$CG$2>=WORKDAY({e}+1,-1))'
+        put(Z,f'{c}{i}',f'=IF(OR($CB{i}="",{h}=""),"",IF({hit(f"$CE{i}")},"●",IF(AND($CD{i}<>$CE{i},{hit(f"$CD{i}")}),"▽","")))',f(size=8,color='1F2937'),C)
+    Z.row_dimensions[i].height=22
+rg=f'G{G0}:{CE}{G1}'; h='G$7'; on=f'$CB{G0}<>"",ISNUMBER({h})'; en=f'{h}+$CG$2'
+def zc(x,area=rg,**k): Z.conditional_formatting.add(area,FormulaRule(formula=[x],**k))
+# 今日の列（土日は直前の金曜）。棒の色と赤い縦線を同じ規則で指定し、線が棒の上でも途切れないようにする
+TD=f'{h}<=WORKDAY({BASE}+1,-1),{en}>=WORKDAY({BASE}+1,-1)'
+rl=Side(style='thin',color='C00000'); LINE=Border(left=rl,right=rl); BAND='FCE4E1'
+BARS=[(f'{on},$CE{G0}<{BASE},{h}<={BASE},OR({h}>$CE{G0},{en}>={BASE})',RD,'FFFFFF'),
+ (f'{on},$CE{G0}>$CD{G0},{h}>$CD{G0},{h}<=$CE{G0}',LB,'1F2937'),
+ (f'{on},{en}>=$CC{G0},{h}<=$CE{G0},$E{G0}="In Progress"',BL,'FFFFFF'),
+ (f'{on},{en}>=$CC{G0},{h}<=$CE{G0}',GY,'1F2937')]
+for x,co,fc in BARS: zc(f'AND(ISNUMBER({h}),{TD},{x})',fill=fill(co),font=Font(color=fc),border=LINE)
+zc(f'AND(ISNUMBER({h}),{TD})',fill=fill(BAND),border=LINE)
+for x,co,fc in BARS: zc(f'AND({x})',fill=fill(co),font=Font(color=fc))
+zc(f'AND($CG$2=0,ISNUMBER({h}),COUNTIF(設定!$N$5:$N$44,{h})>0)',fill=fill('EEF0F3'))
+gl=Side(style='thin',color='98A2B3')
+zc(f'AND(ISNUMBER({h}),MOD(COLUMN()-{F0},5)=0)',border=Border(left=gl,bottom=th)); zc(f'ISNUMBER({h})',border=Border(bottom=th))
+hd=f'G7:{CE}7'
+zc(f'AND(ISNUMBER({h}),{TD})',hd,fill=fill('C00000'),font=Font(color='FFFFFF',bold=True)); zc(f'ISNUMBER({h})',hd,fill=fill(SL),font=Font(color='FFFFFF'))
+zc('G$6<>""',f'G6:{CE}6',fill=fill(NAVY),font=Font(color='FFFFFF',bold=True),border=Border(left=gl))
+Z.conditional_formatting.add(f'F{G0}:F{G1}',FormulaRule(formula=[f'AND(ISNUMBER($F{G0}),$F{G0}<{BASE})'],font=Font(color='B42318',bold=True)))
+note(Z,'A5',f'=IF(COUNT({RK})>{NG},"表示は{NG}件までです。残り"&(COUNT({RK})-{NG})&"件は、担当者で絞り込んで確認してください。","表示："&COUNT({RK})&"件。赤い縦線が今日です。期間は「設定」で変えられます。")')
+for c in range(ci('CA'),ci('CG')+1): Z.column_dimensions[L(c)].hidden=True
+Z.freeze_panes='G8'; Z.sheet_properties.tabColor='F5C842'; Z.print_title_rows='6:7'; Z.print_area=f'A1:{CE}{G1}'
+Z.page_setup.orientation='landscape'; Z.page_setup.paperSize=9; Z.page_setup.fitToWidth=1; Z.page_setup.fitToHeight=0; Z.sheet_properties.pageSetUpPr=PageSetupProperties(fitToPage=True)
 # ---- 会議ビュー
 V.merge_cells('A2:B2'); put(V,'A2','担当者',f(bold=True),C); put(V,'C2','全員',f(bold=True,size=11),C,INP,bd=1)
 dv(V,'C2',type='list',formula1=lst('C',5,NM+1),error=PICK); note(V,'D2','← 入力できるのはこの黄色のセルだけ（選んだ人の業務だけ表示）。業務の内容は、一覧の右端の「開く」から業務台帳で更新します。')
@@ -582,7 +646,7 @@ rows=[('最初の準備',None),('1','「設定」の依頼者・担当者・業�
 *AGENDA,('毎日の会議での操作',None),('1','会議前に、各自が台帳のステータスと次アクションを更新する'),('2','「会議ビュー」で期限超過・本日期限・期限間近の業務から確認する'),('3','決まったことは「開く」から台帳へ移動し、次アクションとその期日に書く'),
 ('業務が終わったら',None),('1','完了日と初回確認（OK／差戻し）を入力する。完了日を入れると自動でCompletedになる（ステータスの変更は不要）'),('2','遅れ・期限変更・差戻しがあった業務は、原因を選ぶ'),
 ('KPIの定義',None),('OTD','完了日 ≦ 調整後の期限 の割合。調整後が空欄なら当初期日で判定'),('FCA','完了日 ≦ 当初の完了期日 の割合。当初期日は後から書き換えない'),('FTR','完了した業務のうち、初回確認が「OK」の割合'),('対象外','Cancelledは全KPIから除外'),
-('業務負荷の見方',None),('負荷率','「担当者別」で赤（100%超）のメンバーを確認し、業務の振り直しか期限の調整を相談する'),('計算方法','残り作業（サイズの日数。In Progressは50%）を、期限までの平日に均等に割り振り、使える日数で割る'),('推移の見方',None),('推移グラフ','未完了・期限超過・新規依頼・完了の件数と平均リードタイムを、月次か週次で確認する'),('月次報告の出力',None),('1','「月次報告」の対象月（黄色）を選ぶ。1〜3は自動で表示される'),('2','4〜6の黄色の欄に、振り返り・改善施策・翌月の方針を書く'),('3','「月次報告」を開いた状態で「ファイル」→「印刷」（または「エクスポート」）からPDFにする。A4横3ページ'),('業務種別ごとの進捗',None),('見方','「業務種別別」シートで、期間と担当者を選ぶと表とグラフが切り替わる'),('注意',None),('行数',f'台帳は{R1-R0+1}件分'),('編集できるセル','業務台帳のB〜Q列と、ほかのシートの黄色のセルだけ編集できる（数式を守るため）。台帳は並べ替えできないが、絞り込みはできる'),('保護の解除','校閲タブの「シート保護の解除」で解除できる（パスワードなし）'),('一覧にない値','「設定」にない担当者・業務種別や、選択肢にない値が入っている。未完了の業務は会議ビューにも表示される'),('停滞アラート','次アクション遅れ：次アクションの期日超過 ／ 着手遅れ：期限が近いのにNot Started ／ 次アクション未設定：In Progressで次アクションが空欄')]
+('業務負荷の見方',None),('負荷率','「担当者別」で赤（100%超）のメンバーを確認し、業務の振り直しか期限の調整を相談する'),('計算方法','残り作業（サイズの日数。In Progressは50%）を、期限までの平日に均等に割り振り、使える日数で割る'),('推移の見方',None),('推移グラフ','未完了・期限超過・新規依頼・完了の件数と平均リードタイムを、月次か週次で確認する'),('ガントチャートの見方',None),('使う場面','週1回の業務の割り振り。担当者順に並べて、期限の重なりと遅れを確認する'),('期間','「設定」のガントチャートの表示期間（1〜12か月）と、「ガントチャート」の表示を始める週で変える'),('注意点','線の始まりは依頼日で、実際に着手した日ではない'),('月次報告の出力',None),('1','「月次報告」の対象月（黄色）を選ぶ。1〜3は自動で表示される'),('2','4〜6の黄色の欄に、振り返り・改善施策・翌月の方針を書く'),('3','「月次報告」を開いた状態で「ファイル」→「印刷」（または「エクスポート」）からPDFにする。A4横3ページ'),('業務種別ごとの進捗',None),('見方','「業務種別別」シートで、期間と担当者を選ぶと表とグラフが切り替わる'),('注意',None),('行数',f'台帳は{R1-R0+1}件分'),('編集できるセル','業務台帳のB〜Q列と、ほかのシートの黄色のセルだけ編集できる（数式を守るため）。台帳は並べ替えできないが、絞り込みはできる'),('保護の解除','校閲タブの「シート保護の解除」で解除できる（パスワードなし）'),('一覧にない値','「設定」にない担当者・業務種別や、選択肢にない値が入っている。未完了の業務は会議ビューにも表示される'),('停滞アラート','次アクション遅れ：次アクションの期日超過 ／ 着手遅れ：期限が近いのにNot Started ／ 次アクション未設定：In Progressで次アクションが空欄')]
 if SAMPLE: rows.insert(2,('2',f'「業務台帳」のサンプル（B{R0}〜Q{R0+len(SM)-1}）を選択し、Deleteキーで消す（業務No.は残し、行ごと削除しない）'))
 for i,(a,b,*c) in enumerate(rows,3):
     c=c[0] if c else None
