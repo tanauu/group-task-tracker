@@ -1,0 +1,12 @@
+# 実データの混入防止：雛形以外のExcelは登録しない
+*.xlsx
+*.xlsm
+*.xls
+*.csv
+!templates/グループ業務管理表.xlsx
+!templates/グループ業務管理表_サンプル入り.xlsx
+!templates/Group_Task_Tracker.xlsx
+!templates/Group_Task_Tracker_Sample.xlsx
+~$*
+dist/
+__pycache__/

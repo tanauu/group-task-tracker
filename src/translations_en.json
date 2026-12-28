@@ -1,0 +1,1426 @@
+[
+ [
+  "次アクション遅れ：次アクションの期日超過 ／ 着手遅れ：期限が近いのにNot Started ／ 次アクション未設定：In Progressで次アクションが空欄",
+  "Next action late: its due date has passed / Late start: Not Started although the due date is near / No next action: In Progress with next action blank"
+ ],
+ [
+  "「業務台帳」のサンプル（B{R0}〜P{R0+len(SM)-1}）を選択し、Deleteキーで消す（業務No.は残し、行ごと削除しない）",
+  "In the Task Log, select the sample data (B{R0}:P{R0+len(SM)-1}) and press Delete. Keep the Task No. column and do not delete rows"
+ ],
+ [
+  "「業務台帳」のサンプル（B{R0}〜Q{R0+len(SM)-1}）を選択し、Deleteキーで消す（業務No.は残し、行ごと削除しない）",
+  "In the Task Log, select the sample data (B{R0}:Q{R0+len(SM)-1}) and press Delete. Keep the Task No. column and do not delete rows"
+ ],
+ [
+  "OTDは有効期限の月、FCAは当初期日の月、FTRは完了日の月で集計。未完了で期限を過ぎた業務は×、期限前の業務は対象外。目標未達は赤。",
+  "Month basis: OTD = effective due date, FCA = original due date, FTR = done date. Open tasks past due count as missed; tasks not yet due are excluded. Red = below target."
+ ],
+ [
+  "← 入力できるのはこの黄色のセルだけ（選んだ人の業務だけ表示）。業務の内容は、一覧の右端の「開く」から業務台帳で更新します。",
+  "< This yellow cell is the only one to enter here (filters by member). To update a task, click Open on the right to go to the Task Log."
+ ],
+ [
+  "黄色の列に入力します。業務No.は記入済みなので、上の空行から順に使ってください。灰色の列は自動計算のため入力できません。",
+  "Fill in the yellow columns. Task No. is pre-filled, so use the first empty row. Gray columns are calculated and locked."
+ ],
+ [
+  "SSS=2時間、SS=半日、S=1日、M=2日、L=1週間、LL=2週間が目安（設定で変更可）。空欄はMとして計算",
+  "Guide: SSS = 2 hours, SS = half a day, S = 1 day, M = 2 days, L = 1 week, LL = 2 weeks (change in Settings). Blank counts as M"
+ ],
+ [
+  "残り作業を期限までの平日（休日を除く）に均等に割り振った目安です。担当者が未定の業務は「残り作業」だけ表示します。",
+  "A rough guide: work left is spread evenly over working days until the due date. Unassigned tasks show Work left only."
+ ],
+ [
+  "業務種別が9種類以上あります。行番号13〜21を選び、右クリック→「再表示」で残りの行とグラフが表示されます。",
+  "There are 9 or more categories. Select rows 13-21, right-click and choose Unhide to show the rest in the table and charts."
+ ],
+ [
+  "未完了と入力要確認の業務を、期限の早い順（同日なら優先度順）に表示。更新は右端の「開く」から台帳で行います。",
+  "Open tasks and entries to check, by earliest due date, then priority. Click Open on the right to update a task in the Task Log."
+ ],
+ [
+  "残り作業（サイズの日数。In Progressは50%）を、期限までの平日に均等に割り振り、使える日数で割る",
+  "Work left (size in days, 50% if In Progress) is spread over working days until the due date, then divided by capacity"
+ ],
+ [
+  "台帳のB〜P列と、黄色のセルだけ編集できる（数式を守るため）。台帳は並べ替えできないが、絞り込みはできる",
+  "Only Task Log columns B-P and yellow cells, to protect the formulas. The Task Log can be filtered but not sorted"
+ ],
+ [
+  "台帳のB〜Q列と、黄色のセルだけ編集できる（数式を守るため）。台帳は並べ替えできないが、絞り込みはできる",
+  "Only Task Log columns B-Q and yellow cells, to protect the formulas. The Task Log can be filtered but not sorted"
+ ],
+ [
+  "上の空行から順に入力します。業務No.は記入済み、ステータスは空欄ならNot Started扱いです。",
+  "Fill in from the first empty row. Task No. is pre-filled. A blank status counts as Not Started."
+ ],
+ [
+  "件数・完了率・期限超過・OTDは有効期限、FCAは当初期日、FTRは完了日が期間内の業務で計算します。",
+  "Tasks, Completion, Overdue and OTD use the effective due date; FCA uses the original due date; FTR uses the done date."
+ ],
+ [
+  "「設定」にない担当者・業務種別や、選択肢にない値が入っている。未完了の業務は会議ビューにも表示される",
+  "The entry has an assignee or category not in Settings, or a value not in the dropdown. Open tasks also appear in the Meeting sheet"
+ ],
+ [
+  "メンバーが11人以上のときは、行番号14〜35を選び、右クリック→「再表示」で残りを表示します。",
+  "For 11 or more members, select rows 14-35, right-click and choose Unhide."
+ ],
+ [
+  "台帳の次の空行に、依頼者・担当者・業務内容・業務種別・優先度・サイズ・依頼日・完了期日を入力する",
+  "In the next empty row of the Task Log, enter requester, assignee, task, category, priority, size, request date and original due date"
+ ],
+ [
+  "期限が期間内の業務を集計（Cancelledは除く）。黄色のセルで期間と担当者を変えられます。",
+  "Covers tasks due in the period (excluding Cancelled). Change the period and assignee in the yellow cells."
+ ],
+ [
+  "\"（\"&$BA$3&\"か月）。期間は「設定」のKPI集計の開始月と表示月数で変えられます。\"",
+  "\" (\"&$BA$3&\" months). Change the period with KPI start month and KPI months shown in Settings.\""
+ ],
+ [
+  "月〜日で集計。色は件数が多いほど濃く、5件以上で最も濃くなります。期限超過は含みません。",
+  "Weeks run Mon-Sun. Darker = more tasks, darkest at 5 or more. Overdue tasks are not included."
+ ],
+ [
+  "台帳の次の空行に、依頼者・担当者・業務内容・業務種別・優先度・依頼日・完了期日を入力する",
+  "In the next empty row of the Task Log, enter requester, assignee, task, category, priority, request date and original due date"
+ ],
+ [
+  "「設定」の依頼者・担当者・業務種別・KPI目標を書き換え、使える日数と会社の休日を入れる",
+  "In Settings, replace the requesters, assignees, categories and KPI targets, then enter capacity and company holidays"
+ ],
+ [
+  "「担当者別」で赤（100%超）のメンバーを確認し、業務の振り直しか期限の調整を相談する",
+  "In By Member, look for red (over 100%) and discuss reassigning tasks or moving due dates"
+ ],
+ [
+  "赤：100%超　黄：80〜100%　緑：80%未満。期限超過の業務は今週に含めます。",
+  "Red: over 100%. Yellow: 80-100%. Green: under 80%. Overdue work counts in this week."
+ ],
+ [
+  "過去の期限超過は、今の期限（調整後）で計算。期限を延ばすと、過去の件数も減ります。",
+  "Past overdue uses the current due date, so extending a date lowers past counts."
+ ],
+ [
+  "In Progressの業務は、サイズの日数にこの割合を掛けて残りの作業とみなす",
+  "For In Progress tasks, work left = size in days x this rate"
+ ],
+ [
+  "未完了・期限超過・新規依頼・完了の件数と平均リードタイムを、月次か週次で確認する",
+  "In the Trends sheet, check open, overdue, new and completed tasks and lead time, monthly or weekly"
+ ],
+ [
+  "ステータスをCompletedにし、完了日と初回確認（OK／差戻し）を入力する",
+  "Set the status to Completed and enter the done date and first review (OK / Rework)"
+ ],
+ [
+  "黄色のセルで切り替えられます。一番下の行は、基準日（今日）時点の途中経過です。",
+  "Change the view in the yellow cells. The last row is the current period to date."
+ ],
+ [
+  "平均リードタイム：その期間に完了した業務の、依頼日から完了日までの暦日の平均。",
+  "Avg lead time: calendar days from request to done, for tasks completed in the period."
+ ],
+ [
+  "会議や定常業務を除き、台帳の業務に使える日数。担当者ごとの欄が空欄の人に使う",
+  "Days per week for logged tasks, excluding meetings and routine work. Used when a member has no value"
+ ],
+ [
+  "暦日。Not Startedのまま残日数がこの値以下で「着手遅れ」と表示",
+  "Calendar days. Shows Late start when still Not Started at or below this value"
+ ],
+ [
+  "依頼者による1回目の確認結果。再提出でOKになっても「差戻し」のまま残す",
+  "Result of the first review by the requester. Keep Rework even if the resubmission is OK"
+ ],
+ [
+  "メンバーは「設定」から自動で表示されます。業務の偏りと遅れの確認用です。",
+  "Members come from the Settings sheet. Use this to spot uneven workload and delays."
+ ],
+ [
+  "会議や定常業務を除き、台帳の業務に使える日数。空欄なら標準の日数で計算",
+  "Days per week for logged tasks, excluding meetings and routine work. Blank = default capacity"
+ ],
+ [
+  "この月から集計する。日付は月のどの日でもよい（例: 2026/4/1）",
+  "KPIs start from this month. Any day of the month works (e.g. 2026/4/1)"
+ ],
+ [
+  "決まったことは「開く」から台帳へ移動し、次アクションとその期日に書く",
+  "Click Open to go to the task, then record what was decided as the next action and its due date"
+ ],
+ [
+  "「業務種別別」シートで、期間と担当者を選ぶと表とグラフが切り替わる",
+  "In the By Category sheet, choose a period and assignee to update the table and charts"
+ ],
+ [
+  "完了日 ≦ 調整後の期限 の割合。調整後が空欄なら当初期日で判定",
+  "Share of tasks done on or before the adjusted due date. If blank, the original due date is used"
+ ],
+ [
+  "完了日 ≦ 当初の完了期日 の割合。当初期日は後から書き換えない",
+  "Share of tasks done on or before the original due date. Do not change that date later"
+ ],
+ [
+  "KPI集計の開始月から何か月分を表示するか。1〜36の整数で入力",
+  "How many months to show from the KPI start month. Enter a whole number from 1 to 36"
+ ],
+ [
+  "「会議ビュー」で期限超過・本日期限・期限間近の業務から確認する",
+  "In the Meeting sheet, start with tasks that are overdue, due today or due soon"
+ ],
+ [
+  "入力する。会議ビューは担当者の絞り込みだけ、業務台帳はB〜Q列",
+  "Enter here. Meeting: assignee filter only. Task Log: columns B-Q"
+ ],
+ [
+  "通常はこのまま（今日の日付）。過去時点で見たいときだけ上書き",
+  "Leave as is (today). Overwrite only to view the status as of a past date"
+ ],
+ [
+  "校閲タブの「シート保護の解除」で解除できる（パスワードなし）",
+  "Review tab > Unprotect Sheet (no password)"
+ ],
+ [
+  "黄色のセルを編集すると、台帳の選択肢と判定に反映されます。",
+  "Edit the yellow cells. Changes apply to the dropdowns and checks in the Task Log."
+ ],
+ [
+  "月初日を入力（例: 2028/3/1）。その月末までを集計",
+  "Enter the first day of the month (e.g. 2028/3/1). Counts through the end of that month"
+ ],
+ [
+  "「設定」の依頼者・担当者・業務種別・KPI目標を書き換える",
+  "In Settings, replace the requesters, assignees, categories and KPI targets"
+ ],
+ [
+  "依頼者がOKした日。ステータスもCompletedにする",
+  "The date the requester accepted the work. Also set the status to Completed"
+ ],
+ [
+  "会議前に、各自が台帳のステータスと次アクションを更新する",
+  "Before the meeting, each member updates status and next action in the Task Log"
+ ],
+ [
+  "日付で入力してください（例: 2026/12/28）。",
+  "Enter a date (e.g. 2026/12/28)."
+ ],
+ [
+  "日付で入力してください（例: 2026/12/29）。",
+  "Enter a date (e.g. 2026/12/29)."
+ ],
+ [
+  "1〜36の整数。例: 6＝半年、12＝1年、24＝2年",
+  "Whole number from 1 to 36 (e.g. 6, 12 or 24)"
+ ],
+ [
+  "最初に約束した期日。後から変更しない（FCAの基準）",
+  "The date first promised. Do not change it later (basis for FCA)"
+ ],
+ [
+  "月初日を入力してください（例: 2027/4/1）。",
+  "Enter the first day of the month (e.g. 2027/4/1)."
+ ],
+ [
+  "月初日を入力してください（例: 2028/3/1）。",
+  "Enter the first day of the month (e.g. 2028/3/1)."
+ ],
+ [
+  "Cancelledと依頼日が空欄の業務は含みません。",
+  "Excludes Cancelled tasks and tasks with no request date."
+ ],
+ [
+  "土日以外の休みを1日ずつ入力。負荷率の計算から除く",
+  "Enter each non-weekend holiday. These days are excluded from the load rate"
+ ],
+ [
+  "入力しない。自動で計算・表示され、ロックされている",
+  "Do not enter. Calculated automatically and locked"
+ ],
+ [
+  "期限を変えたときだけ入力。空欄なら当初期日で判定",
+  "Enter only if the date changed. If blank, the original due date is used"
+ ],
+ [
+  "遅れ・期限変更・差戻しがあった業務は、原因を選ぶ",
+  "If there was a delay, date change or rework, choose the cause"
+ ],
+ [
+  "2日程度の業務。サイズが空欄の業務もMとして計算",
+  "About 2 days of work. A blank size also counts as M"
+ ],
+ [
+  "業務種別ごとの OTD / FCA / FTR",
+  "OTD / FCA / FTR by category"
+ ],
+ [
+  "月次＝直近12か月、週次＝直近12週（月〜日）",
+  "Monthly = last 12 months. Weekly = last 12 weeks (Mon-Sun)"
+ ],
+ [
+  "暦日。残日数がこの値以下で「期限間近」と表示",
+  "Calendar days. Shows Due soon when days left is at or below this value"
+ ],
+ [
+  "完了した業務のうち、初回確認が「OK」の割合",
+  "Share of finished tasks whose first review was OK"
+ ],
+ [
+  "期限変更・遅れ・差戻しがあった業務だけ選ぶ",
+  "Choose only for tasks with a date change, delay or rework"
+ ],
+ [
+  "OTD / FCA / FTR の月次推移",
+  "Monthly OTD / FCA / FTR"
+ ],
+ [
+  "今後4週間の負荷（期限が来る未完了の件数）",
+  "Workload, next 4 weeks (open tasks by due date)"
+ ],
+ [
+  "'今週','来週','2週後','3週後'",
+  "'This week','Next week','In 2 weeks','In 3 weeks'"
+ ],
+ [
+  "負荷率（その週の作業日数 ÷ 使える日数）",
+  "Load rate (work days in the week / capacity)"
+ ],
+ [
+  "\"今週\",\"来週\",\"2週後\",\"3週後\"",
+  "\"This week\",\"Next week\",\"In 2 weeks\",\"In 3 weeks\""
+ ],
+ [
+  "入力もれ。今すぐ入力が必要（業務台帳のみ）",
+  "Missing entry. Fill in now (Task Log only)"
+ ],
+ [
+  "← 選ぶと、その人の業務だけ表示されます",
+  "< Choose a member to show only their tasks"
+ ],
+ [
+  "月初日を入力。ここから24か月分を集計",
+  "Enter the first day of the month. KPIs cover 24 months from here"
+ ],
+ [
+  "「設定」の業務種別に追加してください。",
+  "Add this category in the Settings sheet first."
+ ],
+ [
+  "月初日を入力（例: 2027/4/1）",
+  "Enter the first day of the month (e.g. 2027/4/1)"
+ ],
+ [
+  "今月の OTD / FCA / FTR",
+  "This month: OTD / FCA / FTR"
+ ],
+ [
+  "表示は期限の早い{N}件までです。残り",
+  "Showing the {N} tasks with the earliest due dates. "
+ ],
+ [
+  "遅れ・差戻しの原因\\n（該当時に必須）",
+  "Cause of delay / rework\\n(if any)"
+ ],
+ [
+  "「設定」の依頼者に追加してください。",
+  "Add this requester in the Settings sheet first."
+ ],
+ [
+  "「設定」の担当者に追加してください。",
+  "Add this assignee in the Settings sheet first."
+ ],
+ [
+  "終了月が開始月より前になっています。",
+  "The To month is before the From month."
+ ],
+ [
+  "Cancelledは全KPIから除外",
+  "Cancelled tasks are excluded from all KPIs"
+ ],
+ [
+  "0.1〜7の数字で入力してください。",
+  "Enter a number from 0.1 to 7."
+ ],
+ [
+  "OTD（調整後の期限の順守率）と目標",
+  "OTD (vs. adjusted due date) and target"
+ ],
+ [
+  "遅れ・差戻しの原因（表の24か月）",
+  "Causes of delay / rework (24 months)"
+ ],
+ [
+  "1〜36の整数で入力してください。",
+  "Enter a whole number from 1 to 36."
+ ],
+ [
+  "件は業務台帳で確認してください。",
+  " more are in the Task Log."
+ ],
+ [
+  "FCA（当初期日の順守率）と目標",
+  "FCA (vs. original due date) and target"
+ ],
+ [
+  "調整後の期限\\n（変更時のみ）",
+  "Adjusted due\\n(if changed)"
+ ],
+ [
+  "期待値の記載ルールが未定だった",
+  "No rule for writing expected values"
+ ],
+ [
+  "OTD（調整後の期限の順守率）",
+  "OTD (vs. adjusted due date)"
+ ],
+ [
+  "担当者別の負荷率（今後4週間）",
+  "Load rate by assignee (next 4 weeks)"
+ ],
+ [
+  "遅れ・差戻しの原因（表示期間）",
+  "Causes of delay / rework (period shown)"
+ ],
+ [
+  "仮置きの値。実際の目標に変更",
+  "Placeholder. Replace with your actual target"
+ ],
+ [
+  "測定データの受領が1週間遅れ",
+  "Measurement data arrived a week late"
+ ],
+ [
+  "台帳は{R1-R0+1}件分",
+  "The Task Log holds {R1-R0+1} tasks"
+ ],
+ [
+  "In Progressの残り",
+  "In Progress: work left"
+ ],
+ [
+  "期限が来る週（未完了の件数）",
+  "Open tasks by due week"
+ ],
+ [
+  "未完了で期限を過ぎた業務は×",
+  "Open tasks past due count as missed"
+ ],
+ [
+  "入力もれ（今すぐ入力が必要）",
+  "Missing entry (fill in now)"
+ ],
+ [
+  "テストケース作成（50件）",
+  "Write test cases (50)"
+ ],
+ [
+  "型番不明の3点を問い合わせ",
+  "Ask about 3 unknown part numbers"
+ ],
+ [
+  "会議資料テンプレートの作成",
+  "Create meeting material template"
+ ],
+ [
+  "FCA（当初期日の順守率）",
+  "FCA (vs. original due date)"
+ ],
+ [
+  "業務種別ごとの進捗とKPI",
+  "Progress and KPIs by Category"
+ ],
+ [
+  "業務種別ごとの進捗（件数）",
+  "Progress by category (tasks)"
+ ],
+ [
+  "直近7日の 新規 / 完了",
+  "Last 7 days: new / done"
+ ],
+ [
+  "期限超過件数\\n（期間末）",
+  "Overdue\\n(period end)"
+ ],
+ [
+  "平均リードタイム\\n（日）",
+  "Avg lead time\\n(days)"
+ ],
+ [
+  "未完了・期限超過件数の推移",
+  "Open and overdue tasks"
+ ],
+ [
+  "FTR（一発OK率）と目標",
+  "FTR (first-time OK) and target"
+ ],
+ [
+  "# 月の行、合計行、目標行",
+  "# rows"
+ ],
+ [
+  "基準日（通常は変更しない）",
+  "As-of date (normally leave as is)"
+ ],
+ [
+  "① 登録するときに入力する",
+  "1. Enter when registering"
+ ],
+ [
+  "グループ業務 会議ビュー",
+  "Group Task Meeting View"
+ ],
+ [
+  "評価手順書のレビュー反映",
+  "Apply review comments to test procedure"
+ ],
+ [
+  "依頼者Aに最終確認を依頼",
+  "Ask Requester A for final check"
+ ],
+ [
+  "データベース項目の棚卸し",
+  "Review database items"
+ ],
+ [
+  "月次報告の数値取りまとめ",
+  "Compile monthly report figures"
+ ],
+ [
+  "一覧から選んでください。",
+  "Choose from the list."
+ ],
+ [
+  "未完了件数\\n（期間末）",
+  "Open\\n(period end)"
+ ],
+ [
+  "業務サイズ（日数の目安）",
+  "Task size (guide in days)"
+ ],
+ [
+  "(21, '業務負荷')",
+  "(21, 'Workload')"
+ ],
+ [
+  "② 進捗に応じて入力する",
+  "2. Enter as work progresses"
+ ],
+ [
+  "ステータス（変更不可）",
+  "Status (do not change)"
+ ],
+ [
+  "遅れ・差戻し\\nの原因",
+  "Cause of\\ndelay / rework"
+ ],
+ [
+  "評価データの集計と報告",
+  "Compile and report test data"
+ ],
+ [
+  "軸の単位を直して再提出",
+  "Fix axis units and resubmit"
+ ],
+ [
+  "新規依頼件数と完了件数",
+  "New requests and completed tasks"
+ ],
+ [
+  "\"m/d\")&\"〜\",",
+  "\"m/d\"),"
+ ],
+ [
+  "入力しない（自動計算）",
+  "Do not enter (calculated)"
+ ],
+ [
+  "依頼内容・要件の不足",
+  "Unclear request / requirements"
+ ],
+ [
+  "期限間近とみなす日数",
+  "Due soon threshold"
+ ],
+ [
+  "着手遅れとみなす日数",
+  "Late start threshold"
+ ],
+ [
+  "自動計算（入力不可）",
+  "Calculated (do not edit)"
+ ],
+ [
+  "完了期日\\n（当初）",
+  "Original\\ndue date"
+ ],
+ [
+  "次アクション\\n期日",
+  "Next action\\ndue"
+ ],
+ [
+  "操作マニュアルの更新",
+  "Update operation manual"
+ ],
+ [
+  "不具合ログの一次解析",
+  "Initial analysis of fault logs"
+ ],
+ [
+  "他車種との比較表作成",
+  "Comparison table with other models"
+ ],
+ [
+  "過去不具合の傾向調査",
+  "Study past fault trends"
+ ],
+ [
+  "FTR（一発OK率）",
+  "FTR (first-time OK)"
+ ],
+ [
+  "('残り作業',9)",
+  "('Work left',9)"
+ ],
+ [
+  "OTD：有効期限の月",
+  "OTD: month of effective due date"
+ ],
+ [
+  "FCA：当初期日の月",
+  "FCA: month of original due date"
+ ],
+ [
+  "期限前の業務は対象外",
+  "Tasks not yet due are excluded"
+ ],
+ [
+  "担当者（メンバー）",
+  "Assignees (members)"
+ ],
+ [
+  "遅れ・差戻しの原因",
+  "Causes of delay / rework"
+ ],
+ [
+  "仕様・優先度の変更",
+  "Spec or priority change"
+ ],
+ [
+  "KPI集計の開始月",
+  "KPI start month"
+ ],
+ [
+  "試験結果のグラフ化",
+  "Chart test results"
+ ],
+ [
+  "集計元データを依頼",
+  "Request source data"
+ ],
+ [
+  "次アクション未設定",
+  "No next action"
+ ],
+ [
+  "業務種別で絞り込み",
+  "Filter by category"
+ ],
+ [
+  "有効期限の月で集計",
+  "Counted by month of effective due date"
+ ],
+ [
+  "業務種別ごとの進捗",
+  "Progress by category"
+ ],
+ [
+  "('2週後',9)",
+  "('W2',9)"
+ ],
+ [
+  "('3週後',9)",
+  "('W3',9)"
+ ],
+ [
+  "使える日数\\n/週",
+  "Capacity\\n(days/wk)"
+ ],
+ [
+  "残り作業\\n（日）",
+  "Work left\\n(days)"
+ ],
+ [
+  "推移グラフ',5)",
+  "Trends',5)"
+ ],
+ [
+  "# ---- 推移",
+  "# ---- Trends"
+ ],
+ [
+  "FTR：完了日の月",
+  "FTR: month of done date"
+ ],
+ [
+  "入力しない（自動）",
+  "Do not enter (auto)"
+ ],
+ [
+  "他業務の割り込み",
+  "Interrupted by other work"
+ ],
+ [
+  "他部署・情報待ち",
+  "Waiting on others / information"
+ ],
+ [
+  "進捗に応じて更新",
+  "Update as work progresses"
+ ],
+ [
+  "診断仕様書の改訂",
+  "Revise diagnostic specification"
+ ],
+ [
+  "部品リストの整備",
+  "Clean up parts list"
+ ],
+ [
+  "対象範囲を決める",
+  "Define the scope"
+ ],
+ [
+  "次アクション遅れ",
+  "Next action late"
+ ],
+ [
+  "ステータス要確認",
+  "Check status"
+ ],
+ [
+  "完了期日（当初）",
+  "Original due date"
+ ],
+ [
+  "担当者で絞り込み",
+  "Filter by assignee"
+ ],
+ [
+  "直近30日の完了",
+  "Done, last 30 days"
+ ],
+ [
+  "業務が終わったら",
+  "When a task is finished"
+ ],
+ [
+  "使える日数の標準",
+  "Default capacity"
+ ],
+ [
+  "0.0\"日/週\"",
+  "0.0\" days/wk\""
+ ],
+ [
+  "1週間程度の業務",
+  "About a week of work"
+ ],
+ [
+  "('今週',9)",
+  "('W0',9)"
+ ],
+ [
+  "('来週',9)",
+  "('W1',9)"
+ ],
+ [
+  "一覧にない担当者",
+  "Not in member list"
+ ],
+ [
+  "平均リードタイム",
+  "Average lead time"
+ ],
+ [
+  "【集計のルール】",
+  "Month basis"
+ ],
+ [
+  "KPIの表示月数",
+  "KPI months shown"
+ ],
+ [
+  "2時間程度の業務",
+  "About 2 hours of work"
+ ],
+ [
+  "（完了時に必須）",
+  "(when done)"
+ ],
+ [
+  "2週間程度の業務",
+  "About 2 weeks of work"
+ ],
+ [
+  "'サイズSSS'",
+  "'Size SSS'"
+ ],
+ [
+  "担当者別の状況",
+  "Status by Assignee"
+ ],
+ [
+  "確認不足・ミス",
+  "Insufficient check / error"
+ ],
+ [
+  "対象車種を追加",
+  "More models added"
+ ],
+ [
+  "技術資料の翻訳",
+  "Translate technical document"
+ ],
+ [
+  "業務内容未入力",
+  "Missing task"
+ ],
+ [
+  "初回確認未入力",
+  "Missing first review"
+ ],
+ [
+  "7日以内に期限",
+  "Due in 7 days"
+ ],
+ [
+  "期間（開始月）",
+  "From (month)"
+ ],
+ [
+  "期間（終了月）",
+  "To (month)"
+ ],
+ [
+  "本日・期限間近",
+  "Due today / soon"
+ ],
+ [
+  "業務を登録する",
+  "Register a task"
+ ],
+ [
+  "編集できるセル",
+  "Editable cells"
+ ],
+ [
+  "使える日数/週",
+  "Capacity (days/wk)"
+ ],
+ [
+  "半日程度の業務",
+  "About half a day of work"
+ ],
+ [
+  "一覧にない原因",
+  "Cause not in list"
+ ],
+ [
+  "未入力・一覧外",
+  "Blank / not in list"
+ ],
+ [
+  "業務負荷の見方",
+  "Reading the workload"
+ ],
+ [
+  "'推移グラフ'",
+  "'Trends'"
+ ],
+ [
+  "'サイズSS'",
+  "'Size SS'"
+ ],
+ [
+  "0.0#\"日\"",
+  "0.0#\" days\""
+ ],
+ [
+  "'アラート')",
+  "'Alerts')"
+ ],
+ [
+  "('サイズ\\n",
+  "('Size\\n"
+ ],
+ [
+  "1日程度の業務",
+  "About 1 day of work"
+ ],
+ [
+  "'サイズLL'",
+  "'Size LL'"
+ ],
+ [
+  "'メンバー'+",
+  "'Member '+"
+ ],
+ [
+  "見積りの甘さ",
+  "Underestimated effort"
+ ],
+ [
+  "登録時に入力",
+  "Enter when registering"
+ ],
+ [
+  "構成案を共有",
+  "Share draft outline"
+ ],
+ [
+  "担当者未入力",
+  "Missing assignee"
+ ],
+ [
+  "完了日未入力",
+  "Missing done date"
+ ],
+ [
+  "完了日が未来",
+  "Future done date"
+ ],
+ [
+  "入力値の確認",
+  "Check your entry"
+ ],
+ [
+  "OK,差戻し",
+  "OK,Rework"
+ ],
+ [
+  "調整後の期限",
+  "Adjusted due date"
+ ],
+ [
+  "優先度「高」",
+  "High priority"
+ ],
+ [
+  "KPIの定義",
+  "KPI definitions"
+ ],
+ [
+  "停滞アラート",
+  "Stalled alerts"
+ ],
+ [
+  "次アクション",
+  "Next action"
+ ],
+ [
+  "'サイズS'",
+  "'Size S'"
+ ],
+ [
+  "'サイズM'",
+  "'Size M'"
+ ],
+ [
+  "'サイズL'",
+  "'Size L'"
+ ],
+ [
+  "0.0\"日\"",
+  "0.0\" days\""
+ ],
+ [
+  "一覧にない値",
+  "Not in list"
+ ],
+ [
+  "依頼日未入力",
+  "Missing request date"
+ ],
+ [
+  "新規依頼件数",
+  "New requests"
+ ],
+ [
+  "'新規依頼'",
+  "'New requests'"
+ ],
+ [
+  "目標未達は赤",
+  "Red = below target"
+ ],
+ [
+  "'入力する'",
+  "'Enter here'"
+ ],
+ [
+  "（空欄＝中）",
+  "(blank=Med)"
+ ],
+ [
+  "（空欄＝M）",
+  "(blank=M)"
+ ],
+ [
+  "'オレンジ'",
+  "'Orange'"
+ ],
+ [
+  "'依頼者A'",
+  "'Requester A'"
+ ],
+ [
+  "'依頼者B'",
+  "'Requester B'"
+ ],
+ [
+  "'依頼者C'",
+  "'Requester C'"
+ ],
+ [
+  "開発・設計",
+  "Development"
+ ],
+ [
+  "評価・試験",
+  "Testing"
+ ],
+ [
+  "調査・解析",
+  "Analysis"
+ ],
+ [
+  "会議・調整",
+  "Coordination"
+ ],
+ [
+  "0\"日前\"",
+  "0\" days\""
+ ],
+ [
+  "期日未入力",
+  "Missing due date"
+ ],
+ [
+  "原因未入力",
+  "Missing cause"
+ ],
+ [
+  "高,中,低",
+  "High,Medium,Low"
+ ],
+ [
+  "入力要確認",
+  "Entry check"
+ ],
+ [
+  "種別未入力",
+  "No category"
+ ],
+ [
+  "最初の準備",
+  "Getting started"
+ ],
+ [
+  "毎日の会議",
+  "Daily meeting"
+ ],
+ [
+  "保護の解除",
+  "Unprotecting"
+ ],
+ [
+  "会議ビュー",
+  "Meeting"
+ ],
+ [
+  "業務種別別",
+  "By Category"
+ ],
+ [
+  "月次KPI",
+  "Monthly KPI"
+ ],
+ [
+  "業務No.",
+  "Task No."
+ ],
+ [
+  "ステータス",
+  "Status"
+ ],
+ [
+  "OTD目標",
+  "OTD target"
+ ],
+ [
+  "FCA目標",
+  "FCA target"
+ ],
+ [
+  "FTR目標",
+  "FTR target"
+ ],
+ [
+  "KPI目標",
+  "KPI target"
+ ],
+ [
+  "会社の休日",
+  "Company holidays"
+ ],
+ [
+  "サイズSの",
+  "Size S"
+ ],
+ [
+  "'サイズ'",
+  "'Size'"
+ ],
+ [
+  "業務の推移",
+  "Task Trends"
+ ],
+ [
+  "月次,週次",
+  "Monthly,Weekly"
+ ],
+ [
+  "推移の見方",
+  "Reading the trends"
+ ],
+ [
+  "\" 〜 \"",
+  "\" to \""
+ ],
+ [
+  "0\"か月\"",
+  "0\" months\""
+ ],
+ [
+  "メンバー{",
+  "Member {"
+ ],
+ [
+  "資料作成",
+  "Documentation"
+ ],
+ [
+  "着手遅れ",
+  "Late start"
+ ],
+ [
+  "期限超過",
+  "Overdue"
+ ],
+ [
+  "本日期限",
+  "Due today"
+ ],
+ [
+  "対象件数",
+  "Tasks"
+ ],
+ [
+  "それ以降",
+  "Later"
+ ],
+ [
+  "期限間近",
+  "Due soon"
+ ],
+ [
+  "業務台帳",
+  "Task Log"
+ ],
+ [
+  "担当者別",
+  "By Member"
+ ],
+ [
+  "業務内容",
+  "Task"
+ ],
+ [
+  "業務種別",
+  "Category"
+ ],
+ [
+  "初回確認",
+  "First review"
+ ],
+ [
+  "有効期限",
+  "Effective due"
+ ],
+ [
+  "アラート",
+  "Alert"
+ ],
+ [
+  "種別キー",
+  "Category key"
+ ],
+ [
+  "担当キー",
+  "Assignee key"
+ ],
+ [
+  "集計単位",
+  "View by"
+ ],
+ [
+  "'月次'",
+  "'Monthly'"
+ ],
+ [
+  "\"週次\"",
+  "\"Weekly\""
+ ],
+ [
+  "完了件数",
+  "Completed"
+ ],
+ [
+  "'完了'",
+  "'Completed'"
+ ],
+ [
+  "'日')",
+  "'Days')"
+ ],
+ [
+  "負荷率'",
+  "Load rate'"
+ ],
+ [
+  "計算方法",
+  "Calculation"
+ ],
+ [
+  "（必須）",
+  "(required)"
+ ],
+ [
+  "色の意味",
+  "What the colors mean"
+ ],
+ [
+  "'黄色'",
+  "'Yellow'"
+ ],
+ [
+  "'灰色'",
+  "'Gray'"
+ ],
+ [
+  "依頼者{",
+  "Requester {"
+ ],
+ [
+  "'○×'",
+  "'YN'"
+ ],
+ [
+  "○件数",
+  "Met"
+ ],
+ [
+  "完了率",
+  "Completion"
+ ],
+ [
+  "対象外",
+  "Excluded"
+ ],
+ [
+  "使い方",
+  "How to Use"
+ ],
+ [
+  "依頼日",
+  "Requested"
+ ],
+ [
+  "優先度",
+  "Priority"
+ ],
+ [
+  "完了日",
+  "Done date"
+ ],
+ [
+  "残日数",
+  "Days left"
+ ],
+ [
+  "並び順",
+  "Sort key"
+ ],
+ [
+  "判定用",
+  "Status key"
+ ],
+ [
+  "未完了",
+  "Open"
+ ],
+ [
+  "基準日",
+  "As-of date"
+ ],
+ [
+  "全種別",
+  "All"
+ ],
+ [
+  "その他",
+  "Other"
+ ],
+ [
+  "差戻し",
+  "Rework"
+ ],
+ [
+  "'率'",
+  "'Rate'"
+ ],
+ [
+  "\"〜\"",
+  "\"-\""
+ ],
+ [
+  "依頼者",
+  "Requester"
+ ],
+ [
+  "担当者",
+  "Assignee"
+ ],
+ [
+  "'高'",
+  "'High'"
+ ],
+ [
+  "'中'",
+  "'Medium'"
+ ],
+ [
+  "'低'",
+  "'Low'"
+ ],
+ [
+  "\"高\"",
+  "\"High\""
+ ],
+ [
+  "\"中\"",
+  "\"Medium\""
+ ],
+ [
+  "\"低\"",
+  "\"Low\""
+ ],
+ [
+  "\"○\"",
+  "\"Y\""
+ ],
+ [
+  "\"×\"",
+  "\"N\""
+ ],
+ [
+  "停滞",
+  "Stalled"
+ ],
+ [
+  "見方",
+  "How to view"
+ ],
+ [
+  "注意",
+  "Notes"
+ ],
+ [
+  "行数",
+  "Capacity"
+ ],
+ [
+  "設定",
+  "Settings"
+ ],
+ [
+  "メモ",
+  "Notes*"
+ ],
+ [
+  "全員",
+  "All"
+ ],
+ [
+  "項目",
+  "Item"
+ ],
+ [
+  "説明",
+  "Description"
+ ],
+ [
+  "原因",
+  "Cause"
+ ],
+ [
+  "期間",
+  "Period"
+ ],
+ [
+  "期限",
+  "Due"
+ ],
+ [
+  "進捗",
+  "Progress"
+ ],
+ [
+  "件数",
+  "Tasks"
+ ],
+ [
+  "合計",
+  "Total"
+ ],
+ [
+  "目標",
+  "Target"
+ ],
+ [
+  "台帳",
+  "Log"
+ ],
+ [
+  "開く",
+  "Open"
+ ],
+ [
+  "月'",
+  "Month'"
+ ],
+ [
+  "§未",
+  "§none"
+ ],
+ [
+  "§外",
+  "§other"
+ ],
+ [
+  "値",
+  "Value"
+ ]
+]
