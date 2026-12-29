@@ -27,7 +27,8 @@ def same(a, b):
     return abs(a - b) < 1e-6 if isinstance(a, (int, float)) and isinstance(b, (int, float)) else a == b
 def mon(x, k): n = x.year * 12 + x.month - 1 + k; return D(n // 12, n % 12 + 1, 1)
 def sheets(wb):
-    k = "会議 台帳 議事 ガント 担当者 種別 KPI 推移 原因 月報 設定 使い方".split()
+    k = "会議 台帳 議事 ガント 担当者 種別 偏り KPI 推移 原因 月報 設定 使い方".split()
+    if len(wb.worksheets) <= 12: k.remove("偏り")   # v1.8.0以前
     if len(wb.worksheets) == 11: k.remove("議事")   # v1.6.0以前
     return dict(zip(k, wb.worksheets))
 
@@ -152,6 +153,26 @@ for i, c in enumerate(CAT):
     if not all(map(same, a, e)): bad.append((c, a, e))
 check("A14", "業務種別別の進捗とKPI", not bad, bad[:1])
 
+def cover(z, S):
+    q = [x for x in LIVE if x["H"] >= S]; bad = []; one = []
+    for i, c in enumerate(CAT):
+        n = [sum(x["E"] == c and x["C"] == m for x in q) for m in MEM]; t = sum(n); top = MEM[n.index(max(n))] + (" ほか" if n.count(max(n)) > 1 else "") if t else "-"
+        ju = "-" if not t else "件数が少ない" if t < 3 else "1人だけ" if sum(v > 0 for v in n) == 1 else "偏り" if max(n) / t >= .7 else "分散"; one += [f"{c}（{top}）"] if ju == "1人だけ" else []
+        a = [z[f"{k}{13+i}"].value for k in "BCDEFGHIJ"]; e = [t, sum(v > 0 for v in n), top, max(n) / t if t else "-", ju] + n
+        if not all(map(same, a, e)): bad.append((c, a, e))
+    if z["A4"].value != ("1人だけの業務種別：" + "、".join(one) if one else "1人だけで担当している業務種別はありません。"): bad.append(z["A4"].value)
+    if [z[f"{k}12"].value for k in "GHIJ"] != [len({x["E"] for x in q if x["C"] == m}) for m in MEM]: bad.append("種別の数")
+    return bad, {z[f"F{r}"].value for r in range(13, 19)}
+b, _ = cover(s["偏り"], mon(BASE, -5)); check("A26", "担当の偏り（直近6か月）", not b, b[:1])
+sv = [(x["C"], x["E"]) for x in rows]; k01 = rows[0]["K"], rows[1]["K"]
+for i, x in enumerate(rows):   # 5つの判定がすべて出るように担当を偏らせる
+    x["E"] = CAT[i % 4] if i > 1 else CAT[4]; x["C"] = {CAT[0]: "メンバーC", CAT[1]: "メンバーB" if i % 16 == 1 else "メンバーA"}.get(x["E"], x["C"])
+for x in rows: x["H"], x["_h"] = BASE - TD(3), x["H"]
+rows[0]["K"] = rows[1]["K"] = None; w, s2 = fill(JA); s2["偏り"]["B2"] = "全期間"; z = sheets(calc(w, "cv"))["偏り"]; LV = LIVE; b, ju = cover(z, D(1900, 1, 1))
+check("A27", "担当の偏りの判定5種類（全期間）", not b and ju == {"-", "件数が少ない", "1人だけ", "偏り", "分散"}, (b[:1], ju))
+for x, (c, e) in zip(rows, sv): x["C"], x["E"], x["H"] = c, e, x.pop("_h")
+rows[0]["K"], rows[1]["K"] = k01
+
 def trend(z, unit):
     bad = []
     for i in range(5, 17):
@@ -166,9 +187,9 @@ w, s2 = fill(JA); s2["推移"]["B2"] = "週次"; s2["原因"]["B2"] = "全期間
 
 def cause(z, S, E):
     q = [x for x in LIVE if x["P"] and S <= x["due"] < E]; n = [(sum(x["P"] == c for x in q), -i, c) for i, c in enumerate(CAU[:-1])]; rk = sorted(n, reverse=True); e = [(c, a) for a, _, c in rk] + [("その他", len(q) - sum(a for a, _, _ in rk))]
-    a = [(z[f"B{r}"].value, z[f"C{r}"].value) for r in range(8, 15)]; cum = 0; f = []
+    a = [(z[f"B{r}"].value, z[f"C{r}"].value) for r in range(9, 16)]; cum = 0; f = []
     for _, k in e[:-1]: f.append(k > 0 and round(cum / len(q), 6) < .8); cum += k
-    return a == e and [z[f"F{r}"].value == "○" for r in range(8, 14)] == f, (a, e)
+    return a == e and [z[f"F{r}"].value == "○" for r in range(9, 15)] == f and z["B16"].value in (None, "") and same(z["AD15"].value, 1) and [z[f"AE{r}"].value for r in range(9, 16)] == [c for c, _ in e], (a, e)
 o, i_ = cause(s["原因"], mon(BASE, -5), mon(BASE, 1)); check("A17", "原因分析（直近6か月、順位・累積・重点）", o, i_)
 o, i_ = cause(s3["原因"], D(1900, 1, 1), D(2999, 1, 1)); check("A18", "原因分析（全期間）", o, i_)
 
@@ -184,11 +205,16 @@ o, i_ = report(s3["月報"], D(2026, 11, 1)); check("A20", "月次報告（前�
 for m in (1, 2, 3, 4, 6, 12):
     w = openpyxl.load_workbook(JAS); s2 = sheets(w); s2["設定"]["K25"] = BASE; s2["設定"]["K27"] = m; s2["ガント"]["O2"] = -3; q = sheets(calc(w, f"g{m}"))["ガント"]
     ds = [day(q.cell(7, n).value) for n in range(7, 72)]; ds = [x for x in ds if x]; sp = 6 if m > 3 else 0; ok = bool(ds); n = 0
-    for r in range(8, 48):
+    for r in range(8, 58):
         if not q[f"B{r}"].value: continue
         n += 1; due, org = [D(1899, 12, 30) + TD(int(q[f"{c}{r}"].value)) if isinstance(q[f"{c}{r}"].value, (int, float)) else day(q[f"{c}{r}"].value) for c in ("CE", "CD")]; lw = lambda v: v - TD(max(0, v.weekday() - 4))
         for k, x in enumerate(ds): ok &= (q.cell(r, 7 + k).value or "") == ("●" if x <= lw(due) <= x + TD(sp) else "▽" if org != due and x <= lw(org) <= x + TD(sp) else "")
     check("A21", f"ガントチャートの期間{m}か月と●▽の位置", ok and n == 7, (len(ds), n))
+
+# ガントの件数の上限
+gd = [dict(x, K="In Progress", L=None) for x in rows[:70]]; w, s2 = fill(JA, gd); q = sheets(calc(w, "g50"))["ガント"]
+op = sorted((x["due"], i) for i, x in enumerate(gd)); a = [q[f"B{r}"].value for r in range(8, 58)]
+check("A30", "ガントチャートは期限順に50件まで、残りの件数を案内", a == [rows[i]["no"] for _, i in op[:50]] and "残り20件" in q["A5"].value, (a[:3], q["A5"].value))
 
 # 設定チェック
 def setting(**ch):
@@ -225,6 +251,31 @@ o = minutes(z, "要対応だけ", BASE - TD(20)); check("A25a", "議事録（要
 ex = "メンバーA、メンバーC、メンバーD、依頼者A（依頼者）　欠席：メンバーB"; check("A25d", "参加者（欠席、依頼者、両方に名前がある人は1回だけ）", z["C12"].value == ex and z["N12"].value == "参加者：" + ex, z["C12"].value)
 check("A25c", "件名の日付と曜日", z["C8"].value.endswith("12/29（火）"), z["C8"].value)
 
+# 上限いっぱい（業務種別20、原因15）
+C20 = CAT[:-1] + [f"種別{i}" for i in range(6, 20)] + ["その他"]; P15 = CAU[:-1] + [f"原因{i}" for i in range(7, 15)] + ["その他"]; RR = random.Random(5)
+big = [dict(x, E=RR.choices(C20, weights=range(1, 21))[0], P=RR.choice(P15) if RR.random() < .7 else None) for x in rows]; bl = [x for x in big if x["st"] != "Cancelled"]
+w, s2 = fill(JA, big); st = s2["設定"]
+for i, c in enumerate(C20): st[f"E{6+i}"] = c
+for i, c in enumerate(P15): st[f"G{5+i}"] = c
+s2["種別"]["B2"], s2["種別"]["D2"] = D(2026, 1, 1), D(2027, 3, 1); s2["原因"]["B2"] = s2["偏り"]["B2"] = "全期間"; s2["月報"]["K1"] = D(2026, 12, 1); z = sheets(calc(w, "big"))
+lim = lambda a, b, q: [x for x in q if a <= x["due"] < b]; p = lim(D(2026, 1, 1), D(2027, 4, 1), bl)
+e = [(c, sum(x["E"] == c for x in p)) for c in C20]; a = [(z["種別"][f"A{r}"].value, z["種別"][f"B{r}"].value) for r in range(6, 26)]
+check("A28a", "業務種別20個：業務種別別", a == e and z["種別"]["B26"].value == 0 and z["種別"]["B27"].value == len(p), (a[-3:], e[-3:]))
+a = [(z["偏り"][f"A{r}"].value, z["偏り"][f"B{r}"].value) for r in range(13, 33)]; check("A28b", "業務種別20個：担当の偏り", a == [(c, sum(x["E"] == c for x in bl)) for c in C20] and z["偏り"]["B11"].value == len(bl), a[-3:])
+q6 = lim(mon(BASE, -5), mon(BASE, 1), bl); e = sorted([(-sum(x["E"] == c for x in q6), i) for i, c in enumerate(C20)])[:8]; a = [(z["月報"][f"B{r}"].value, z["月報"][f"E{r}"].value) for r in range(43, 51)]
+check("A28c", "業務種別20個：月次報告は件数の多い8種類", a == [(C20[i], -n) for n, i in e], (a, e))
+a = [(z["KPI"][f"L{r}"].value, z["KPI"][f"M{r}"].value) for r in range(6, 21)]; k = [x for x in bl if x["P"] and D(2026, 4, 1) <= x["due"] < D(2028, 4, 1)]
+check("A29a", "原因15個：月次KPI", a == [(c, sum(x["P"] == c for x in k)) for c in P15] and z["KPI"]["M21"].value == 0, a[-3:])
+pz = [x for x in bl if x["P"]]; e = sorted([(-sum(x["P"] == c for x in pz), i) for i, c in enumerate(P15[:-1])]); a = [(z["原因"][f"B{r}"].value, z["原因"][f"C{r}"].value) for r in range(9, 24)]; h = z["原因"]; lump = h["Z3"].value == 15 and [h[f"AE{r}"].value for r in range(9, 24)] == [h[f"B{r}"].value for r in range(9, 24)] and sum(h[f"AA{r}"].value + h[f"AB{r}"].value for r in range(9, 24)) == len(pz)
+check("A29b", "原因15個：原因分析の表とグラフに全部出る", lump and a == [(P15[i], -n) for n, i in e] + [("その他", len(pz) + sum(n for n, _ in e))], (a, e))
+bad = [x["no"] for i, x in enumerate(big) if (z["台帳"][f"T{5+i}"].value or "") == "一覧にない値"]; ck = [z["設定"][f"K{r}"].value for r in (31, 32)]; check("A29c", "上限まで入れても「一覧にない値」や要確認にならない", not bad and ck == ["OK", "OK"], (bad[:3], ck))
+
+# グラフの範囲（件数に合わせて伸び縮み）
+names = {k: {n: d_.attr_text for n, d_ in z_.defined_names.items() if n.startswith("CH_")} for k, z_ in sheets(openpyxl.load_workbook(JA)).items()}
+check("A31a", "グラフの範囲の名前（担当者6、業務種別7、原因5）", {k: len(v) for k, v in names.items() if v} == {"担当者": 6, "種別": 7, "原因": 5} and all("OFFSET(" in t for v in names.values() for t in v.values()), names)
+y = s["種別"]; check("A31b", "使っている数だけグラフに出る（4人、6種別、原因6）", (s["担当者"]["Q3"].value, y["AH3"].value, s["原因"]["Z3"].value) == (4, 6, 6 + (s["原因"]["C15"].value > 0)), (s["担当者"]["Q3"].value, y["AH3"].value, s["原因"]["Z3"].value))
+check("A31c", "業務種別のグラフ用の値が表と同じ", [[y[f"{c}{r}"].value for c in ("AA", "AB", "AC", "AD")] for r in range(6, 12)] == [[y[f"{c}{r}"].value for c in "ACDE"] for r in range(6, 12)] and z["種別"]["AH3"].value == 20 and z["種別"]["AA25"].value == "その他", y["AA6"].value)
+
 # 新規登録の移動先
 w, s2 = fill(JA, rows[:20]);
 for k in "BCDEFGHIJKLMNOP": s2["台帳"][f"{k}9"] = None
@@ -245,7 +296,7 @@ for p, w in wbs.items():
     if not all(z.protection.sheet for z in w): bad.append("保護なし")
     if any(L[f"{c}{r}"].protection.locked for c in "BCDEFGHIJKLMNOPQ" for r in (5, 500, 1004)): bad.append("入力欄がロック")
     if not all(L[f"{c}{r}"].protection.locked for c in "ARSTUVWY" for r in (5, 1004)): bad.append("計算欄が編集可")
-    un = {k: [c for c in v if s[k][c].protection.locked] for k, v in {"会議": ["C2"], "議事": ["C2", "F2", "C5", "C6", "J5", "L5", "J34"], "ガント": ["C2", "E2", "O2"], "種別": ["B2", "D2"], "KPI": ["C2", "H2"], "推移": ["B2", "D2", "F2"], "原因": ["B2", "D2", "F2"], "月報": ["K1", "B68"], "設定": ["A5", "C6", "D6", "E6", "G5", "K8", "K27", "N5"]}.items()}
+    un = {k: [c for c in v if s[k][c].protection.locked] for k, v in {"会議": ["C2"], "議事": ["C2", "F2", "C5", "C6", "J5", "L5", "J34"], "ガント": ["C2", "E2", "O2"], "種別": ["B2", "D2"], "偏り": ["B2"], "KPI": ["C2", "H2"], "推移": ["B2", "D2", "F2"], "原因": ["B2", "D2", "F2"], "月報": ["K1", "B68"], "設定": ["A5", "C6", "D6", "E6", "G5", "K8", "K27", "N5"]}.items()}
     bad += [(k, v) for k, v in un.items() if v]
 check("B5", "入力欄だけ編集でき、計算欄は保護されている", not bad, bad[:4])
 bad = []

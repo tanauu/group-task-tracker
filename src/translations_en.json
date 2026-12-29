@@ -8,16 +8,16 @@
   "A rough guide: work left is spread evenly over working days until the due date. Unassigned tasks show Work left only."
  ],
  [
-  "業務種別が9種類以上あります。行番号13〜21を選び、右クリック→「再表示」で残りの行とグラフが表示されます。",
-  "There are 9 or more categories. Select rows 13-21, right-click and choose Unhide to show the rest in the table and charts."
+  "業務種別が9種類以上あります。行番号13〜26を選び、右クリック→「再表示」で残りの行が表示されます（グラフには全部出ます）。",
+  "There are 9 or more categories. Select rows 13-26, right-click and choose Unhide to show the rest of the table (the charts already show all)."
  ],
  [
   "件数・完了率・期限超過・OTDは有効期限、FCAは当初期日、FTRは完了日が期間内の業務で計算します。",
   "Tasks, Completion, Overdue and OTD use the effective due date; FCA uses the original due date; FTR uses the done date."
  ],
  [
-  "メンバーが11人以上のときは、行番号14〜35を選び、右クリック→「再表示」で残りを表示します。",
-  "For 11 or more members, select rows 14-35, right-click and choose Unhide."
+  "メンバーが11人以上のときは、行番号14〜35を選び、右クリック→「再表示」で残りを表示します（グラフには全員出ます）。",
+  "For 11 or more members, select rows 14-35, right-click and choose Unhide (the chart already shows everyone)."
  ],
  [
   "期限が期間内の業務を集計（Cancelledは除く）。黄色のセルで期間と担当者を変えられます。",
@@ -1432,8 +1432,8 @@
   "\"Check\""
  ],
  [
-  "偏り：3件以上あり、1人の担当が70%以上のとき「要確認」。属人化していないかを確かめる目安です。業務種別は「設定」の上から8種類まで表示します。",
-  "Check = 3 or more tasks with 70% or more on one person: a sign of dependence on one member. Shows the first 8 categories in Settings."
+  "偏り：3件以上あり、1人の担当が70%以上のとき「要確認」。属人化していないかを確かめる目安です。業務種別が9種類以上のときは、件数の多い8種類を表示します。",
+  "Check = 3 or more tasks with 70% or more on one person: a sign of dependence on one member. With 9 or more categories, the 8 with the most tasks are shown."
  ],
  [
   "=\"遅れ・差戻しがあった業務（対象月、\"&",
@@ -1700,10 +1700,6 @@
   "Change the yellow cells to filter. Counts tasks with a cause in the Task Log (Cancelled excluded)."
  ],
  [
-  "# X=件数 Y=並べ替え用（同じ件数なら設定の並び順）。「その他」は順位に入れず最後にまとめる",
-  "# X=count Y=sort key"
- ],
- [
   "累積比率",
   "Cumulative"
  ],
@@ -1750,10 +1746,6 @@
  [
   "重点（○、赤）：件数の多い順に、累積比率が80%に届くまでの原因。",
   "Focus (Y, red): the most frequent causes, up to where the cumulative share reaches 80%."
- ],
- [
-  "「その他」には、7位以下の原因と、「設定」の一覧にない原因を含みます。",
-  "Other also includes causes ranked 7th or lower and causes not listed in Settings."
  ],
  [
   "原因が未入力の業務：",
@@ -2168,10 +2160,6 @@
   "Monthly Report 2, Monthly KPI"
  ],
  [
-  "月次報告の3、原因分析、担当者別、業務種別別",
-  "Monthly Report 3, Cause Analysis, By Member, By Category"
- ],
- [
   "月次報告の4に記入",
   "Fill in Monthly Report 4"
  ],
@@ -2530,10 +2518,6 @@
  [
   "'メンバー?'",
   "'Member ?'"
- ],
- [
-  "('原因','$G$5:$G$14',4)",
-  "('Cause','$G$5:$G$14',4)"
  ],
  [
   "仮の名前",
@@ -2937,7 +2921,7 @@
  ],
  [
   "次アクションは、次の一手だけを短く書く。この文がそのまま議事録に載る。経緯はメモに書く",
-  "Keep Next action to the next step only. It goes into the minutes as written. Put background in Notes."
+  "Keep Next action to the next step only. It goes into the minutes as written. Put background in Memo."
  ],
  [
   "業務台帳：担当者、業務内容、業務種別、依頼日、完了期日。ほかのシート：変更できるセル（議事録は空欄でもよい）",
@@ -3018,5 +3002,149 @@
  [
   "会議のたびに直すか消す。業務の内容は台帳から自動で更新される",
   "Update or clear them at each meeting. Task details update from the Task Log"
+ ],
+ [
+  "# ---- 担当の偏り（縦=業務種別、横=担当者）",
+  "# ---- Coverage"
+ ],
+ [
+  "create_sheet('担当の偏り')",
+  "create_sheet('Coverage')"
+ ],
+ [
+  "担当の偏り（担当者×業務種別）",
+  "Coverage (assignee x category)"
+ ],
+ [
+  "依頼日の期間",
+  "Request date"
+ ],
+ [
+  "依頼日の月で絞り込む。直近は今月を含む",
+  "Filters by month of the request date. This month is included."
+ ],
+ [
+  "← 切り替えられます。台帳の担当者と業務種別から自動で数えます（完了も含み、Cancelledは除く）。",
+  "< Change to filter. Counted automatically from the Task Log (completed included, Cancelled excluded)."
+ ],
+ [
+  "   # 担当者の列（G〜AJ）、判定に必要な件数",
+  ""
+ ],
+ [
+  "担当した\\n人数",
+  "People"
+ ],
+ [
+  "最も多い人",
+  "Handles most"
+ ],
+ [
+  "その人の\\n割合",
+  "Their\\nshare"
+ ],
+ [
+  "\" ほか\"",
+  "\" +\""
+ ],
+ [
+  "件数が少ない",
+  "Too few tasks"
+ ],
+ [
+  "1人だけ：",
+  "One person: "
+ ],
+ [
+  "1人だけ",
+  "One person"
+ ],
+ [
+  "\"偏り\"",
+  "\"Uneven\""
+ ],
+ [
+  "\"分散\"",
+  "\"Shared\""
+ ],
+ [
+  "\"、\"&$A{i}&\"（\"&$D{i}&\"）\"",
+  "\",\"&$A{i}&\" (\"&$D{i}&\")\""
+ ],
+ [
+  "担当した種別の数",
+  "Categories handled"
+ ],
+ [
+  "この期間の業務はありません。",
+  "No tasks in this period."
+ ],
+ [
+  "1人だけで担当している業務種別はありません。",
+  "No category depends on one person."
+ ],
+ [
+  "1人だけの業務種別：",
+  "Handled by one person: "
+ ],
+ [
+  "{CM}件以上あり、担当者が1人しかいない。その人が休むと止まるので、次に教える人を決める。",
+  "{CM} or more tasks and only one assignee. Work stops if they are away, so decide who learns it next."
+ ],
+ [
+  "偏り：1人が70%以上を担当している。少しずつ別の人にも振る。",
+  "Uneven: one person handles 70% or more. Start giving some tasks to others."
+ ],
+ [
+  "{CM}件未満は、偶然の可能性があるので判定しない。",
+  "Fewer than {CM} tasks: not judged, since it may be chance."
+ ],
+ [
+  "「担当した種別の数」は、任せられる範囲を広げる相談に使う。人の評価や順位づけには使わない。",
+  "Use Categories handled to talk about widening roles, not to rate or rank people."
+ ],
+ [
+  "誰かが休むと止まる仕事はどれか",
+  "What stops if someone is away?"
+ ],
+ [
+  "「1人だけ」（赤）の業務種別",
+  "Categories marked One person (red)"
+ ],
+ [
+  "次に教える人を決める。人の評価や順位づけには使わない",
+  "Decide who learns it next. Do not use it to rate or rank people."
+ ],
+ [
+  "月次報告の3、原因分析、担当者別、担当の偏り、業務種別別",
+  "Monthly Report 3, Cause Analysis, By Member, Coverage, By Category"
+ ],
+ [
+  "('原因','$G$5:$G$19',4)",
+  "('Cause','$G$5:$G$19',4)"
+ ],
+ [
+  "# 8行目=合計、9行目〜=設定の原因をすべて件数順に、その次の行に「その他」（一覧にない原因を含む）",
+  "# rows"
+ ],
+ [
+  "# X=件数 Y=並べ替え用（同じ件数なら設定の並び順）。「その他」は順位に入れず最後に置く",
+  "# X=count Y=sort key"
+ ],
+ [
+  "# グラフの範囲を件数に合わせて伸び縮みさせる（名前の定義+OFFSET）。cnt=件数のセル、cat=項目名の列",
+  "# dynamic chart ranges"
+ ],
+ [
+  "# グラフ用（非表示）：使っている業務種別だけを上から詰め、未入力・一覧外は件数があるときだけ最後に付ける",
+  "# chart data"
+ ],
+ [
+  "# グラフ用（非表示）：表の原因をすべて使う（「その他」は件数があるときだけ）。AE=名前 AA=重点 AB=それ以外 AD=累積 AC=80%",
+  "# chart data"
+ ],
+ [
+  "表とグラフには「設定」の原因がすべて出ます（まだ使っていない原因は0件）。",
+  "The table and chart show every cause in Settings (0 if not used yet)."
  ]
 ]

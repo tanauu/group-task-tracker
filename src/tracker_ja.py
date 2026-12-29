@@ -35,6 +35,7 @@ MIN="'議事録'!"
 def r(c): return f"業務台帳!${c}${R0}:${c}${R1}"
 BASE,NEAR='設定!$K$25','設定!$K$12'; DF='yyyy/mm/dd'; NM=30
 import os
+NTY,NCA=20,15   # 「設定」に入れられる業務種別と原因の上限
 SAMPLE=os.environ.get('TRACKER_SAMPLE')=='1'   # 1=サンプル入り、それ以外=空欄
 # ---- 設定
 note(S,'C1','黄色のセルを変えると、すべてのシートに反映されます。')
@@ -43,11 +44,11 @@ put(S,'C5','全員',f(color=SL),fl=GREY,bd=1)
 CA=['依頼内容・要件の不足','仕様・優先度の変更','見積りの甘さ','他業務の割り込み','他部署・情報待ち','確認不足・ミス','その他']
 TY=['開発・設計','評価・試験','調査・解析','資料作成','会議・調整','その他']
 put(S,'E5','全種別',f(color=SL),fl=GREY,bd=1)
-for i in range(15): put(S,f'E{6+i}',TY[i] if i<6 else None,fl=INP,bd=1)
+for i in range(NTY): put(S,f'E{6+i}',TY[i] if i<6 else None,fl=INP,bd=1)
 ST=['Not Started','In Progress','Completed','Cancelled']
 for i in range(NM):
     put(S,f'A{5+i}',f'依頼者{"ABC"[i]}' if i<3 else None,fl=INP,bd=1); put(S,f'C{6+i}',f'メンバー{"ABCD"[i]}' if i<4 else None,fl=INP,bd=1)
-for i in range(10): put(S,f'G{5+i}',CA[i] if i<7 else None,fl=INP,bd=1)
+for i in range(NCA): put(S,f'G{5+i}',CA[i] if i<7 else None,fl=INP,bd=1)
 for i,s in enumerate(ST): put(S,f'P{5+i}',s,fl=GREY,bd=1)
 SROW={0: 25, 1: 12, 2: 6, 3: 8, 4: 9, 5: 10, 6: 13, 7: 22, 8: 17, 9: 18, 10: 19, 11: 23, 12: 7, 13: 16, 14: 15, 15: 20, 16: 27}
 for i,(a,b,nf,d) in enumerate([('基準日','=TODAY()',DF,'通常はこのまま（今日の日付）。過去時点で見たいときだけ上書き'),
@@ -118,7 +119,7 @@ for i in range(R0,R1+1):
     chk=[('$D{i}=""','業務内容未入力')]
     al='""'
     BADV=f'OR(COUNTIF(設定!$P$5:$P$8,$Y{i})=0,AND($F{i}<>"",$F{i}<>"高",$F{i}<>"中",$F{i}<>"低"),AND($G{i}<>"",$G{i}<>"SSS",$G{i}<>"SS",$G{i}<>"S",$G{i}<>"M",$G{i}<>"L",$G{i}<>"LL"),AND($M{i}<>"",$M{i}<>"OK",$M{i}<>"差戻し"))'
-    OUT=f'AND(NOT({done}),OR(COUNTIF(設定!$C$6:$C$35,$C{i})=0,AND($E{i}<>"",COUNTIF(設定!$E$6:$E$20,$E{i})=0)))'
+    OUT=f'AND(NOT({done}),OR(COUNTIF(設定!$C$6:$C$35,$C{i})=0,AND($E{i}<>"",COUNTIF(設定!$E$6:$E$25,$E{i})=0)))'
     for cond,msg in reversed([(e,''),(f'$D{i}=""','業務内容未入力'),(BADV,''.join(['一覧にない値'])),(f'$Y{i}="Cancelled"',''),(f'$C{i}=""','担当者未入力'),(OUT,'一覧にない値'),(f'$H{i}=""','依頼日未入力'),(f'$I{i}=""','期日未入力'),
       (f'AND({done},$L{i}="")','完了日未入力'),(f'$L{i}>{BASE}','完了日が未来'),
       (f'AND({done},$M{i}="")','初回確認未入力'),(f'AND({done},$P{i}="",OR($U{i}="×",$V{i}="×",$W{i}="×"))','原因未入力'),(done,''),
@@ -134,7 +135,7 @@ for i in range(R0,R1+1):
      f'=IF(COUNTA($B{i}:$Q{i})=0,"",IF(AND($L{i}<>"",$K{i}<>"Cancelled"),"Completed",IF($K{i}="","Not Started",$K{i})))',
      f'=IF(OR($Y{i}="Not Started",$Y{i}="In Progress"),IF($G{i}="SSS",設定!$K$15,IF($G{i}="SS",設定!$K$16,IF($G{i}="S",設定!$K$17,IF($G{i}="L",設定!$K$19,IF($G{i}="LL",設定!$K$20,設定!$K$18)))))*IF($Y{i}="In Progress",設定!$K$23,1),"")',
      *[f'=IF(OR($Z{i}="",$R{i}=""),"",'+(f'IF({WD(BASE,f"$R{i}")}<=0,$Z{i},' if k==0 else f'IF({WD(BASE,f"$R{i}")}<=0,0,')+f'IF($R{i}<{WS(k)},0,$Z{i}*MAX(0,{WD(WS(k),f"MIN($R{i},{MON}+{7*k+6})")})/{WD(BASE,f"$R{i}")})))' for k in range(4)],
-     f'=IF($Y{i}="","",IF(OR($E{i}="",COUNTIF(設定!$E$6:$E$20,$E{i})=0),"§未",$E{i}))',
+     f'=IF($Y{i}="","",IF(OR($E{i}="",COUNTIF(設定!$E$6:$E$25,$E{i})=0),"§未",$E{i}))',
      f'=IF(OR($Y{i}="",$C{i}=""),"",IF(COUNTIF(設定!$C$6:$C$35,$C{i})=0,"§外",$C{i}))',
      f'=IF(OR($Y{i}="",$Y{i}="Cancelled"),"",IF(OR(AND($U{i}="×",$R{i}>={RP}$AA$10,$R{i}<={RP}$AC$10),AND($V{i}="×",$I{i}>={RP}$AA$10,$I{i}<={RP}$AC$10),AND($W{i}="×",$L{i}>={RP}$AA$10,$L{i}<={RP}$AC$10)),N($R{i})+ROW()/100000,""))',
      f'=IF(OR($Y{i}="",$Y{i}="Cancelled"),"",IF($Y{i}="Completed",IF(AND(N($L{i})>={MIN}$V$2,N($L{i})<={BASE}),$L{i}+ROW()/100000,""),IF(AND(N($H{i})>={MIN}$V$2,N($H{i})<={BASE}),1000000+IF($R{i}="",99999,$R{i})+ROW()/100000,IF(OR({MIN}$C$2<>"要対応だけ",$T{i}<>"",$F{i}="高",N($S{i})<=7),2000000+IF($R{i}="",99999,$R{i})+ROW()/100000,""))))']
@@ -156,9 +157,9 @@ def dv(w,rng,msg=None,**k):
     w.add_data_validation(x); x.add(rng)
 def lst(col,s,n): return f'OFFSET(設定!${col}${s},0,0,MAX(1,COUNTA(設定!${col}${s}:${col}${s+n-1})),1)'
 PICK='一覧から選んでください。'
-for col,src,m,err in(('B',lst('A',5,NM),None,'「設定」の依頼者に追加してください。'),('C',lst('C',6,NM),None,'「設定」の担当者に追加してください。'),('E',lst('E',6,15),None,'「設定」の業務種別に追加してください。'),('F','"高,中,低"',None,PICK),('G','"SSS,SS,S,M,L,LL"',('サイズ','SSS=2時間、SS=半日、S=1日、M=2日、L=1週間、LL=2週間が目安（設定で変更可）。空欄はMとして計算'),PICK),
+for col,src,m,err in(('B',lst('A',5,NM),None,'「設定」の依頼者に追加してください。'),('C',lst('C',6,NM),None,'「設定」の担当者に追加してください。'),('E',lst('E',6,NTY),None,'「設定」の業務種別に追加してください。'),('F','"高,中,低"',None,PICK),('G','"SSS,SS,S,M,L,LL"',('サイズ','SSS=2時間、SS=半日、S=1日、M=2日、L=1週間、LL=2週間が目安（設定で変更可）。空欄はMとして計算'),PICK),
  ('K','設定!$P$5:$P$8',None,PICK),('M','"OK,差戻し"',('初回確認','依頼者による1回目の確認結果。再提出でOKになっても「差戻し」のまま残す'),PICK),
- ('P',lst('G',5,10),('原因','期限変更・遅れ・差戻しがあった業務だけ選ぶ'),PICK)):
+ ('P',lst('G',5,NCA),('原因','期限変更・遅れ・差戻しがあった業務だけ選ぶ'),PICK)):
     dv(T,f'{col}{R0}:{col}{R1}',m,type='list',formula1=src,error=err)
 for col,m in {'H':None,'I':('完了期日（当初）','最初に約束した期日。後から変更しない（FCAの基準）'),'J':('調整後の期限','期限を変えたときだけ入力。空欄なら当初期日で判定'),'L':('完了日','依頼者がOKした日。入力すると、自動でCompletedとして扱う（ステータスの変更は不要）'),'O':None}.items():
     dv(T,f'{col}{R0}:{col}{R1}',m,type='date',operator='greaterThan',formula1='36526',error='日付で入力してください（例: 2026/12/28）。')
@@ -186,7 +187,7 @@ for a,b,t,co in (('A','E','① 最初に書き換える（途中を空けず、�
     if a!=b: S.merge_cells(f'{a}3:{b}3')
     put(S,f'{a}3',t,f(bold=True,color=co),PL)
 S.row_dimensions[3].height=20; S.row_dimensions[2].height=22; S.freeze_panes='A5'
-LS=[('依頼者','$A$5:$A$34',4),('担当者','$C$6:$C$35',5),('業務種別','$E$6:$E$20',5),('原因','$G$5:$G$14',4)]
+LS=[('依頼者','$A$5:$A$34',4),('担当者','$C$6:$C$35',5),('業務種別','$E$6:$E$25',5),('原因','$G$5:$G$19',4)]
 each=lambda fn:'&'.join(f'IF({fn(g,z)},"{n} ","")' for n,g,z in LS)
 gap=each(lambda g,z:f'SUMPRODUCT(MAX(({g}<>"")*ROW({g})))-{z}<>COUNTA({g})')
 dup=each(lambda g,z:f'SUMPRODUCT(({g}<>"")*((COUNTIF({g},{g}&"")>1)+({g}<>TRIM({g}))))>0')
@@ -211,7 +212,7 @@ ngc=f'COUNTIF($K${CK0}:$K${CK1},"要確認")'
 put(S,'A2',f'=IF({ngc}=0,"設定チェック：問題ありません","設定チェック：要確認が"&{ngc}&"件あります → J{CK0-1}の表を見て直してください")',f(bold=True,size=11),PL)
 cf(S,'A2',f'{ngc}>0',(None,AMB[1])); cf(S,'A2',f'{ngc}=0',(None,GRN[1]))
 # 直すセルをオレンジで示す（仮の名前・途中の空欄・重複・余分な空白）
-for g,c,a,b,ph in (('$A$5:$A$34','A',5,34,'依頼者?'),('$C$6:$C$35','C',6,35,'メンバー?'),('$E$6:$E$20','E',6,20,None),('$G$5:$G$14','G',5,14,None)):
+for g,c,a,b,ph in (('$A$5:$A$34','A',5,34,'依頼者?'),('$C$6:$C$35','C',6,35,'メンバー?'),('$E$6:$E$25','E',6,5+NTY,None),('$G$5:$G$19','G',5,4+NCA,None)):
     q=[f'AND({c}{a}="",COUNTA({c}{a}:{c}${b})>0)',f'AND({c}{a}<>"",OR(COUNTIF({g},{c}{a}&"")>1,{c}{a}<>TRIM({c}{a})))']+([f'COUNTIF({c}{a},"{ph}")>0'] if ph else [])
     S.conditional_formatting.add(f'{c}{a}:{c}{b}',FormulaRule(formula=['OR('+','.join(q)+')'],fill=fill(ORG)))
 for g,ty,lo,hi,e in (('K8:K10','decimal','0.01','1','1%〜100%で入力してください。'),('K12:K13','whole','0','60','0〜60の整数で入力してください。'),('K15:K20','decimal','0.05','60','0.05〜60の数字で入力してください。'),('K22','decimal','0.1','7','0.1〜7の数字で入力してください。'),('K23','decimal','0.01','1','1%〜100%で入力してください。')):
@@ -226,7 +227,7 @@ dv(K,'C2',type='list',formula1=lst('C',5,NM+1),error=PICK)
 def sel(s): return f'{r("C")},IF({s}="全員","<>§",{s})'
 KS=sel('$C$2')+f',{r("E")},IF($H$2="全種別","<>§",$H$2)'
 K.merge_cells('F2:G2'); put(K,'F2','業務種別で絞り込み',f(bold=True),Alignment(horizontal='right',vertical='center')); K.merge_cells('H2:I2'); put(K,'H2','全種別',f(bold=True),C,INP,bd=1); K['I2'].border=BD
-dv(K,'H2',type='list',formula1=lst('E',5,16),error=PICK)
+dv(K,'H2',type='list',formula1=lst('E',5,NTY+1),error=PICK)
 note(K,'A3','=TEXT($BA$2,"yyyy/mm")&" 〜 "&TEXT(EDATE($BA$2,$BA$3-1),"yyyy/mm")&"（"&$BA$3&"か月）。期間は「設定」のKPI集計の開始月と表示月数で変えられます。"')
 K['BA2']='=DATE(YEAR(設定!$K$6),MONTH(設定!$K$6),1)'; K['BA2'].number_format=DF
 K['BA3']='=IF(N(設定!$K$7)<1,24,MIN(36,INT(設定!$K$7)))'
@@ -253,12 +254,12 @@ K.conditional_formatting.add(f'B{K0}:J{K1}',FormulaRule(formula=[f'$A{K0}<>""'],
 put(K,f'A{KT}','合計',f(bold=True),C,GREY,bd=1); put(K,f'A{KG}','目標',f(bold=True),C,GREY,bd=1)
 K.merge_cells('L4:M4'); head(K,'L4','遅れ・差戻しの原因（表示期間）'); K['M4'].border=BD; head(K,'L5','原因',SL); head(K,'M5','件数',SL)
 PR=f'{r("Y")},"<>Cancelled",{r("R")},">="&$BA$2,{r("R")},"<"&EDATE($BA$2,$BA$3),{KS}'
-for i in range(10):
+for i in range(NCA):
     put(K,f'L{6+i}',f'=IF(設定!$G${5+i}="","",設定!$G${5+i})',bd=1)
     put(K,f'M{6+i}',f'=IF(L{6+i}="","",COUNTIFS({r("P")},L{6+i},{PR}))',al=C,bd=1)
-K.conditional_formatting.add('M6:M15',DataBarRule(start_type='num',start_value=0,end_type='max',color='E08E2B'))
-put(K,'L16','一覧にない原因',bd=1); put(K,'M16',f'=COUNTIFS({r("P")},"<>",{PR})-SUM(M6:M15)',al=C,bd=1)
-for i,t in enumerate(['有効期限の月で集計','【集計のルール】','OTD：有効期限の月','FCA：当初期日の月','FTR：完了日の月','未完了で期限を過ぎた業務は×','期限前の業務は対象外','目標未達は赤']): note(K,f'L{17+i+(i>0)}',t)
+K.conditional_formatting.add('M6:M20',DataBarRule(start_type='num',start_value=0,end_type='max',color='E08E2B'))
+put(K,'L21','一覧にない原因',bd=1); put(K,'M21',f'=COUNTIFS({r("P")},"<>",{PR})-SUM(M6:M20)',al=C,bd=1)
+for i,t in enumerate(['有効期限の月で集計','【集計のルール】','OTD：有効期限の月','FCA：当初期日の月','FTR：完了日の月','未完了で期限を過ぎた業務は×','期限前の業務は対象外','目標未達は赤']): note(K,f'L{22+i+(i>0)}',t)
 for c in 'ABCDEFGHIJ': K.column_dimensions[c].width=12
 K.column_dimensions['K'].width=3; K.column_dimensions['L'].width=28; K.column_dimensions['M'].width=14; K.column_dimensions['N'].width=3
 for c in('BA','BB','BC','BD','BE'): K.column_dimensions[c].hidden=True
@@ -343,6 +344,17 @@ rg=f'L5:O{e-1}'
 cf(M,rg,'AND(ISNUMBER(L5),ROUND(L5,2)>1)',RED); cf(M,rg,'AND(ISNUMBER(L5),ROUND(L5,2)>=0.8)',AMB); cf(M,rg,'AND(ISNUMBER(L5),L5>0)',GRN)
 note(M,f'K{e+3}','赤：100%超　黄：80〜100%　緑：80%未満。期限超過の業務は今週に含めます。')
 note(M,f'K{e+4}','残り作業を期限までの平日（休日を除く）に均等に割り振った目安です。担当者が未定の業務は「残り作業」だけ表示します。')
+# グラフの範囲を件数に合わせて伸び縮みさせる（名前の定義+OFFSET）。cnt=件数のセル、cat=項目名の列
+from openpyxl.workbook.defined_name import DefinedName
+from openpyxl.chart.data_source import NumDataSource,NumRef,AxDataSource,StrRef
+def dyn(ws,ch,row,cnt,cat):
+    def nm_(col):
+        n=f'CH_{col}'; ws.defined_names[n]=DefinedName(n,attr_text=f"OFFSET('{ws.title}'!${col}${row},0,0,'{ws.title}'!{cnt},1)"); return f"'{ws.title}'!{n}"
+    for c_ in ch._charts:
+        for z in c_.ser:
+            z.val=NumDataSource(numRef=NumRef(f=nm_(re.search(r'\$([A-Z]+)\$',z.val.numRef.f)[1]))); z.cat=AxDataSource(strRef=StrRef(f=nm_(cat)))
+    ch.visible_cells_only=False
+import re
 ch=BarChart(); ch.type='col'; ch.title='担当者別の負荷率（今後4週間）'; ch.height=8.5; ch.width=30; ch.roundedCorners=False
 for c,n,co in zip('LMNO',['今週','来週','2週後','3週後'],['1F3A5F','5B8DB8','A9C4DC','D5DFEA']):
     ch.add_data(Reference(M,min_col=ci(c),min_row=5,max_row=e-1)); x=ch.series[-1]; x.tx=SeriesLabel(v=n); x.graphicalProperties.solidFill=co
@@ -353,11 +365,12 @@ ch.y_axis.majorGridlines.spPr=GraphicalProperties(ln=LineProperties(solidFill='C
 for i in range(5,e): M[f'Q{i}']=1; M[f'Q{i}'].number_format=';;;'
 lc=LineChart(); lc.add_data(Reference(M,min_col=ci('Q'),min_row=5,max_row=e-1)); x=lc.series[0]; x.tx=SeriesLabel(v='100%（上限の目安）'); x.smooth=False; x.marker.symbol='none'
 x.graphicalProperties.line.solidFill='D92D20'; x.graphicalProperties.line.width=28000; x.graphicalProperties.line.dashStyle='dash'; ch+=lc
+M['Q3']='=MAX(1,COUNTA(設定!$C$6:$C$35))'; M['Q3'].number_format=';;;'; dyn(M,ch,5,'$Q$3','A')
 ch.legend.position='b'; ch.legend.overlay=False; ch.title.overlay=False; M.add_chart(ch,f'A{e+6}')
 e=5+NM
 M.conditional_formatting.add(f'B5:B{e-1}',DataBarRule(start_type='num',start_value=0,end_type='max',color='8FB3D9'))
 cf(M,f'F5:F{e+1}','AND(ISNUMBER(F5),F5>0)',RED); cf(M,f'H5:H{e+1}','AND(ISNUMBER(H5),H5>0)',PUR)
-note(M,f'A{e+3}','メンバーが11人以上のときは、行番号14〜35を選び、右クリック→「再表示」で残りを表示します。'); M.freeze_panes='B5'
+note(M,f'A{e+3}','メンバーが11人以上のときは、行番号14〜35を選び、右クリック→「再表示」で残りを表示します（グラフには全員出ます）。'); M.freeze_panes='B5'
 # ---- 業務種別別
 Y=wb.create_sheet('業務種別別',3); Y.sheet_view.showGridLines=False
 put(Y,'A1','業務種別ごとの進捗とKPI',f(bold=True,size=16,color=NAVY),PL); Y.row_dimensions[1].height=30
@@ -367,12 +380,12 @@ Y.merge_cells('G2:H2'); Y['H2'].border=BD; Y.row_dimensions[2].height=22
 dv(Y,'G2',type='list',formula1=lst('C',5,NM+1),error=PICK)
 dv(Y,'B2',('期間','月初日を入力（例: 2027/4/1）'),type='date',operator='greaterThan',formula1='36526',error='月初日を入力してください（例: 2027/4/1）。')
 dv(Y,'D2',('期間','月初日を入力（例: 2028/3/1）。その月末までを集計'),type='date',operator='greaterThan',formula1='36526',error='月初日を入力してください（例: 2028/3/1）。')
-put(Y,'A3','=IF(D2<B2,"終了月が開始月より前になっています。",IF(COUNTA(設定!$E$6:$E$20)>8,"業務種別が9種類以上あります。行番号13〜21を選び、右クリック→「再表示」で残りの行とグラフが表示されます。","期限が期間内の業務を集計（Cancelledは除く）。黄色のセルで期間と担当者を変えられます。"))',f(color=SL,size=9),PL)
+put(Y,'A3','=IF(D2<B2,"終了月が開始月より前になっています。",IF(COUNTA(設定!$E$6:$E$25)>8,"業務種別が9種類以上あります。行番号13〜26を選び、右クリック→「再表示」で残りの行が表示されます（グラフには全部出ます）。","期限が期間内の業務を集計（Cancelledは除く）。黄色のセルで期間と担当者を変えられます。"))',f(color=SL,size=9),PL)
 Y.merge_cells('A4:A5'); head(Y,'A4','業務種別'); Y['A5'].border=BD
 Y.merge_cells('B4:G4'); head(Y,'B4','進捗'); Y.merge_cells('H4:J4'); head(Y,'H4','KPI',TEAL)
 for c in 'CDEFGIJ': Y[c+'4'].border=BD
 for c,h in zip('BCDEFGHIJ',['件数','Completed','In Progress','Not Started','完了率','期限超過','OTD','FCA','FTR']): head(Y,c+'5',h,SL)
-Y0,YU,YT=6,21,22
+Y0,YU,YT=6,6+NTY,7+NTY
 FR,TO='DATE(YEAR($B$2),MONTH($B$2),1)','EDATE(DATE(YEAR($D$2),MONTH($D$2),1),1)'
 for i in range(Y0,YT+1):
     tot=i==YT; un=i==YU
@@ -385,24 +398,32 @@ for i in range(Y0,YT+1):
     for c,x in zip('BCDEFGHIJ',fs):
         put(Y,f'{c}{i}','='+x if tot or un else f'=IF($A{i}="","",{x})',f(bold=tot or c in'BF'),C,GREY if tot or un else None,'0.0%' if c in 'FHIJ' else '0',1)
     if Y0+8<=i<YU: Y.row_dimensions[i].hidden=True
-put(Y,'A23','KPI目標',f(bold=True),fl=GREY,bd=1)
-for c in 'BCDEFG': put(Y,c+'23',None,fl=GREY,bd=1)
+put(Y,'A28','KPI目標',f(bold=True),fl=GREY,bd=1)
+for c in 'BCDEFG': put(Y,c+'28',None,fl=GREY,bd=1)
 for k,c in enumerate('HIJ'):
-    put(Y,c+'23',f'=設定!$K${8+k}',f(),C,GREY,'0%',1); cf(Y,f'{c}{Y0}:{c}{YT}',f'AND(ISNUMBER({c}{Y0}),{c}{Y0}<{c}$23)',RED)
+    put(Y,c+'28',f'=設定!$K${8+k}',f(),C,GREY,'0%',1); cf(Y,f'{c}{Y0}:{c}{YT}',f'AND(ISNUMBER({c}{Y0}),{c}{Y0}<{c}$28)',RED)
 cf(Y,f'G{Y0}:G{YT}',f'AND(ISNUMBER(G{Y0}),G{Y0}>0)',RED)
-note(Y,'A24','件数・完了率・期限超過・OTDは有効期限、FCAは当初期日、FTRは完了日が期間内の業務で計算します。')
+note(Y,'A29','件数・完了率・期限超過・OTDは有効期限、FCAは当初期日、FTRは完了日が期間内の業務で計算します。')
+# グラフ用（非表示）：使っている業務種別だけを上から詰め、未入力・一覧外は件数があるときだけ最後に付ける
+Y['AH2']='=COUNTA(設定!$E$6:$E$25)'; Y['AH3']=f'=MAX(1,$AH$2+($B${YU}>0))'
+for i in range(Y0,YU+1):
+    k=i-Y0+1
+    for x,c in zip(('AA','AB','AC','AD','AE','AF','AG'),'ACDEHIJ'):
+        v=lambda q:q if c=='A' else f'N({q})'
+        Y[f'{x}{i}']=f'=IF({k}<=$AH$2,{v(f"INDEX(${c}${Y0}:${c}${YU},{k})")},IF({k}<=$AH$3,{v(f"${c}${YU}")},""))'
 def bar(t,cols,stack,at):
     ch=BarChart(); ch.type='col'; ch.title=t; ch.height=8.5; ch.width=25; ch.roundedCorners=False
     for c,n,co in cols:
         ch.add_data(Reference(Y,min_col=ci(c),min_row=Y0,max_row=YU)); z=ch.series[-1]; z.tx=SeriesLabel(v=n); z.graphicalProperties.solidFill=co
-    ch.set_categories(Reference(Y,min_col=1,min_row=Y0,max_row=YU)); ch.x_axis.delete=ch.y_axis.delete=False
+    ch.set_categories(Reference(Y,min_col=ci('AA'),min_row=Y0,max_row=YU)); dyn(Y,ch,Y0,'$AH$3','AA'); ch.x_axis.delete=ch.y_axis.delete=False
     ch.y_axis.scaling.min=0; ch.y_axis.majorGridlines.spPr=GraphicalProperties(ln=LineProperties(solidFill='E4E7EC')); ch.gapWidth=60
     if stack: ch.grouping='stacked'; ch.overlap=100; ch.y_axis.number_format='0'; ch.y_axis.title='件数'; ch.y_axis.title.overlay=False
     else: ch.y_axis.scaling.max=1; ch.y_axis.majorUnit=.2; ch.y_axis.number_format='0%'
     ch.legend.position='b'; ch.legend.overlay=False; ch.title.overlay=False; Y.add_chart(ch,at)
-bar('業務種別ごとの進捗（件数）',[('C','Completed','3A9D8F'),('D','In Progress','5B8DB8'),('E','Not Started','C3CAD5')],True,'A26')
-bar('業務種別ごとの OTD / FCA / FTR',[('H','OTD','1F3A5F'),('I','FCA','E08E2B'),('J','FTR','3A9D8F')],False,'A45')
+bar('業務種別ごとの進捗（件数）',[('AB','Completed','3A9D8F'),('AC','In Progress','5B8DB8'),('AD','Not Started','C3CAD5')],True,'A31')
+bar('業務種別ごとの OTD / FCA / FTR',[('AE','OTD','1F3A5F'),('AF','FCA','E08E2B'),('AG','FTR','3A9D8F')],False,'A50')
 Y.column_dimensions['A'].width=20
+for x in ('AA','AB','AC','AD','AE','AF','AG','AH'): Y.column_dimensions[x].hidden=True
 for c in 'BCDEFGHIJ': Y.column_dimensions[c].width=13
 Y.freeze_panes='B6'; Y.sheet_properties.tabColor='E08E2B'
 Y.page_setup.orientation='portrait'; Y.page_setup.paperSize=9; Y.page_setup.fitToWidth=1; Y.page_setup.fitToHeight=1; Y.sheet_properties.pageSetUpPr=PageSetupProperties(fitToPage=True)
@@ -414,7 +435,7 @@ RT=Alignment(horizontal='right',vertical='center')
 for a,t,b,v in (('A','集計単位','B','月次'),('C','担当者','D','全員'),('E','業務種別','F','全種別')):
     put(G,a+'2',t,f(bold=True),RT); put(G,b+'2',v,f(bold=True),C,INP,bd=1)
 dv(G,'B2',('集計単位','月次＝直近12か月、週次＝直近12週（月〜日）'),type='list',formula1='"月次,週次"',error=PICK)
-dv(G,'D2',type='list',formula1=lst('C',5,NM+1),error=PICK); dv(G,'F2',type='list',formula1=lst('E',5,16),error=PICK)
+dv(G,'D2',type='list',formula1=lst('C',5,NM+1),error=PICK); dv(G,'F2',type='list',formula1=lst('E',5,NTY+1),error=PICK)
 note(G,'A3','黄色のセルで切り替えられます。一番下の行は、基準日（今日）時点の途中経過です。')
 for c,h,co in zip('ABCDEF',['期間','未完了件数\n（期間末）','期限超過件数\n（期間末）','新規依頼件数','完了件数','平均リードタイム\n（日）'],[NAVY,NAVY,NAVY,TEAL,TEAL,SL]): head(G,c+'4',h,co)
 G.row_dimensions[4].height=36
@@ -462,62 +483,67 @@ put(PA,'A1','遅れ・差戻しの原因分析',f(bold=True,size=16,color=NAVY),
 for a,t,b,v in (('A','期間','B','直近6か月'),('C','担当者','D','全員'),('E','業務種別','F','全種別')):
     put(PA,a+'2',t,f(bold=True),RT); put(PA,b+'2',v,f(bold=True),C,INP,bd=1)
 dv(PA,'B2',('期間','有効期限の月で絞り込む。直近は今月を含む'),type='list',formula1='"直近3か月,直近6か月,直近12か月,全期間"',error=PICK)
-dv(PA,'D2',type='list',formula1=lst('C',5,NM+1),error=PICK); dv(PA,'F2',type='list',formula1=lst('E',5,16),error=PICK)
+dv(PA,'D2',type='list',formula1=lst('C',5,NM+1),error=PICK); dv(PA,'F2',type='list',formula1=lst('E',5,NTY+1),error=PICK)
 note(PA,'A3','黄色のセルで切り替えられます。台帳で原因を選んだ業務の件数です（Cancelledは除く）。')
 PA['X2']=f'=IF($B$2="全期間",0,EDATE({BASE}-DAY({BASE})+1,IF($B$2="直近3か月",-2,IF($B$2="直近12か月",-11,-5))))'
 PA['X3']=f'=IF($B$2="全期間",2958465,EDATE({BASE}-DAY({BASE})+1,1))'
 pq=sel('$D$2')+f',{r("E")},IF($F$2="全種別","<>§",$F$2),{r("Y")},"<>Cancelled",{r("R")},">="&$X$2,{r("R")},"<"&$X$3'
 PA['X4']=f'=COUNTIFS({r("P")},"<>",{pq})'
-for i in range(5,15):   # X=件数 Y=並べ替え用（同じ件数なら設定の並び順）。「その他」は順位に入れず最後にまとめる
+for i in range(5,5+NCA):   # X=件数 Y=並べ替え用（同じ件数なら設定の並び順）。「その他」は順位に入れず最後に置く
     PA[f'X{i}']=f'=IF(OR(設定!$G${i}="",設定!$G${i}="その他"),"",COUNTIFS({r("P")},設定!$G${i},{pq}))'
     PA[f'Y{i}']=f'=IF(X{i}="","",X{i}-ROW()/1000)'
 for c,h in zip('ABCDEF',['順位','原因','件数','割合','累積比率','重点']): head(PA,c+'7',h)
 PA.row_dimensions[7].height=24
-P0,P9=8,14
+# 8行目=合計、9行目〜=設定の原因をすべて件数順に、その次の行に「その他」（一覧にない原因を含む）
+P0=9; P9=P0+NCA; PA['Z2']='=COUNT($Y$5:$Y$19)'; PO='($X$4-SUM($X$5:$X$19))'
 for i in range(P0,P9+1):
-    k=i-P0+1; o=i==P9
-    PA[f'Z{i}']='' if o else f'=IFERROR(MATCH(LARGE($Y$5:$Y$14,{k}),$Y$5:$Y$14,0),"")'
-    put(PA,f'A{i}','-' if o else k,f(color=SL),C,bd=1)
-    put(PA,f'B{i}','その他' if o else f'=IF($Z{i}="","",INDEX(設定!$G$5:$G$14,$Z{i}))',f(bold=True),bd=1)
-    put(PA,f'C{i}',f'=$X$4-SUM(C{P0}:C{P9-1})' if o else f'=IF($Z{i}="",0,INDEX($X$5:$X$14,$Z{i}))',al=C,nf='0',bd=1)
-    put(PA,f'D{i}',f'=IF($X$4=0,0,C{i}/$X$4)',al=C,nf='0%',bd=1)
-    put(PA,f'E{i}',f'=IF($X$4=0,0,SUM(C${P0}:C{i})/$X$4)',al=C,nf='0%',bd=1)
-    put(PA,f'F{i}','' if o else f'=IF(AND(C{i}>0,ROUND(E{i}-D{i},6)<0.8),"○","")',f(bold=True,color=RED[1]),C,bd=1)
-    PA[f'AA{i}']=f'=IF(F{i}="○",C{i},0)'; PA[f'AB{i}']=f'=C{i}-AA{i}'; PA[f'AC{i}']=.8; PA[f'AA{i}'].number_format=PA[f'AB{i}'].number_format='0;;;'; PA.row_dimensions[i].height=24
-put(PA,'A15','',fl=GREY,bd=1); put(PA,'B15','合計',f(bold=True),fl=GREY,bd=1); put(PA,'C15','=$X$4',f(bold=True),C,GREY,nf='0',bd=1); PA.row_dimensions[15].height=24
-cf(PA,f'A{P0}:F{P9-1}',f'$F{P0}="○"',('FDECEA','1F2937'),False)
+    k=i-P0+1; at=lambda a,o:f'=IF({k}<=$Z$2,{a},IF({k}=$Z$2+1,{o},""))'
+    PA[f'Z{i}']=f'=IFERROR(MATCH(LARGE($Y$5:$Y$19,{k}),$Y$5:$Y$19,0),"")'
+    put(PA,f'A{i}',at(k,'"-"'),f(color=SL),C); put(PA,f'B{i}',at(f'INDEX(設定!$G$5:$G$19,$Z{i})','"その他"'),f(bold=True),PL)
+    put(PA,f'C{i}',at(f'INDEX($X$5:$X$19,$Z{i})',PO),al=C,nf='0')
+    put(PA,f'D{i}',f'=IF($C{i}="","",IF($X$4=0,0,$C{i}/$X$4))',al=C,nf='0%')
+    put(PA,f'E{i}',f'=IF($C{i}="","",IF($X$4=0,0,SUM($C${P0}:$C{i})/$X$4))',al=C,nf='0%')
+    put(PA,f'F{i}',f'=IF({k}>$Z$2,"",IF($C{i}=0,"",IF(ROUND($E{i}-$D{i},6)<0.8,"○","")))',f(bold=True,color=RED[1]),C); PA.row_dimensions[i].height=22
+# グラフ用（非表示）：表の原因をすべて使う（「その他」は件数があるときだけ）。AE=名前 AA=重点 AB=それ以外 AD=累積 AC=80%
+PB=P9; PA['Z3']=f'=MAX(1,$Z$2+({PO}>0))'
+for i in range(P0,PB+1):
+    PA[f'AE{i}']=f'=$B{i}&""'; PA[f'AA{i}']=f'=IF($F{i}="○",$C{i},0)'; PA[f'AB{i}']=f'=IF($F{i}="○",0,N($C{i}))'; PA[f'AD{i}']=f'=N($E{i})'; PA[f'AC{i}']=.8
+    PA[f'AA{i}'].number_format=PA[f'AB{i}'].number_format='0;;;'
+put(PA,'A8','',fl=GREY,bd=1); put(PA,'B8','合計',f(bold=True),PL,GREY,bd=1); put(PA,'C8','=$X$4',f(bold=True),C,GREY,nf='0',bd=1); PA.row_dimensions[8].height=22
+for c in 'DEF': put(PA,f'{c}8','',fl=GREY,bd=1)
+PA.conditional_formatting.add(f'A{P0}:F{P9}',FormulaRule(formula=[f'$F{P0}="○"'],fill=fill('FDECEA'),border=BD)); PA.conditional_formatting.add(f'A{P0}:F{P9}',FormulaRule(formula=[f'$B{P0}<>""'],border=BD))
 SEP='、'
 nm='&'.join(f'IF(F{i}="○","{SEP}"&B{i},"")' for i in range(P0,P9))
 put(PA,'A4',f'=IF($X$4=0,"この条件で、原因を選んだ業務はありません。",IF(COUNTIF(F{P0}:F{P9-1},"○")=0,"「その他」だけです。原因の分類を見直してください。","重点："&MID({nm},{len(SEP)+1},500)&"（合わせて"&TEXT(SUMIFS(D{P0}:D{P9-1},F{P0}:F{P9-1},"○"),"0%")&"）"))',f(bold=True,size=12,color=RED[1]),PL)
 PA.row_dimensions[4].height=24
-note(PA,'A5',f'=IF($X$4=0,"",IF($X$4<10,"件数が10件未満のため、順位は参考程度に見てください。",IF(D{P9}>=0.3,"「その他」が3割以上です。原因の分類を見直すと、傾向が見えやすくなります。","")))')
-note(PA,'A16','重点（○、赤）：件数の多い順に、累積比率が80%に届くまでの原因。')
-note(PA,'A17','「その他」には、7位以下の原因と、「設定」の一覧にない原因を含みます。')
-note(PA,'A18',f'="原因が未入力の業務："&COUNTIFS({r("T")},"原因未入力",{pq})&"件（件数に含みません）"')
+note(PA,'A5',f'=IF($X$4=0,"",IF($X$4<10,"件数が10件未満のため、順位は参考程度に見てください。",IF({PO}/$X$4>=0.3,"「その他」が3割以上です。原因の分類を見直すと、傾向が見えやすくなります。","")))')
+note(PA,'H22','重点（○、赤）：件数の多い順に、累積比率が80%に届くまでの原因。')
+note(PA,'H23','表とグラフには「設定」の原因がすべて出ます（まだ使っていない原因は0件）。')
+note(PA,'H24',f'="原因が未入力の業務："&COUNTIFS({r("T")},"原因未入力",{pq})&"件（件数に含みません）"')
 from openpyxl.chart.text import RichText
 from openpyxl.drawing.text import Paragraph,ParagraphProperties,CharacterProperties,RichTextProperties
 def ctx(sz,co,b=False): return RichText(bodyPr=RichTextProperties(rot=0,vert='horz'),p=[Paragraph(r=[],pPr=ParagraphProperties(defRPr=CharacterProperties(sz=sz,b=b,solidFill=co)),endParaRPr=CharacterProperties(sz=sz))])
 def paret():
-    ch=BarChart(); ch.type='col'; ch.grouping='stacked'; ch.overlap=100; ch.gapWidth=30; ch.title='遅れ・差戻しの原因（件数と累積比率）'; ch.height=11.5; ch.width=28; ch.roundedCorners=False
-    cat=Reference(PA,min_col=2,min_row=P0,max_row=P9)
+    ch=BarChart(); ch.type='col'; ch.grouping='stacked'; ch.overlap=100; ch.gapWidth=30; ch.title='遅れ・差戻しの原因（件数と累積比率）'; ch.height=11.5; ch.width=34; ch.roundedCorners=False
+    cat=Reference(PA,min_col=ci('AE'),min_row=P0,max_row=PB)
     for c,n,co in (('AA','重点の原因','D92D20'),('AB','そのほかの原因','B8C1CE')):
-        ch.add_data(Reference(PA,min_col=ci(c),min_row=P0,max_row=P9)); z=ch.series[-1]; z.tx=SeriesLabel(v=n); z.graphicalProperties.solidFill=co
+        ch.add_data(Reference(PA,min_col=ci(c),min_row=P0,max_row=PB)); z=ch.series[-1]; z.tx=SeriesLabel(v=n); z.graphicalProperties.solidFill=co
         z.dLbls=DataLabelList(); z.dLbls.showVal=True; z.dLbls.position='inBase'; z.dLbls.txPr=ctx(1100,'FFFFFF' if c=='AA' else '1F2937',True)
         for q in ('showSerName','showCatName','showLegendKey','showPercent'): setattr(z.dLbls,q,False)
     ch.set_categories(cat); ch.x_axis.delete=False; ch.x_axis.txPr=ctx(900,'1F2937'); ch.y_axis.delete=True; ch.y_axis.scaling.min=0; ch.y_axis.majorGridlines=None
     lc=LineChart()
-    for c,n,co,da in (('E','累積比率','1F3A5F',None),('AC','80%','E08E2B','dash')):
-        lc.add_data(Reference(PA,min_col=ci(c),min_row=P0,max_row=P9)); z=lc.series[-1]; z.tx=SeriesLabel(v=n); z.smooth=False
+    for c,n,co,da in (('AD','累積比率','1F3A5F',None),('AC','80%','E08E2B','dash')):
+        lc.add_data(Reference(PA,min_col=ci(c),min_row=P0,max_row=PB)); z=lc.series[-1]; z.tx=SeriesLabel(v=n); z.smooth=False
         z.graphicalProperties.line.solidFill=co; z.graphicalProperties.line.width=25400
         if da: z.graphicalProperties.line.dashStyle=da; z.marker.symbol='none'
         else: z.marker.symbol='circle'; z.marker.size=7; z.marker.graphicalProperties=GraphicalProperties(solidFill=co); z.marker.graphicalProperties.line.solidFill=co
     lc.set_categories(cat); a=lc.y_axis; a.axId=200; a.crosses='max'; a.delete=False; a.scaling.min=0; a.scaling.max=1; a.majorUnit=.2; a.number_format='0%'
     a.majorGridlines.spPr=GraphicalProperties(ln=LineProperties(solidFill='E4E7EC'))
-    ch+=lc; ch.legend.position='b'; ch.legend.overlay=False; ch.title.overlay=False; ch.visible_cells_only=False; PA.add_chart(ch,'H6')
+    ch+=lc; dyn(PA,ch,P0,'$Z$3','AE'); ch.legend.position='b'; ch.legend.overlay=False; ch.title.overlay=False; PA.add_chart(ch,'H6')
 from openpyxl.chart.label import DataLabelList
 paret()
 for c,w in zip('ABCDEFG',[8,32,12,14,12,16,3]): PA.column_dimensions[c].width=w
-for c in ('X','Y','Z','AA','AB','AC'): PA.column_dimensions[c].hidden=True
+for c in ('X','Y','Z','AA','AB','AC','AD','AE'): PA.column_dimensions[c].hidden=True
 PA.sheet_properties.tabColor=RED[1]; PA.page_setup.orientation='landscape'; PA.page_setup.paperSize=9; PA.page_setup.fitToWidth=1; PA.page_setup.fitToHeight=1; PA.sheet_properties.pageSetUpPr=PageSetupProperties(fitToPage=True)
 # ---- 月次報告
 Q=wb.create_sheet('月次報告',7); Q.sheet_view.showGridLines=False
@@ -583,12 +609,12 @@ rchart('業務件数の推移（直近6か月）',[('AF','新規','E08E2B'),('AG
 sec(32,'3. 業務傾向・原因分析')
 mg('B33','F33','遅れ・差戻しの原因（上位5件）',f(bold=True),PL,bd=0); mg('H33','M33','業務負荷の高い担当者（基準日時点、上位5人）',f(bold=True),PL,bd=0)
 th_('B34','E34','原因'); th_('F34','F34','件数'); th_('H34','I34','担当者'); th_('J34','J34','未完了'); th_('K34','K34','期限超過'); th_('L34','M34','最大の負荷率（4週間）')
-for i in range(10): Q[f'AP{5+i}']=f'=IF(設定!$G${5+i}="","",COUNTIFS({r("P")},設定!$G${5+i},{NC},{r("R")},">="&$AA$10,{r("R")},"<"&EDATE($AA$10,1))-ROW()/1000)'
+for i in range(NCA): Q[f'AP{5+i}']=f'=IF(設定!$G${5+i}="","",COUNTIFS({r("P")},設定!$G${5+i},{NC},{r("R")},">="&$AA$10,{r("R")},"<"&EDATE($AA$10,1))-ROW()/1000)'
 for i in range(NM): Q[f'AQ{5+i}']=f'=IF(OR({MB}$A{5+i}="",{MB}$B{5+i}=0),"",MAX({MB}$L{5+i}:$O{5+i})-ROW()/100000)'
 for k in range(5):
     i=35+k
-    Q[f'AR{i}']=f'=IFERROR(IF(LARGE($AP$5:$AP$14,{k+1})>0,MATCH(LARGE($AP$5:$AP$14,{k+1}),$AP$5:$AP$14,0),""),"")'
-    mg(f'B{i}',f'E{i}',f'=IF($AR{i}="","",INDEX(設定!$G$5:$G$14,$AR{i}))',al=LW); mg(f'F{i}',f'F{i}',f'=IF($AR{i}="","",ROUND(INDEX($AP$5:$AP$14,$AR{i}),0))',nf='0')
+    Q[f'AR{i}']=f'=IFERROR(IF(LARGE($AP$5:$AP$19,{k+1})>0,MATCH(LARGE($AP$5:$AP$19,{k+1}),$AP$5:$AP$19,0),""),"")'
+    mg(f'B{i}',f'E{i}',f'=IF($AR{i}="","",INDEX(設定!$G$5:$G$19,$AR{i}))',al=LW); mg(f'F{i}',f'F{i}',f'=IF($AR{i}="","",ROUND(INDEX($AP$5:$AP$19,$AR{i}),0))',nf='0')
     Q[f'AS{i}']=f'=IFERROR(MATCH(LARGE($AQ$5:$AQ${4+NM},{k+1}),$AQ$5:$AQ${4+NM},0),"")'
     for a,b,c,nf in (('H','I','A',None),('J','J','B','0'),('K','K','F','0')): mg(f'{a}{i}',f'{b}{i}',f'=IF($AS{i}="","",INDEX({MB}${c}$5:${c}${4+NM},$AS{i}))',nf=nf)
     mg(f'L{i}',f'M{i}',f'=IF($AS{i}="","",ROUND(INDEX($AQ$5:$AQ${4+NM},$AS{i}),2))',f(bold=True),nf='0%')
@@ -596,15 +622,17 @@ cf(Q,'L35:M39','AND(ISNUMBER($L35),$L35>1)',RED); cf(Q,'L35:M39','AND(ISNUMBER($
 mg('B41','M41','業務種別ごとの状況と担当の偏り（期限が直近6か月の業務）',f(bold=True),PL,bd=0)
 for a,b,t in (('B','D','業務種別'),('E','E','件数'),('F','F','OTD'),('G','G','FCA'),('H','J','最も多い担当者'),('K','K','割合'),('L','M','偏り')): th_(f'{a}42',f'{b}42',t)
 ML='設定!$C$6:$C$35'
+for i in range(NTY): Q[f'AT{5+i}']=f'=IF(設定!$E${6+i}="","",COUNTIFS({r("R")},">="&$AA$5,{r("R")},"<="&EDATE($AA$10,1)-1,{r("AE")},設定!$E${6+i},{NC})-ROW()/1000)'
 for k in range(8):
     i=43+k; ct=f'$B{i}'; w6=f'{r("R")},">="&$AA$5,{r("R")},"<="&EDATE($AA$10,1)-1,{r("AE")},{ct}'; e=f'IF({ct}="","",'
-    mg(f'B{i}',f'D{i}',f'=IF(設定!$E${6+k}="","",設定!$E${6+k})',al=LW); mg(f'E{i}',f'E{i}',f'={e}COUNTIFS({w6},{NC}))',nf='0')
+    Q[f'AU{i}']=f'=IF(COUNTA(設定!$E$6:$E$25)<=8,{k+1},IFERROR(MATCH(LARGE($AT$5:$AT$24,{k+1}),$AT$5:$AT$24,0),""))'   # 9種類以上なら件数の多い順
+    mg(f'B{i}',f'D{i}',f'=IF($AU{i}="","",IF(INDEX(設定!$E$6:$E$25,$AU{i})="","",INDEX(設定!$E$6:$E$25,$AU{i})))',al=LW); mg(f'E{i}',f'E{i}',f'={e}COUNTIFS({w6},{NC}))',nf='0')
     for c,j in (('F','U'),('G','V')): mg(f'{c}{i}',f'{c}{i}',f'={e}IF(COUNTIFS({r(j)},"○",{w6})+COUNTIFS({r(j)},"×",{w6})=0,"-",COUNTIFS({r(j)},"○",{w6})/(COUNTIFS({r(j)},"○",{w6})+COUNTIFS({r(j)},"×",{w6}))))',nf='0%')
     for n in range(NM): Q.cell(60+n,28+k,f'=IF(OR({ct}="",設定!$C${6+n}=""),0,COUNTIFS({w6},{NC},{r("C")},設定!$C${6+n}))')
     g=f'${L(28+k)}$60:${L(28+k)}${59+NM}'
     mg(f'H{i}',f'J{i}',f'={e}IF(MAX({g})=0,"-",INDEX({ML},MATCH(MAX({g}),{g},0))))'); mg(f'K{i}',f'K{i}',f'={e}IF($E{i}=0,"-",MAX({g})/$E{i}))',nf='0%')
     mg(f'L{i}',f'M{i}',f'={e}IF(AND(ISNUMBER($K{i}),$E{i}>=3,N($K{i})>=0.7),"要確認",""))',f(bold=True)); cf(Q,f'L{i}:M{i}',f'$L{i}="要確認"',AMB)
-note(Q,'B51','偏り：3件以上あり、1人の担当が70%以上のとき「要確認」。属人化していないかを確かめる目安です。業務種別は「設定」の上から8種類まで表示します。')
+note(Q,'B51','偏り：3件以上あり、1人の担当が70%以上のとき「要確認」。属人化していないかを確かめる目安です。業務種別が9種類以上のときは、件数の多い8種類を表示します。')
 mg('B53','M53',f'="遅れ・差戻しがあった業務（対象月、"&COUNT({r("AG")})&"件"&IF(COUNT({r("AG")})>10,"のうち期限の早い10件）","）")',f(bold=True),PL,bd=0)
 for a,b,t in (('B','B','業務No.'),('C','F','業務内容'),('G','G','担当者'),('H','H','期限'),('I','I','完了日'),('J','J','未達のKPI'),('K','M','原因')): th_(f'{a}54',f'{b}54',t)
 for k in range(10):
@@ -629,7 +657,7 @@ if SAMPLE:
     Q['B68']='・期限変更の理由を台帳に残せた\n・会議で停滞業務をその日に解消できた'; Q['F68']='・情報待ちによる遅れが発生\n・集計作業が1人に集中'; Q['J68']='・依頼時に必要な情報を確認する\n・集計手順書を作り、担当を2人にする'
     Q['B80']='情報待ちによる遅れを減らす'; Q['G80']='依頼受付時の確認項目を決めて運用開始'; Q['J80']='メンバーB'; Q['L80']=D(2027,1,15)
     Q['B85']='・試験結果のグラフ化の完了\n・月次報告の数値取りまとめ'; Q['H85']='・OTD 90%以上\n・期限超過を月末0件'
-for c in ['Y','Z']+[L(k) for k in range(27,46)]: Q.column_dimensions[c].hidden=True
+for c in ['Y','Z']+[L(k) for k in range(27,48)]: Q.column_dimensions[c].hidden=True
 from openpyxl.worksheet.pagebreak import Break
 Q.row_breaks.append(Break(id=31)); Q.row_breaks.append(Break(id=65)); Q.print_area='A1:M93'
 Q.page_setup.orientation='landscape'; Q.page_setup.paperSize=9; Q.page_setup.fitToWidth=1; Q.page_setup.fitToHeight=0; Q.sheet_properties.pageSetUpPr=PageSetupProperties(fitToPage=True)
@@ -638,7 +666,7 @@ Q.oddFooter.center.text='&P / &N'; Q.sheet_properties.tabColor=RED[1]
 # ---- ガントチャート
 Z=wb.create_sheet('ガントチャート',2); Z.sheet_view.showGridLines=False
 put(Z,'A1','ガントチャート',f(bold=True,size=16,color=NAVY),PL); Z.row_dimensions[1].height=30; Z.row_dimensions[2].height=22
-ND,NG=65,40; F0=7; G0,G1=8,8+NG-1; CE=L(F0+ND-1); RT=Alignment(horizontal='right',vertical='center')
+ND,NG=65,50; F0=7; G0,G1=8,8+NG-1; CE=L(F0+ND-1); RT=Alignment(horizontal='right',vertical='center')
 for a,t,b,v in (('B','担当者','C','全員'),('D','並び順','E','期限順')):
     put(Z,a+'2',t,f(bold=True),RT); put(Z,b+'2',v,f(bold=True),C,INP,bd=1); Z[b+'2'].protection=Protection(locked=False)
 Z.merge_cells('G2:N2'); put(Z,'G2','表示を始める週',f(bold=True),RT); Z.merge_cells('O2:R2'); put(Z,'O2',0,f(bold=True),C,INP,'0"週後";0"週前";"今週"',bd=1)
@@ -850,6 +878,48 @@ for x in 'OPQRSTUVWXY': MI.column_dimensions[x].hidden=True
 MI.freeze_panes='A4'; MI.sheet_properties.tabColor=RED[1]; MI.print_title_rows='17:17'; MI.print_area=f'A10:H{M1}'
 MI.page_setup.orientation='landscape'; MI.page_setup.paperSize=9; MI.page_setup.fitToWidth=1; MI.page_setup.fitToHeight=0; MI.sheet_properties.pageSetUpPr=PageSetupProperties(fitToPage=True)
 wb.move_sheet(MI,offset=2-wb.index(MI))
+# ---- 担当の偏り（縦=業務種別、横=担当者）
+CO=wb.create_sheet('担当の偏り'); CO.sheet_view.showGridLines=False
+put(CO,'A1','担当の偏り（担当者×業務種別）',f(bold=True,size=16,color=NAVY),PL); CO.row_dimensions[1].height=30; CO.row_dimensions[2].height=22
+put(CO,'A2','依頼日の期間',f(bold=True),RT); put(CO,'B2','直近6か月',f(bold=True),C,INP,bd=1)
+dv(CO,'B2',('依頼日の期間','依頼日の月で絞り込む。直近は今月を含む'),type='list',formula1='"直近3か月,直近6か月,直近12か月,全期間"',error=PICK)
+note(CO,'D2','← 切り替えられます。台帳の担当者と業務種別から自動で数えます（完了も含み、Cancelledは除く）。')
+CO['AL2']=f'=IF($B$2="全期間",0,EDATE({BASE}-DAY({BASE})+1,IF($B$2="直近3か月",-2,IF($B$2="直近12か月",-11,-5))))'
+c0,c1,CM=L(7),L(6+NM),3   # 担当者の列（G〜AJ）、判定に必要な件数
+for x,h,w_ in zip('ABCDEF',['業務種別','件数','担当した\n人数','最も多い人','その人の\n割合','判定'],[22,12,12,18,12,16]): head(CO,x+'10',h); CO.column_dimensions[x].width=w_
+CO.row_dimensions[10].height=38
+for k in range(NM):
+    x=L(7+k); put(CO,f'{x}10',f'=IF(設定!$C${6+k}="","",設定!$C${6+k})',f(bold=True),C); CO.column_dimensions[x].width=14
+for i in range(13,13+NTY):
+    s_=i-7; b=f'$A{i}=""'; CO.row_dimensions[i].height=24
+    put(CO,f'A{i}',f'=IF(設定!$E${s_}="","",設定!$E${s_})',f(bold=True),LW)
+    for k in range(NM):
+        x=L(7+k); put(CO,f'{x}{i}',f'=IF(OR({b},{x}$10=""),"",COUNTIFS({r("C")},{x}$10,{r("E")},$A{i},{r("Y")},"<>Cancelled",{r("H")},">="&$AL$2))',f(),C,nf='0;;')
+    g=f'${c0}{i}:${c1}{i}'
+    put(CO,f'B{i}',f'=IF({b},"",SUM({g}))',f(bold=True),C,nf='0'); put(CO,f'C{i}',f'=IF({b},"",COUNTIF({g},">0"))',f(),C,nf='0')
+    put(CO,f'D{i}',f'=IF({b},"",IF($B{i}=0,"-",INDEX(${c0}$10:${c1}$10,MATCH(MAX({g}),{g},0))&IF(COUNTIF({g},MAX({g}))>1," ほか","")))',f(),C)
+    put(CO,f'E{i}',f'=IF({b},"",IF($B{i}=0,"-",MAX({g})/$B{i}))',f(),C,nf='0%')
+    put(CO,f'F{i}',f'=IF({b},"",IF($B{i}=0,"-",IF($B{i}<{CM},"件数が少ない",IF($C{i}=1,"1人だけ",IF($E{i}>=0.7,"偏り","分散")))))',f(bold=True),C)
+    CO[f'AM{i}']=f'=IF($F{i}="1人だけ","、"&$A{i}&"（"&$D{i}&"）","")'
+put(CO,'A11','合計',f(bold=True),PL,GREY,bd=1); put(CO,'B11','=SUM(B13:B32)',f(bold=True),C,GREY,nf='0',bd=1)
+for x in 'CDEF': put(CO,f'{x}11','',fl=GREY,bd=1)
+put(CO,'A12','担当した種別の数',f(bold=True),PL,GREY,bd=1)
+for x in 'BCDEF': put(CO,f'{x}12','',fl=GREY,bd=1)
+for k in range(NM):
+    x=L(7+k); put(CO,f'{x}11',f'=IF({x}$10="","",SUM({x}13:{x}32))',f(bold=True),C,nf='0'); put(CO,f'{x}12',f'=IF({x}$10="","",COUNTIF({x}13:{x}32,">0"))',f(bold=True),C,nf='0')
+CO.row_dimensions[11].height=22; CO.row_dimensions[12].height=22
+put(CO,'A4','=IF($B$11=0,"この期間の業務はありません。",IF(COUNTIF($F$13:$F$32,"1人だけ")=0,"1人だけで担当している業務種別はありません。","1人だけの業務種別："&MID('+'&'.join(f'$AM${i}' for i in range(13,13+NTY))+',2,500)))',f(bold=True,size=12,color=RED[1]),PL); CO.row_dimensions[4].height=24
+cf(CO,'A4','COUNTIF($F$13:$F$32,"1人だけ")=0',(None,GRN[1]))
+for i,t in enumerate((f'1人だけ：{CM}件以上あり、担当者が1人しかいない。その人が休むと止まるので、次に教える人を決める。','偏り：1人が70%以上を担当している。少しずつ別の人にも振る。',f'{CM}件未満は、偶然の可能性があるので判定しない。','「担当した種別の数」は、任せられる範囲を広げる相談に使う。人の評価や順位づけには使わない。'),5): note(CO,f'A{i}',t)
+cf(CO,'F13:F32','$F13="1人だけ"',RED); cf(CO,'F13:F32','$F13="偏り"',AMB); cf(CO,'F13:F32','$F13="分散"',GRN); cf(CO,'F13:F32','$F13="件数が少ない"',(None,'98A2B3'))
+def cz(g,x,**k): CO.conditional_formatting.add(g,FormulaRule(formula=[x],**k))
+G_=f'{c0}13:{c1}32'
+cz(G_,f'AND(N({c0}13)>0,$F13="1人だけ")',fill=fill(RED[0]),font=Font(color=RED[1],bold=True),border=BD); cz(G_,f'AND(N({c0}13)>0,$F13="偏り",{c0}13=MAX(${c0}13:${c1}13))',fill=fill(AMB[0]),font=Font(color=AMB[1],bold=True),border=BD)
+cz(G_,f'AND($A13<>"",{c0}$10<>"",N({c0}13)>0)',fill=fill('DCE9F7'),border=BD); cz(G_,f'AND($A13<>"",{c0}$10<>"")',border=BD)
+cz('A13:F32','$A13<>""',border=BD); cz(f'{c0}10:{c1}10',f'{c0}10<>""',fill=fill(NAVY),font=Font(color='FFFFFF',bold=True),border=BD); cz(f'{c0}11:{c1}12',f'{c0}$10<>""',fill=fill(GREY),border=BD)
+for x in ('AL','AM'): CO.column_dimensions[x].hidden=True
+CO.freeze_panes='B11'; CO.sheet_properties.tabColor='5B34B5'; CO.page_setup.orientation='landscape'; CO.page_setup.paperSize=9; CO.page_setup.fitToWidth=1; CO.page_setup.fitToHeight=1; CO.sheet_properties.pageSetUpPr=PageSetupProperties(fitToPage=True)
+wb.move_sheet(CO,offset=wb.index(Y)+1-wb.index(CO))
 # ---- 使い方（引いて使うガイド）
 # 列：A=項目 B=内容 C=補足 D=シートへ移動。sec=見出し（目次に載る） row=1行（fl=A列の塗り, fc=A列の文字色）
 HT=[]; hr=[7]
@@ -893,6 +963,7 @@ hrow('期限がどこで重なるか','棒の重なりと、赤い縦線（今�
 hrow('仕事はたまっているか','未完了件数の線と、新規・完了の棒','完了が新規より少ない月が続くと、たまっていく',G)
 hrow('目標を達成しているか','OTD・FCA・FTRと目標の線','赤は目標未達。件数が少ない月は、1件で大きく動く',K)
 hrow('なぜ遅れるのか','赤い棒（重点の原因）','累積80%までを占める原因。対策は1〜2件に絞る',PA)
+hrow('誰かが休むと止まる仕事はどれか','「1人だけ」（赤）の業務種別','次に教える人を決める。人の評価や順位づけには使わない',CO)
 hrow('どの種類の業務が弱いか','業務種別ごとの進捗とKPI','期間と担当者で切り替えられる',Y)
 hrow('議事録がほしい','休んだ人の☑を☐に変え、業務以外の決定事項と相談を書く（なければ空欄でよい）','業務の決定事項は台帳から自動で入る。青いボタンで選び、メール（表）かチャット（文章）に貼り付ける',MI)
 hrow('報告資料がほしい','対象月を選び、黄色の欄に記入する','「ファイル」→「印刷」でPDFにする（A4横3ページ）',Q)
@@ -908,7 +979,7 @@ hsec('6. 月次会議','確認すること','見るところ','見るシート',
 hrow('目的','チーム全体の生産性・品質・業務プロセスを改善する','',big=True)
 hrow('1. 月間実績の確認','新規業務数・完了業務数・未完了業務数','月次報告の1、推移グラフ',Q)
 hrow('2. KPIの確認','OTD・FCA・FTRの実績と推移','月次報告の2、月次KPI',Q)
-hrow('3. 業務傾向・原因分析','納期遅延・手戻り・業務負荷・属人化','月次報告の3、原因分析、担当者別、業務種別別',PA)
+hrow('3. 業務傾向・原因分析','納期遅延・手戻り・業務負荷・属人化','月次報告の3、原因分析、担当者別、担当の偏り、業務種別別',PA)
 hrow('4. 振り返り（KPT）','良かったこと・問題点・改善案','月次報告の4に記入',Q)
 hrow('5. 翌月の重点改善施策の決定','改善テーマを1〜2件に絞る','月次報告の5に記入',Q)
 hrow('6. 翌月の方針共有','重点業務・目標・改善施策の担当と期日','月次報告の6に記入。施策は業務台帳にも登録する',T)
@@ -949,7 +1020,7 @@ for w,c in zip([V,T,M,K,S,H],[RED[1],NAVY,'E08E2B',TEAL,'98A2B3','98A2B3']): w.s
 U=Protection(locked=False)
 for row in T[f'B{R0}:Q{R1}']:
     for c in row: c.protection=U
-for w,cs in ((V,['C2']),(K,['C2','D2','H2','I2']),(Y,['B2','D2','G2','H2']),(G,['B2','D2','F2']),(PA,['B2','D2','F2']),(MI,['C2','F2','C5','C6',*[f'{x}{i}' for x in 'JL' for i in range(5,5+NM)]])):
+for w,cs in ((V,['C2']),(K,['C2','D2','H2','I2']),(Y,['B2','D2','G2','H2']),(G,['B2','D2','F2']),(PA,['B2','D2','F2']),(CO,['B2']),(MI,['C2','F2','C5','C6',*[f'{x}{i}' for x in 'JL' for i in range(5,5+NM)]])):
     for a in cs: w[a].protection=U
 for row in S.iter_rows():
     for c in row:

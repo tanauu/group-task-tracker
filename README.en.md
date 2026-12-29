@@ -58,6 +58,7 @@ Everything goes into the Task Log. Cell colors show what is needed.
 | Need meeting minutes? | Minutes (email text and table, chat text, attendance) |
 | Where do due dates pile up? | Gantt Chart (1 to 12 months) |
 | Who can take more work? | By Member (load for the next 4 weeks) |
+| What stops if someone is away? | Coverage (assignee x category) |
 | Which category struggles? | By Category |
 | Are we meeting targets? | Monthly KPI (OTD / FCA / FTR) |
 | Is work piling up? | Trends |
@@ -95,10 +96,11 @@ See [CHANGELOG.md](CHANGELOG.md) (in Japanese) for changes. Do not use v1.0.0 to
 
 ## Good to know
 
-- The Task Log holds up to 1,000 tasks
+- Limits: 1,000 tasks, 20 categories, 15 causes, and 50 open tasks in the Gantt Chart
 - Sheets are protected to keep the formulas safe. There is no password (Review > Unprotect Sheet)
 - When several people have the file open, changing a filter such as the assignee changes it for everyone
 - Attendance and notes in Minutes stay until you change them. The task list changes every day, so send the minutes the same day
+- Use Excel. Some charts may not show in other apps such as Google Sheets
 - The pictures here are examples. The look varies slightly between Excel versions
 
 ## Adding tasks from email (optional)
@@ -112,7 +114,7 @@ Do not edit the Excel files directly. Rebuild them from the script.
 ```
 pip install -r requirements.txt
 python build.py            # writes to dist/
-python tests/regression.py # tests dist/ (52 checks, needs LibreOffice)
+python tests/regression.py # tests dist/ (64 checks, needs LibreOffice)
 python build.py --release  # updates templates/
 ```
 
