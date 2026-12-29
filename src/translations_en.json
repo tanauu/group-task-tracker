@@ -1,9 +1,5 @@
 [
  [
-  "← 入力できるのはこの黄色のセルだけ（選んだ人の業務だけ表示）。業務の内容は、一覧の右端の「開く」から業務台帳で更新します。",
-  "< This yellow cell is the only one to enter here (filters by member). To update a task, click Open on the right to go to the Task Log."
- ],
- [
   "SSS=2時間、SS=半日、S=1日、M=2日、L=1週間、LL=2週間が目安（設定で変更可）。空欄はMとして計算",
   "Guide: SSS = 2 hours, SS = half a day, S = 1 day, M = 2 days, L = 1 week, LL = 2 weeks (change in Settings). Blank counts as M"
  ],
@@ -1840,10 +1836,6 @@
   "Set Status to In Progress, then enter Next action and its due date"
  ],
  [
-  "次アクションは、次の一手だけを短く書く。経緯はメモに書く",
-  "Keep Next action to the next step only. Put background in Notes."
- ],
- [
   "会議の前に",
   "Before the meeting"
  ],
@@ -1906,10 +1898,6 @@
  [
   "必ず入力する",
   "Required"
- ],
- [
-  "業務台帳：担当者、業務内容、業務種別、依頼日、完了期日。ほかのシート：切り替えられるセル",
-  "Task Log: Assignee, Task, Category, Requested, Due (original). Other sheets: cells you can change"
  ],
  [
   "状況に応じて入力する",
@@ -2682,5 +2670,317 @@
  [
   "台帳の左上の「＋ 新規登録」で、次の空行へ移動できる。ステータスは空欄のままでよい（Not Startedになる）",
   "Click + New task at the top left of the Task Log to jump to the next empty row. Leave Status blank (it counts as Not Started)."
+ ],
+ [
+  "議事録（並びは台帳のAH列：完了→新規→継続。長い文は会議ビューと同じ方法で下の行に続ける）",
+  "Minutes"
+ ],
+ [
+  "'議事録'!",
+  "'Minutes'!"
+ ],
+ [
+  "create_sheet('議事録')",
+  "create_sheet('Minutes')"
+ ],
+ [
+  "\\'議事録\\'",
+  "\\'Minutes\\'"
+ ],
+ [
+  "← 黄色のセルで担当者を選べます。業務の更新は、一覧の右端の「開く」から行います。",
+  "< Choose an assignee in the yellow cell. To update a task, click Open on the right."
+ ],
+ [
+  "会議の後：議事録を作る →",
+  "After the meeting: Minutes >"
+ ],
+ [
+  "載せる業務",
+  "Tasks to include"
+ ],
+ [
+  "未完了すべて",
+  "All open tasks"
+ ],
+ [
+  "要対応だけ",
+  "Needs action"
+ ],
+ [
+  "前回の会議日",
+  "Last meeting"
+ ],
+ [
+  "「要対応だけ」は、アラートあり・優先度「高」・期限まで7日以内。会議中に更新してアラートが消えた業務は載らなくなる",
+  "Needs action = has an alert, High priority, or due within 7 days. Tasks whose alert was cleared during the meeting drop out."
+ ],
+ [
+  "空欄なら前の営業日。会議が空いたときだけ入力し、次の会議では消す",
+  "Blank = previous workday. Fill in only after a gap between meetings, then clear it."
+ ],
+ [
+  "載せきれない業務があります。「要対応だけ」に切り替えてください。",
+  "Some tasks do not fit. Switch to Needs action."
+ ],
+ [
+  "'全体状況'",
+  "'Overall status'"
+ ],
+ [
+  "\"未完了 \"&(",
+  "\"Open \"&("
+ ],
+ [
+  "&\"件（期限超過 \"&",
+  "&\" (overdue \"&"
+ ],
+ [
+  "&\"、本日・期限間近 \"&",
+  "&\", due today / soon \"&"
+ ],
+ [
+  "&\"、停滞 \"&(",
+  "&\", stalled \"&("
+ ],
+ [
+  "&\"件、新規 \"&",
+  "&\", new \"&"
+ ],
+ [
+  "相談・未決事項",
+  "Open questions"
+ ],
+ [
+  "業務ごとの決定事項",
+  "Decisions by task"
+ ],
+ [
+  "'区分'",
+  "'Type'"
+ ],
+ [
+  "決定事項・次アクション",
+  "Decision / next action"
+ ],
+ [
+  "\"初回確認：\"&",
+  "\"First review: \"&"
+ ],
+ [
+  "\"完了\"",
+  "\"Done\""
+ ],
+ [
+  "\"新規\"",
+  "\"New\""
+ ],
+ [
+  "\"継続\"",
+  "\"Ongoing\""
+ ],
+ [
+  "\"完了 \"&TEXT",
+  "\"Done \"&TEXT"
+ ],
+ [
+  "議事録がほしい",
+  "Need meeting minutes?"
+ ],
+ [
+  "会議の後に",
+  "After the meeting"
+ ],
+ [
+  "翌日には内容が変わるので、その日のうちに行う",
+  "Do it the same day, since the content changes the next day."
+ ],
+ [
+  "WK,WL='月火水木金土日',1",
+  "WK,WL='MonTueWedThuFriSatSun',3"
+ ],
+ [
+  "① 黄色の欄を書く　② 青いボタンを押して範囲を選ぶ　③ Ctrl+Cでコピーし、メールかチャットに貼り付ける（PDFは、印刷の設定で「選択した部分を印刷」を選ぶ）",
+  "(1) Fill in the yellow cells  (2) Click a blue button to select  (3) Ctrl+C, then paste into an email or chat (for PDF, choose Print Selection)"
+ ],
+ [
+  "メール用の本文と表を選ぶ",
+  "Select email (text and table)"
+ ],
+ [
+  "チャット用の文章を選ぶ",
+  "Select chat text"
+ ],
+ [
+  "表に載せきれない業務があります。「要対応だけ」に切り替えてください。",
+  "Some tasks do not fit in the table. Switch to Needs action."
+ ],
+ [
+  "内容は毎日変わります。会議のたびに、その日のうちに送るか残してください。",
+  "The content changes every day. Send or save it on the day of the meeting."
+ ],
+ [
+  "書く欄（業務のことは台帳から入るので、書かなくてよい）",
+  "Write here (tasks come from the Task Log, so leave them out)"
+ ],
+ [
+  "メール用（自動で作成）",
+  "For email (auto)"
+ ],
+ [
+  "チャット用（自動で作成）",
+  "For chat (auto)"
+ ],
+ [
+  "決定事項・共有事項",
+  "Decisions and updates"
+ ],
+ [
+  "\"なし\"",
+  "\"None\""
+ ],
+ [
+  "【議事録】グループ業務 会議 ",
+  "[Minutes] Group task meeting "
+ ],
+ [
+  "お疲れさまです。本日の会議の議事録を共有します。担当業務の内容と期日をご確認ください。",
+  "Hi all, here are the minutes of our meeting. Please check the details and dates of your tasks."
+ ],
+ [
+  "'会議日'",
+  "'Date'"
+ ],
+ [
+  "&\"）。前回（\"&",
+  "&\"). Since \"&"
+ ],
+ [
+  "&\"）以降の完了 \"&",
+  "&\": done \"&"
+ ],
+ [
+  "■ 業務ごとの決定事項・次アクション",
+  "Decisions and next actions by task"
+ ],
+ [
+  "本日の会議の議事録です。",
+  "Minutes of the meeting:"
+ ],
+ [
+  "全体状況：",
+  "Overall: "
+ ],
+ [
+  "決定事項・共有事項：",
+  "Decisions and updates: "
+ ],
+ [
+  "相談・未決事項：",
+  "Open questions: "
+ ],
+ [
+  "今の状況",
+  "Status now"
+ ],
+ [
+  "'次の期日'",
+  "'By when'"
+ ],
+ [
+  "\"未定\"",
+  "\"not set\""
+ ],
+ [
+  "\"・【\"&",
+  "\"- [\"&"
+ ],
+ [
+  "&\"】\"&",
+  "&\"] \"&"
+ ],
+ [
+  "&\"、期限 \"&",
+  "&\", due \"&"
+ ],
+ [
+  "&\"（\"&TEXT",
+  "&\" (by \"&TEXT"
+ ],
+ [
+  "改行があると貼り付けで崩れるため1行にする",
+  "keep on one line"
+ ],
+ [
+  "# 文章：1業務1行",
+  "# chat text"
+ ],
+ [
+  "業務の決定事項は台帳から自動で入る。青いボタンで選び、メール（表）かチャット（文章）に貼り付ける",
+  "Task decisions come from the Task Log. Click a blue button, then paste into an email (table) or chat (text)."
+ ],
+ [
+  "議事録をメールかチャットで送る",
+  "Send the minutes by email or chat"
+ ],
+ [
+  "KL,KR,KC='（','）','、'",
+  "KL,KR,KC=' (',')',', '"
+ ],
+ [
+  "\"<2000000\")&\"件\"",
+  "\"<2000000\")"
+ ],
+ [
+  "\"\",\"（期日 \"&TEXT({ix(\"O\",\"U\")},\"m/d\")&\"）\")",
+  "\"\",\" (by \"&TEXT({ix(\"O\",\"U\")},\"m/d\")&\")\")"
+ ],
+ [
+  "# 5〜6行=書く欄、10行〜のA〜H列=メール用の本文と表、J列=チャット用の文章",
+  "# layout"
+ ],
+ [
+  "mrow(8,'件名'",
+  "mrow(8,'Subject'"
+ ],
+ [
+  "業務以外の決定事項と相談だけ書く（なければ空欄でよい）",
+  "Only add decisions and questions not tied to a task (or leave blank)"
+ ],
+ [
+  "次アクションは、次の一手だけを短く書く。この文がそのまま議事録に載る。経緯はメモに書く",
+  "Keep Next action to the next step only. It goes into the minutes as written. Put background in Notes."
+ ],
+ [
+  "業務台帳：担当者、業務内容、業務種別、依頼日、完了期日。ほかのシート：変更できるセル（議事録は空欄でもよい）",
+  "Task Log: Assignee, Task, Category, Requested, Due (original). Other sheets: cells you can change (Minutes can be left blank)"
+ ],
+ [
+  "5分。その場で台帳に入力する。その内容が議事録になる",
+  "5 min. Enter them in the Task Log on the spot. They become the minutes"
+ ],
+ [
+  "議事録に業務が載らない",
+  "A task is not in Minutes"
+ ],
+ [
+  "「要対応だけ」になっているか、完了日が前回の会議日より前か、中止になっている",
+  "Set to Needs action, done before the last meeting date, or Cancelled"
+ ],
+ [
+  "「未完了すべて」に戻す。会議が空いたときは「前回の会議日」に日付を入れる",
+  "Set it back to All open tasks. After a gap between meetings, enter the date in Last meeting"
+ ],
+ [
+  "議事録に前の日の内容が出る",
+  "Minutes show old notes"
+ ],
+ [
+  "黄色の欄と「前回の会議日」は、自動では消えない",
+  "The yellow cells and Last meeting are not cleared automatically"
+ ],
+ [
+  "会議のたびに書き換えるか消す。業務の内容は台帳から自動で更新される",
+  "Rewrite or clear them at each meeting. Task details update from the Task Log"
  ]
 ]

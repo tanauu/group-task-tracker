@@ -1,6 +1,6 @@
 # グループ業務管理表（Excelの雛形）
 
-グループ内の業務を、毎日30分の会議で管理するためのExcelです。**業務台帳に1回入力すると**、会議用の一覧、ガントチャート、担当者の負荷、KPI、月次報告まで自動で更新されます。
+グループ内の業務を、毎日30分の会議で管理するためのExcelです。**業務台帳に1回入力すると**、会議用の一覧、ガントチャート、担当者の負荷、KPI、議事録、月次報告まで自動で更新されます。
 
 マクロは使っていません。日本語版と英語版があります。
 
@@ -24,6 +24,7 @@
 2. 「設定」で依頼者・担当者・業務種別・KPI目標・会社の休日を入れる。左上が「設定チェック：問題ありません」になれば完了
 3. 「業務台帳」の「＋ 新規登録」を押し、業務を入力する
 4. 会議では「会議ビュー」を開き、上から順に確認する
+5. 会議の後に「議事録」を開き、メールかチャットに貼り付ける
 
 詳しい操作は、ファイル内の「使い方」シートにあります。メンバーは「1. まずこれだけ」だけ読めば始められます。
 
@@ -32,6 +33,7 @@
 | 知りたいこと | シート |
 |---|---|
 | 今日、何を確認すべきか | 会議ビュー（期限の早い順、アラートつき） |
+| 議事録を作りたい | 議事録（メール用の本文と表、チャット用の文章を自動で作成） |
 | 期限がどこで重なるか | ガントチャート（表示期間は1〜12か月） |
 | 誰に仕事を頼めるか | 担当者別（今後4週間の負荷率） |
 | どの種類の業務が弱いか | 業務種別別 |
@@ -41,7 +43,9 @@
 | 報告資料がほしい | 月次報告（A4横3ページ、PDF出力用） |
 
 <details>
-<summary>ガントチャートと原因分析の画面を見る</summary>
+<summary>議事録・ガントチャート・原因分析の画面を見る</summary>
+
+![議事録](docs/minutes.png)
 
 ![ガントチャート](docs/gantt.png)
 
@@ -85,7 +89,7 @@ Excelを直接直さず、スクリプトから作り直します。
 ```
 pip install -r requirements.txt
 python build.py            # dist/ に作成
-python tests/regression.py # dist/ を自動テスト（45項目、LibreOfficeが必要）
+python tests/regression.py # dist/ を自動テスト（51項目、LibreOfficeが必要）
 python build.py --release  # templates/ を更新
 ```
 
@@ -105,7 +109,7 @@ python build.py --release  # templates/ を更新
 
 ## English
 
-An Excel template for running a team's tasks in a daily 30-minute meeting. Fill in the **Task Log** once, and the meeting view, Gantt chart, workload, KPIs, cause analysis and monthly report update automatically. No macros.
+An Excel template for running a team's tasks in a daily 30-minute meeting. Fill in the **Task Log** once, and the meeting view, Gantt chart, workload, KPIs, cause analysis, meeting minutes and monthly report update automatically. No macros.
 
 1. Download [Group_Task_Tracker.xlsx](templates/Group_Task_Tracker.xlsx), or the [sample](templates/Group_Task_Tracker_Sample.xlsx) to look around first
 2. Fill in **Settings** until the top left shows "Settings check: no problems"
