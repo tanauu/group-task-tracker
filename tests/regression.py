@@ -209,19 +209,20 @@ def minutes(z, mode, prev):
         elif mode == "未完了すべて" or x["T"] or x["F"] == "高" or x["left"] <= 7: k.append((2, x["due"], i, x))
     k.sort(key=lambda q: q[:3]); act = lambda x: ("初回確認：" + (x["M"] or "")) if x["st"] == "Completed" else x["N"] or ""
     got = {}; cur = None
-    for r in range(17, 137):
+    for r in range(18, 138):
         if z[f"B{r}"].value: cur = z[f"B{r}"].value; got[cur] = [z[f"A{r}"].value, "", "", day(z[f"H{r}"].value)]
         if cur and z[f"O{r}"].value not in (None, ""): got[cur][1] += str(z[f"C{r}"].value or ""); got[cur][2] += str(z[f"G{r}"].value or "")
     g = list(got); ex = {x["no"]: [("完了", "新規", "継続")[a], x["D"], act(x).replace("\n", ""), None if a == 0 else x["O"]] for a, _, _, x in k}
     ok1 = g == [q[3]["no"] for q in k][:len(g)] and len(g) > 5 and all(got[a] == ex[a] or (got[a][3] in (None, "") and got[a][:3] == ex[a][:3] and ex[a][3] is None) for a in g[:-1])
-    ln = [z[f"J{r}"].value for r in range(17, 137) if z[f"J{r}"].value]
+    ln = [z[f"N{r}"].value for r in range(18, 138) if z[f"N{r}"].value]
     ok2 = len(ln) == min(120, len(k)) and all(q[3]["no"] in l and q[3]["C"] in l and act(q[3]).replace("\n", " / ") in l and "\n" not in l for q, l in zip(k, ln))
-    st = [int(v) for v in re.findall(r"(\d+)件", z["C12"].value)]; ok3 = st[0] == sum(x["open"] for x in LIVE) and st[1:] == [sum(q[0] == n for q in k) for n in (0, 1)]
+    st = [int(v) for v in re.findall(r"(\d+)件", z["C13"].value)]; ok3 = st[0] == sum(x["open"] for x in LIVE) and st[1:] == [sum(q[0] == n for q in k) for n in (0, 1)]
     return ok1, ok2, ok3, (len(k), len(g), len(ln), st)
 prev = BASE - TD(1)
 o = minutes(s["議事"], "未完了すべて", prev); check("A24a", "議事録の表（区分・並び・全文）", o[0], o[3]); check("A24b", "議事録の文章（1業務1行、改行なし）", o[1], o[3]); check("A24c", "議事録の全体状況", o[2], o[3])
-w, s2 = fill(JA); z = s2["議事"]; z["C2"] = "要対応だけ"; z["F2"] = BASE - TD(20); z["C5"] = "一行目\n二行目"; z = sheets(calc(w, "mi"))["議事"]
-o = minutes(z, "要対応だけ", BASE - TD(20)); check("A25a", "議事録（要対応だけ、前回の会議日を指定）", all(o[:3]), o); check("A25b", "書いた内容が本文と文章に入る", z["C13"].value == "一行目\n二行目" and z["J13"].value == "決定事項・共有事項：一行目 / 二行目" and z["C14"].value == "なし", (z["C13"].value, z["J13"].value))
+w, s2 = fill(JA); z = s2["議事"]; z["C2"] = "要対応だけ"; z["F2"] = BASE - TD(20); z["C5"] = "一行目\n二行目"; z["J6"] = "☐"; z["L5"] = z["L7"] = "☑"; s2["設定"]["A7"] = "メンバーC"; z = sheets(calc(w, "mi"))["議事"]
+o = minutes(z, "要対応だけ", BASE - TD(20)); check("A25a", "議事録（要対応だけ、前回の会議日を指定）", all(o[:3]), o); check("A25b", "書いた内容が本文と文章に入る", z["C14"].value == "一行目\n二行目" and z["N14"].value == "決定事項・共有事項：一行目 / 二行目" and z["C15"].value == "なし", (z["C14"].value, z["N14"].value))
+ex = "メンバーA、メンバーC、メンバーD、依頼者A（依頼者）　欠席：メンバーB"; check("A25d", "参加者（欠席、依頼者、両方に名前がある人は1回だけ）", z["C12"].value == ex and z["N12"].value == "参加者：" + ex, z["C12"].value)
 check("A25c", "件名の日付と曜日", z["C8"].value.endswith("12/29（火）"), z["C8"].value)
 
 # 新規登録の移動先
@@ -244,7 +245,7 @@ for p, w in wbs.items():
     if not all(z.protection.sheet for z in w): bad.append("保護なし")
     if any(L[f"{c}{r}"].protection.locked for c in "BCDEFGHIJKLMNOPQ" for r in (5, 500, 1004)): bad.append("入力欄がロック")
     if not all(L[f"{c}{r}"].protection.locked for c in "ARSTUVWY" for r in (5, 1004)): bad.append("計算欄が編集可")
-    un = {k: [c for c in v if s[k][c].protection.locked] for k, v in {"会議": ["C2"], "議事": ["C2", "F2", "C5", "C6"], "ガント": ["C2", "E2", "O2"], "種別": ["B2", "D2"], "KPI": ["C2", "H2"], "推移": ["B2", "D2", "F2"], "原因": ["B2", "D2", "F2"], "月報": ["K1", "B68"], "設定": ["A5", "C6", "D6", "E6", "G5", "K8", "K27", "N5"]}.items()}
+    un = {k: [c for c in v if s[k][c].protection.locked] for k, v in {"会議": ["C2"], "議事": ["C2", "F2", "C5", "C6", "J5", "L5", "J34"], "ガント": ["C2", "E2", "O2"], "種別": ["B2", "D2"], "KPI": ["C2", "H2"], "推移": ["B2", "D2", "F2"], "原因": ["B2", "D2", "F2"], "月報": ["K1", "B68"], "設定": ["A5", "C6", "D6", "E6", "G5", "K8", "K27", "N5"]}.items()}
     bad += [(k, v) for k, v in un.items() if v]
 check("B5", "入力欄だけ編集でき、計算欄は保護されている", not bad, bad[:4])
 bad = []

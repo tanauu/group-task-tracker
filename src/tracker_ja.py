@@ -757,16 +757,17 @@ V.conditional_formatting.add(f'A8:N{last}',FormulaRule(formula=['AND($O8<>"",$P8
 V.conditional_formatting.add(f'A8:N{last}',FormulaRule(formula=['$O8<>""'],fill=fill(GREY)))
 for x in 'OPQRST': V.column_dimensions[x].hidden=True; V.freeze_panes='A8'
 # ---- 議事録（並びは台帳のAH列：完了→新規→継続。長い文は会議ビューと同じ方法で下の行に続ける）
-# 5〜6行=書く欄、10行〜のA〜H列=メール用の本文と表、J列=チャット用の文章
+# 5〜6行=書く欄、10行〜のA〜H列=メール用の本文と表、J〜M列=参加者、N列=チャット用の文章
 MI=wb.create_sheet('議事録'); MI.sheet_view.showGridLines=False
 MW=[('区分',9),('業務No.',10),('業務内容',38),('担当者',13),('期限',10),('今の状況',18),('決定事項・次アクション',46),('次の期日',10)]
 for (h,w_),x in zip(MW,'ABCDEFGH'): MI.column_dimensions[x].width=w_
-MI.column_dimensions['I'].width=3; MI.column_dimensions['J'].width=110
-M0,MN=17,120; M1=M0+MN-1; AH=r("AH"); NT=f'COUNT({AH})'
+MI.column_dimensions['I'].width=3; MI.column_dimensions['N'].width=110
+for x,w_ in zip('JKLM',(6,18,6,18)): MI.column_dimensions[x].width=w_
+M0,MN=18,120; M1=M0+MN-1; AH=r("AH"); NT=f'COUNT({AH})'
 WK,WL='月火水木金土日',1
 KL,KR,KC='（','）','、'
 MD=f'TEXT({BASE},"m/d")&"{KL}"&MID("{WK}",(WEEKDAY({BASE},2)-1)*{WL}+1,{WL})&"{KR}"'
-note(MI,'A1','① 黄色の欄を書く　② 青いボタンを押して範囲を選ぶ　③ Ctrl+Cでコピーし、メールかチャットに貼り付ける（PDFは、印刷の設定で「選択した部分を印刷」を選ぶ）')
+note(MI,'A1','① 出席と黄色の欄を直す　② 青いボタンを押して範囲を選ぶ　③ Ctrl+Cでコピーし、メールかチャットに貼り付ける（PDFは、印刷の設定で「選択した部分を印刷」を選ぶ）')
 MI.merge_cells('A2:B2'); put(MI,'A2','載せる業務',f(bold=True),RT); put(MI,'C2','未完了すべて',f(bold=True),C,INP,bd=1)
 MI.merge_cells('D2:E2'); put(MI,'D2','前回の会議日',f(bold=True),RT); put(MI,'F2',None,f(bold=True),C,INP,nf=DF,bd=1)
 MI['V2']=f'=IF(ISNUMBER($F$2),$F$2,WORKDAY({BASE},-1,設定!$N$5:$N$44))'
@@ -774,16 +775,39 @@ dv(MI,'C2',('載せる業務','「要対応だけ」は、アラートあり・�
 dv(MI,'F2',('前回の会議日','空欄なら前の営業日。会議が空いたときだけ入力し、次の会議では消す'),type='date',operator='greaterThan',formula1='36526',error='日付で入力してください（例: 2026/12/28）。')
 MI.merge_cells('G2:H2'); btn=lambda a,rg,t:put(MI,a,f'=HYPERLINK("#\'{MI.title}\'!{rg},"{t}")',f(bold=True,color='FFFFFF'),C,'1D5FBF',bd=1)
 btn('G2',f'A10:H"&MAX({M0},{M0-1}+COUNT($P${M0}:$P${M1}))','メール用の本文と表を選ぶ'); MI['H2'].border=BD
-btn('J2',f'J10:J"&MIN({M1},{M0-1}+MAX(1,{NT}))','チャット用の文章を選ぶ')
+MI.merge_cells('J2:M2'); btn('J2',f'N10:N"&MIN({M1},{M0-1}+MAX(1,{NT}))','チャット用の文章を選ぶ')
+for x in 'KLM': MI[f'{x}2'].border=BD
 note(MI,'A3',f'=IF({NT}>MAX($P${M0}:$P${M1}),"表に載せきれない業務があります。「要対応だけ」に切り替えてください。","内容は毎日変わります。会議のたびに、その日のうちに送るか残してください。")')
 MI.row_dimensions[2].height=26
 def bar_(a,b,t): MI.merge_cells(f'{a}:{b}'); put(MI,a,t,f(bold=True,color='FFFFFF'),PL,NAVY)
-bar_('A4','H4','書く欄（業務のことは台帳から入るので、書かなくてよい）'); bar_('A7','H7','メール用（自動で作成）'); put(MI,'J7','チャット用（自動で作成）',f(bold=True,color='FFFFFF'),PL,NAVY)
+bar_('A4','H4','書く欄（業務のことは台帳から入るので、書かなくてよい）'); bar_('A7','H7','メール用（自動で作成）'); put(MI,'N7','チャット用（自動で作成）',f(bold=True,color='FFFFFF'),PL,NAVY)
 def mrow(i,t,v,yl,h):
     MI.merge_cells(f'A{i}:B{i}'); MI.merge_cells(f'C{i}:H{i}')
     for x in 'ABCDEFGH': MI[f'{x}{i}'].border=BD
     put(MI,f'A{i}',t,f(bold=True),LW,GREY,bd=1); put(MI,f'C{i}',v,f(),LW,INP if yl else None,bd=1); MI.row_dimensions[i].height=h
-FD=[('決定事項・共有事項',5,13,50),('相談・未決事項',6,14,50)]
+from openpyxl.formatting.rule import Rule
+from openpyxl.styles.differential import DifferentialStyle
+from openpyxl.styles.numbers import NumberFormat
+# 参加者：名前は「設定」から。W=参加した担当者 X=欠席の担当者 Y=参加した依頼者（1行ずつつなげていく）
+for a,b,t in (('J','K','出席：担当者'),('L','M','出席：依頼者')): bar_(f'{a}4',f'{b}4',t)
+for i in range(5,5+NM):
+    k=i==5
+    put(MI,f'J{i}','☑',f(size=13),C); put(MI,f'L{i}','☐',f(size=13),C)
+    put(MI,f'K{i}',f'=IF(設定!$C${i+1}="","",設定!$C${i+1})',f(),PL); put(MI,f'M{i}',f'=IF(設定!$A${i}="","",設定!$A${i})',f(),PL)
+    pv=lambda x:'' if k else f'{x}{i-1}&'
+    MI[f'W{i}']=f'={pv("W")}IF(AND($K{i}<>"",$J{i}="☑"),"{KC}"&$K{i},"")'
+    MI[f'X{i}']=f'={pv("X")}IF(AND($K{i}<>"",$J{i}<>"☑"),"{KC}"&$K{i},"")'
+    MI[f'Y{i}']=f'={pv("Y")}IF(AND($M{i}<>"",$L{i}="☑",COUNTIFS($K$5:$K${4+NM},$M{i},$J$5:$J${4+NM},"☑")=0),"{KC}"&$M{i},"")'
+for a,b in (('J','K'),('L','M')):
+    g=f'{a}5:{b}{4+NM}'
+    MI.conditional_formatting.add(f'{a}5:{a}{4+NM}',Rule(type='expression',formula=[f'${b}5=""'],dxf=DifferentialStyle(font=Font(color='FFFFFF'),numFmt=NumberFormat(numFmtId=190,formatCode=';;;'))))
+    MI.conditional_formatting.add(f'{a}5:{a}{4+NM}',FormulaRule(formula=[f'${b}5<>""'],fill=fill(INP),border=BD))
+    MI.conditional_formatting.add(f'{b}5:{b}{4+NM}',FormulaRule(formula=[f'AND(${b}5<>"",${a}5<>"☑")'],font=Font(color='98A2B3'),border=BD))
+    MI.conditional_formatting.add(f'{b}5:{b}{4+NM}',FormulaRule(formula=[f'${b}5<>""'],border=BD))
+    dv(MI,f'{a}5:{a}{4+NM}',('出席','☑＝出席、☐＝欠席。前回の内容が残るので、変わった人だけ直す'),type='list',formula1='"☑,☐"',error=PICK)
+LS_=4+NM; cutk=lambda x:f'MID({x},{len(KC)+1},2000)'
+PT=f'=IF($W${LS_}&$Y${LS_}="","なし",IF($W${LS_}="","",{cutk(f"$W${LS_}")})&IF($Y${LS_}="","",IF($W${LS_}="","","{KC}")&{cutk(f"$Y${LS_}")}&"{KL}依頼者{KR}"))&IF($X${LS_}="","","　欠席："&{cutk(f"$X${LS_}")})'
+FD=[('決定事項・共有事項',5,14,50),('相談・未決事項',6,15,50)]
 for t,a,b,h in FD: mrow(a,t,None,True,h); mrow(b,t,f'=IF($C${a}="","なし",$C${a})',False,h)
 mrow(8,'件名',f'="【議事録】グループ業務 会議 "&{MD}',False,26)
 MI.merge_cells('A10:H10'); GR='お疲れさまです。本日の会議の議事録を共有します。担当業務の内容と期日をご確認ください。'
@@ -791,13 +815,14 @@ put(MI,'A10',GR,f(),PL); MI.row_dimensions[10].height=26
 mrow(11,'会議日',f'=TEXT({BASE},"yyyy/")&{MD}',False,22)
 al2=lambda x:f'COUNTIFS({r("T")},"{x}")'
 ST_=f'"未完了 "&(COUNTIFS({r("Y")},"Not Started")+COUNTIFS({r("Y")},"In Progress"))&"件（期限超過 "&COUNTIFS({r("S")},"<0")&"、本日・期限間近 "&COUNTIFS({r("S")},">=0",{r("S")},"<="&{NEAR})&"、停滞 "&({"+".join(al2(x) for x in STALL)})&"）。前回（"&TEXT($V$2,"m/d")&"）以降の完了 "&COUNTIFS({AH},"<1000000")&"件、新規 "&COUNTIFS({AH},">=1000000",{AH},"<2000000")&"件"'
-mrow(12,'全体状況','='+ST_,False,26)
-MI.merge_cells('A15:H15'); put(MI,'A15','■ 業務ごとの決定事項・次アクション',f(bold=True,size=11,color=NAVY),PL); MI.row_dimensions[15].height=26
-for (h,_),x in zip(MW,'ABCDEFGH'): head(MI,f'{x}16',h)
-MI.row_dimensions[16].height=24
+mrow(12,'参加者',PT,False,36)
+mrow(13,'全体状況','='+ST_,False,26)
+MI.merge_cells('A16:H16'); put(MI,'A16','■ 業務ごとの決定事項・次アクション',f(bold=True,size=11,color=NAVY),PL); MI.row_dimensions[16].height=26
+for (h,_),x in zip(MW,'ABCDEFGH'): head(MI,f'{x}17',h)
+MI.row_dimensions[17].height=24
 one_=lambda x:f'SUBSTITUTE(SUBSTITUTE({x}&"",CHAR(13),""),CHAR(10)," / ")'   # 改行があると貼り付けで崩れるため1行にする
-for i,v in ((10,f'=$C$8'),(11,'本日の会議の議事録です。'),(12,'="全体状況："&$C$12'),(13,f'="決定事項・共有事項："&{one_("$C$13")}'),(14,f'="相談・未決事項："&{one_("$C$14")}'),(15,'=""'),(16,'■ 業務ごとの決定事項・次アクション')):
-    put(MI,f'J{i}',v,f(bold=i in(10,16)),PL)
+for i,v in ((10,f'=$C$8'),(11,'本日の会議の議事録です。'),(12,'="参加者："&$C$12'),(13,'="全体状況："&$C$13'),(14,f'="決定事項・共有事項："&{one_("$C$14")}'),(15,f'="相談・未決事項："&{one_("$C$15")}'),(16,'=""'),(17,'■ 業務ごとの決定事項・次アクション')):
+    put(MI,f'N{i}',v,f(bold=i in(10,17)),Alignment(vertical='center',indent=1))
 KB=lambda ah:f'IF({ah}<1000000,"完了",IF({ah}<2000000,"新規","継続"))'
 for i in range(M0,M1+1):
     top=i==M0; new='TRUE' if top else f'$P{i}<>$P{i-1}'; k=i-M0+1
@@ -817,12 +842,12 @@ for i in range(M0,M1+1):
     # 文章：1業務1行
     MI[f'U{i}']=f'=IF({k}>{NT},"",MATCH(SMALL({AH},{k}),{AH},0))'
     dt=lambda c:f'IF(ISNUMBER({ix(c,"U")}),TEXT({ix(c,"U")},"m/d"),"未定")'
-    put(MI,f'J{i}',f'=IF($U{i}="","","・【"&{KB(ix("AH","U"))}&"】"&{ix("A","U")}&" "&{one_(ix("D","U"))}&"{KL}"&{ix("C","U")}&"、期限 "&{dt("R")}&"{KC}"&{now("U")}&"{KR}"&IF({act("U")}="",""," → "&{one_(act("U"))}&IF(OR({ix("Y","U")}="Completed",{ix("O","U")}=""),"","（期日 "&TEXT({ix("O","U")},"m/d")&"）")))',f(),PL)
+    put(MI,f'N{i}',f'=IF($U{i}="","","・【"&{KB(ix("AH","U"))}&"】"&{ix("A","U")}&" "&{one_(ix("D","U"))}&"{KL}"&{ix("C","U")}&"、期限 "&{dt("R")}&"{KC}"&{now("U")}&"{KR}"&IF({act("U")}="",""," → "&{one_(act("U"))}&IF(OR({ix("Y","U")}="Completed",{ix("O","U")}=""),"","（期日 "&TEXT({ix("O","U")},"m/d")&"）")))',f(),Alignment(vertical='center',indent=1))
     MI.row_dimensions[i].height=32
 cf(MI,f'F{M0}:F{M1}',f'$F{M0}="期限超過"',(None,RED[1])); cf(MI,f'A{M0}:A{M1}',f'$A{M0}="完了"',(None,GRN[1])); cf(MI,f'A{M0}:A{M1}',f'$A{M0}="新規"',(None,'1D5FBF'))
 MI.conditional_formatting.add(f'A{M0}:H{M1}',FormulaRule(formula=[f'AND($O{M0}<>"",$P{M0}<>$P{M0+1})'],border=Border(bottom=th)))
-for x in 'OPQRSTUV': MI.column_dimensions[x].hidden=True
-MI.freeze_panes='A4'; MI.sheet_properties.tabColor=RED[1]; MI.print_title_rows='16:16'; MI.print_area=f'A10:H{M1}'
+for x in 'OPQRSTUVWXY': MI.column_dimensions[x].hidden=True
+MI.freeze_panes='A4'; MI.sheet_properties.tabColor=RED[1]; MI.print_title_rows='17:17'; MI.print_area=f'A10:H{M1}'
 MI.page_setup.orientation='landscape'; MI.page_setup.paperSize=9; MI.page_setup.fitToWidth=1; MI.page_setup.fitToHeight=0; MI.sheet_properties.pageSetUpPr=PageSetupProperties(fitToPage=True)
 wb.move_sheet(MI,offset=2-wb.index(MI))
 # ---- 使い方（引いて使うガイド）
@@ -869,7 +894,7 @@ hrow('仕事はたまっているか','未完了件数の線と、新規・完�
 hrow('目標を達成しているか','OTD・FCA・FTRと目標の線','赤は目標未達。件数が少ない月は、1件で大きく動く',K)
 hrow('なぜ遅れるのか','赤い棒（重点の原因）','累積80%までを占める原因。対策は1〜2件に絞る',PA)
 hrow('どの種類の業務が弱いか','業務種別ごとの進捗とKPI','期間と担当者で切り替えられる',Y)
-hrow('議事録がほしい','業務以外の決定事項と相談だけ書く（なければ空欄でよい）','業務の決定事項は台帳から自動で入る。青いボタンで選び、メール（表）かチャット（文章）に貼り付ける',MI)
+hrow('議事録がほしい','休んだ人の☑を☐に変え、業務以外の決定事項と相談を書く（なければ空欄でよい）','業務の決定事項は台帳から自動で入る。青いボタンで選び、メール（表）かチャット（文章）に貼り付ける',MI)
 hrow('報告資料がほしい','対象月を選び、黄色の欄に記入する','「ファイル」→「印刷」でPDFにする（A4横3ページ）',Q)
 hsec('5. Daily会議（30分）','確認すること','時間の目安','見るシート','5. Daily会議')
 hrow('目的','業務を止めない。納期遅延を防ぐ','アラートのない業務は読み上げない。長い相談は、関係者だけで会議の後に行う',big=True)
@@ -903,7 +928,7 @@ hrow('入力できない','自動計算のセルはロックされている','�
 hrow('並べ替えできない','数式を守るため、並べ替えは使えない','見出しの▼で絞り込む。期限順に見たいときは会議ビューを使う',V)
 hrow('会議ビューに業務が出ない','担当者で絞り込んでいるか、完了・中止になっている','左上の担当者を「全員」に戻し、台帳のステータスと完了日を確認する',V)
 hrow('議事録に業務が載らない','「要対応だけ」になっているか、完了日が前回の会議日より前か、中止になっている','「未完了すべて」に戻す。会議が空いたときは「前回の会議日」に日付を入れる',MI)
-hrow('議事録に前の日の内容が出る','黄色の欄と「前回の会議日」は、自動では消えない','会議のたびに書き換えるか消す。業務の内容は台帳から自動で更新される',MI)
+hrow('議事録に前の日の内容が出る','出席、黄色の欄、「前回の会議日」は、自動では元に戻らない','会議のたびに直すか消す。業務の内容は台帳から自動で更新される',MI)
 hrow('ほかの人の画面も変わった','同じファイルを同時に開くと、黄色のセルの切り替えは全員に反映される','会議中の切り替えは、画面を映す人だけが行う',V)
 hrow('形を変えたい','シートは保護されている（パスワードなし）','「校閲」→「シート保護の解除」。数式を消すと戻せないので、先にコピーを残す')
 hrow('行が足りない',f'業務台帳は{R1-R0+1}件まで','完了した業務が増えたら、ファイルを複製して年度ごとに分ける',T)
@@ -924,7 +949,7 @@ for w,c in zip([V,T,M,K,S,H],[RED[1],NAVY,'E08E2B',TEAL,'98A2B3','98A2B3']): w.s
 U=Protection(locked=False)
 for row in T[f'B{R0}:Q{R1}']:
     for c in row: c.protection=U
-for w,cs in ((V,['C2']),(K,['C2','D2','H2','I2']),(Y,['B2','D2','G2','H2']),(G,['B2','D2','F2']),(PA,['B2','D2','F2']),(MI,['C2','F2','C5','C6'])):
+for w,cs in ((V,['C2']),(K,['C2','D2','H2','I2']),(Y,['B2','D2','G2','H2']),(G,['B2','D2','F2']),(PA,['B2','D2','F2']),(MI,['C2','F2','C5','C6',*[f'{x}{i}' for x in 'JL' for i in range(5,5+NM)]])):
     for a in cs: w[a].protection=U
 for row in S.iter_rows():
     for c in row:

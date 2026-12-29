@@ -2800,10 +2800,6 @@
   "WK,WL='MonTueWedThuFriSatSun',3"
  ],
  [
-  "① 黄色の欄を書く　② 青いボタンを押して範囲を選ぶ　③ Ctrl+Cでコピーし、メールかチャットに貼り付ける（PDFは、印刷の設定で「選択した部分を印刷」を選ぶ）",
-  "(1) Fill in the yellow cells  (2) Click a blue button to select  (3) Ctrl+C, then paste into an email or chat (for PDF, choose Print Selection)"
- ],
- [
   "メール用の本文と表を選ぶ",
   "Select email (text and table)"
  ],
@@ -2936,16 +2932,8 @@
   "\"\",\" (by \"&TEXT({ix(\"O\",\"U\")},\"m/d\")&\")\")"
  ],
  [
-  "# 5〜6行=書く欄、10行〜のA〜H列=メール用の本文と表、J列=チャット用の文章",
-  "# layout"
- ],
- [
   "mrow(8,'件名'",
   "mrow(8,'Subject'"
- ],
- [
-  "業務以外の決定事項と相談だけ書く（なければ空欄でよい）",
-  "Only add decisions and questions not tied to a task (or leave blank)"
  ],
  [
   "次アクションは、次の一手だけを短く書く。この文がそのまま議事録に載る。経緯はメモに書く",
@@ -2976,11 +2964,59 @@
   "Minutes show old notes"
  ],
  [
-  "黄色の欄と「前回の会議日」は、自動では消えない",
-  "The yellow cells and Last meeting are not cleared automatically"
+  "# 5〜6行=書く欄、10行〜のA〜H列=メール用の本文と表、J〜M列=参加者、N列=チャット用の文章",
+  "# layout"
  ],
  [
-  "会議のたびに書き換えるか消す。業務の内容は台帳から自動で更新される",
-  "Rewrite or clear them at each meeting. Task details update from the Task Log"
+  "# 参加者：名前は「設定」から。W=参加した担当者 X=欠席の担当者 Y=参加した依頼者（1行ずつつなげていく）",
+  "# attendance"
+ ],
+ [
+  "出席：担当者",
+  "Attending: assignees"
+ ],
+ [
+  "出席：依頼者",
+  "Attending: requesters"
+ ],
+ [
+  "('出席','☑",
+  "('Attendance','☑"
+ ],
+ [
+  "☑＝出席、☐＝欠席。前回の内容が残るので、変わった人だけ直す",
+  "☑ = attended, ☐ = absent. Last choices stay, so change only who differs."
+ ],
+ [
+  "{KL}依頼者{KR}",
+  "{KL}requester{KR}"
+ ],
+ [
+  "　欠席：",
+  "   Absent: "
+ ],
+ [
+  "mrow(12,'参加者'",
+  "mrow(12,'Attendees'"
+ ],
+ [
+  "参加者：",
+  "Attendees: "
+ ],
+ [
+  "① 出席と黄色の欄を直す　② 青いボタンを押して範囲を選ぶ　③ Ctrl+Cでコピーし、メールかチャットに貼り付ける（PDFは、印刷の設定で「選択した部分を印刷」を選ぶ）",
+  "(1) Update attendance and the yellow cells  (2) Click a blue button to select  (3) Ctrl+C, then paste into an email or chat (for PDF, choose Print Selection)"
+ ],
+ [
+  "休んだ人の☑を☐に変え、業務以外の決定事項と相談を書く（なければ空欄でよい）",
+  "Change ☑ to ☐ for anyone absent, then add decisions and questions not tied to a task (or leave blank)"
+ ],
+ [
+  "出席、黄色の欄、「前回の会議日」は、自動では元に戻らない",
+  "Attendance, the yellow cells and Last meeting are not reset automatically"
+ ],
+ [
+  "会議のたびに直すか消す。業務の内容は台帳から自動で更新される",
+  "Update or clear them at each meeting. Task details update from the Task Log"
  ]
 ]
