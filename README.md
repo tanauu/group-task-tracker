@@ -84,7 +84,8 @@ Excelを直接直さず、スクリプトから作り直します。
 
 ```
 pip install -r requirements.txt
-python build.py            # dist/ に作成して確認
+python build.py            # dist/ に作成
+python tests/regression.py # dist/ を自動テスト（45項目、LibreOfficeが必要）
 python build.py --release  # templates/ を更新
 ```
 
@@ -93,9 +94,10 @@ python build.py --release  # templates/ を更新
 | `src/tracker_ja.py` | Excelを作るスクリプト（機能はここで変更する） |
 | `src/translations_en.json` | 英語版の訳語 |
 | `src/translate.py` | 日本語版のスクリプトを英語版に置き換える |
+| `tests/regression.py` | 回帰テスト（仮のデータで計算結果を確かめる） |
 
 1. `src/tracker_ja.py` を変更する。文言を足したら `src/translations_en.json` にも訳を足す
-2. `dist/` のファイルをExcelで開いて確認する
+2. 自動テストに合格したら、`dist/` のファイルをExcelで開いて確認する。項目は「[回帰テストの項目](docs/regression-test.md)」にある
 3. `--release` で `templates/` を更新し、Excelで一度開いて上書き保存する（数式の計算結果を保存するため）
 4. `CHANGELOG.md` に変更内容を書き、版番号のタグを付ける
 

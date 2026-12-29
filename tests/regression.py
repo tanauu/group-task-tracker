@@ -1,0 +1,240 @@
+"""回帰テスト。dist/ の4ファイルに仮のデータを入れて再計算し、数式とは別の計算と比べる。
+使い方: python build.py && python tests/regression.py [フォルダー]   （省略時は dist、LibreOfficeが必要）"""
+import datetime as d, glob, os, random, re, shutil, subprocess, sys, tempfile, warnings, zipfile
+import openpyxl
+warnings.filterwarnings("ignore")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+JA, JAS, EN, ENS = [os.path.join(ROOT, sys.argv[1] if len(sys.argv) > 1 else "dist", f) for f in ("グループ業務管理表.xlsx", "グループ業務管理表_サンプル入り.xlsx", "Group_Task_Tracker.xlsx", "Group_Task_Tracker_Sample.xlsx")]
+D, TD = d.date, d.timedelta
+BASE = D(2026, 12, 29)
+TMP = tempfile.mkdtemp()
+RES = []
+
+
+def check(no, name, ok, info=""):
+    RES.append(ok); print(("OK " if ok else "NG ") + f"{no} {name}" + (f"  → {info}" if info and not ok else ""))
+
+
+def calc(wb, name):
+    src = os.path.join(TMP, name + ".xlsx"); wb.save(src); out = os.path.join(TMP, "o"); os.makedirs(out, exist_ok=True)
+    subprocess.run(["soffice", f"-env:UserInstallation=file://{TMP}/lo", "--headless", "--convert-to", "xlsx", "--outdir", out, src], capture_output=True, timeout=600)
+    return openpyxl.load_workbook(os.path.join(out, name + ".xlsx"), data_only=True)
+
+
+def day(v): return v.date() if isinstance(v, d.datetime) else v
+def same(a, b):
+    a = "" if a is None else a; b = "" if b is None else b
+    return abs(a - b) < 1e-6 if isinstance(a, (int, float)) and isinstance(b, (int, float)) else a == b
+def mon(x, k): n = x.year * 12 + x.month - 1 + k; return D(n // 12, n % 12 + 1, 1)
+def sheets(wb): return dict(zip("会議 台帳 ガント 担当者 種別 KPI 推移 原因 月報 設定 使い方".split(), wb.worksheets))
+
+
+# ---- 仮のデータ（300件）
+R = random.Random(20261229)
+MEM = ["メンバーA", "メンバーB", "メンバーC", "メンバーD"]
+CAT = ["開発・設計", "評価・試験", "調査・解析", "資料作成", "会議・調整", "その他"]
+CAU = ["依頼内容・要件の不足", "仕様・優先度の変更", "見積りの甘さ", "他業務の割り込み", "他部署・情報待ち", "確認不足・ミス", "その他"]
+SIZE = {"SSS": .25, "SS": .5, "S": 1, "M": 2, "L": 5, "LL": 10, None: 2}
+HOL = [D(2026, 12, 30), D(2026, 12, 31), D(2027, 1, 1), D(2027, 1, 11)]
+CAP = {"メンバーB": 2, "メンバーD": 4.5}
+rows = []
+for i in range(300):
+    h = BASE - TD(R.randrange(0, 330)); due = h + TD(R.randrange(2, 50)); adj = due + TD(R.randrange(1, 25)) if R.random() < .3 else None
+    fin = h + TD(R.randrange(0, 70)); x = R.random()
+    st = "Cancelled" if x < .06 else "Completed" if fin <= BASE and x < .9 else R.choice(["In Progress", "In Progress", None])
+    done = st == "Completed"
+    rows.append(dict(B="依頼者A", C=R.choice(MEM), D=f"業務{i}", E=R.choice(CAT), F=R.choice(["高", "中", "低", None]), G=R.choice(list(SIZE)), H=h, I=due, J=adj,
+        K=R.choice(["Completed", "In Progress", None]) if done else st, L=fin if done else None, M=R.choice(["OK", "OK", "差戻し"]) if done else None,
+        N=R.choice(["次の一手" * 3, "長い説明。" * 25, "1. 確認\n2. 共有", None]) if st else None, O=BASE + TD(R.randrange(-5, 15)) if R.random() < .5 else None, P=R.choice(CAU) if R.random() < .5 else None))
+for i, x in enumerate(rows):
+    x["no"] = f"T-{i+1:04d}"; x["st"] = "Completed" if x["L"] and x["K"] != "Cancelled" else x["K"] or "Not Started"
+    x["due"] = x["J"] or x["I"]; x["open"] = x["st"] in ("Not Started", "In Progress"); x["left"] = (x["due"] - BASE).days if x["open"] else None
+    ox = lambda lim: "" if x["st"] == "Cancelled" else ("○" if x["L"] <= lim else "×") if x["L"] else "×" if lim < BASE else ""
+    x["U"], x["V"] = ox(x["due"]), ox(x["I"]); x["W"] = {"OK": "○", "差戻し": "×", None: ""}[x["M"]] if x["L"] and x["st"] != "Cancelled" else ""
+    a = ""
+    if x["st"] == "Completed": a = "原因未入力" if not x["P"] and "×" in (x["U"], x["V"], x["W"]) else ""
+    elif x["open"]:
+        n = x["left"]
+        a = "期限超過" if n < 0 else "本日期限" if n == 0 else "期限間近" if n <= 3 else "次アクション遅れ" if x["O"] and x["O"] < BASE else "着手遅れ" if x["st"] == "Not Started" and n <= 7 else "次アクション未設定" if x["st"] == "In Progress" and not x["N"] else ""
+    x["T"] = a
+LIVE = [x for x in rows if x["st"] != "Cancelled"]
+
+
+def fill(path, data=rows):
+    w = openpyxl.load_workbook(path); s = sheets(w); t, c = s["台帳"], s["設定"]; c["K25"] = BASE
+    for i, x in enumerate(data):
+        for k in "BCDEFGHIJKLMNOP": t[f"{k}{5+i}"] = x.get(k)
+    for i, h in enumerate(HOL): c[f"N{5+i}"] = h
+    for m, v in CAP.items(): c[f"D{6+MEM.index(m)}"] = v
+    return w, s
+
+
+def wd(a, b): return sum((a + TD(k)).weekday() < 5 and a + TD(k) not in HOL for k in range((b - a).days + 1)) if b >= a else 0
+
+
+print("== A 計算 ==")
+w, s = fill(JA); s["会議"]["C2"] = "全員"
+s["種別"]["B2"], s["種別"]["D2"] = D(2026, 4, 1), D(2027, 3, 1)
+W = calc(w, "main"); s = sheets(W); t = s["台帳"]
+g = lambda c, i: t[f"{c}{5+i}"].value
+for no, nm, col, key in (("A1", "ステータスの自動判定（完了日→Completed）", "Y", "st"), ("A2", "有効期限（調整後→当初）", "R", "due"), ("A3", "残日数", "S", "left"), ("A4", "アラートと優先順", "T", "T"), ("A5", "OTDの○×", "U", "U"), ("A6", "FCAの○×", "V", "V"), ("A7", "FTRの○×", "W", "W")):
+    bad = [x["no"] for i, x in enumerate(rows) if not same(day(g(col, i)), x[key])]; check(no, nm, not bad, bad[:5])
+print("   出たアラート:", sorted({x["T"] for x in rows if x["T"]}))
+
+# 入力不備のアラート
+base = dict(B="依頼者A", C="メンバーA", D="x", E="その他", H=D(2026, 12, 1), I=D(2027, 2, 1), K="In Progress", N="a")
+bads = [("業務内容未入力", dict(D=None)), ("担当者未入力", dict(C=None)), ("期日未入力", dict(I=None)), ("依頼日未入力", dict(H=None)), ("完了日未入力", dict(K="Completed")), ("完了日が未来", dict(L=D(2027, 1, 20))),
+        ("初回確認未入力", dict(L=D(2026, 12, 20))), ("原因未入力", dict(L=D(2026, 12, 20), M="差戻し")), ("一覧にない値", dict(C="不明な人")), ("一覧にない値", dict(E="不明な種別")), ("一覧にない値", dict(F="最高")), ("", dict(K="Cancelled")), ("期限超過", dict(I=D(2026, 12, 28))), ("本日期限", dict(I=BASE)), ("期限間近", dict(I=D(2027, 1, 1))), ("次アクション遅れ", dict(O=D(2026, 12, 28))), ("着手遅れ", dict(K=None, I=D(2027, 1, 5))), ("次アクション未設定", dict(N=None)), ("", {})]
+w, s2 = fill(JA, [dict(base, **b) for _, b in bads]); B = sheets(calc(w, "bad"))
+got = [B["台帳"][f"T{5+i}"].value or "" for i in range(len(bads))]; check("A8", "アラート全15種類を1件ずつ", got == [a for a, _ in bads], [(a, b) for (a, _), b in zip(bads, got) if a != b])
+
+
+def meeting(sh, who, no):
+    P = {"高": 0, "低": .2}; q = [(x["due"].toordinal() + P.get(x["F"], .1) + i / 1e5, x) for i, x in enumerate(rows) if (x["open"] or x["T"]) and x["st"] != "Cancelled" and who in ("全員", x["C"])]
+    exp = [x for _, x in sorted(q, key=lambda z: z[0])]; sel = [x for x in LIVE if who in ("全員", x["C"])]; op = [x for x in sel if x["open"]]
+    got = {}; cur = None
+    for r in range(8, 128):
+        if sh[f"B{r}"].value: cur = sh[f"B{r}"].value; got[cur] = ["", ""]
+        if cur and sh[f"O{r}"].value not in (None, ""): got[cur][0] += str(sh[f"C{r}"].value or ""); got[cur][1] += str(sh[f"J{r}"].value or "")
+    k = list(got)
+    if who == "全員": print("   未完了", len(exp), "件のうち", len(k), "件を表示")
+    check(no + "a", f"会議ビューの並び順と絞り込み（{who}）", k == [x["no"] for x in exp[:len(k)]] and len(k) > 5, (k[:5], [x["no"] for x in exp[:5]]))
+    by = {x["no"]: x for x in rows}; bad = [a for a in k[:-1] if got[a][1] != (by[a]["N"] or "").replace("\n", "") or got[a][0] != by[a]["D"]]
+    check(no + "b", f"長い次アクションの全文表示（{who}）", not bad, bad[:3])
+    m = re.search(r"(\d+)件あります", str(sh["A6"].value)); hid = int(m[1]) if m else 0
+    check(no + "c", f"表示しきれない件数の案内（{who}）", hid in (len(exp) - len(k), len(exp) - len(k) + 1), (hid, len(exp), len(k)))
+    ex = [len(op), sum(x["left"] < 0 for x in op), sum(0 <= x["left"] <= 3 for x in op), sum(x["F"] == "高" for x in op), sum(x["T"].endswith("未入力") for x in sel)]
+    check(no + "d", f"会議ビューの上の件数（{who}）", [sh[c + "5"].value for c in "ADEGI"] == ex, ([sh[c + "5"].value for c in "ADEGI"], ex))
+
+
+meeting(s["会議"], "全員", "A9")
+w, s2 = fill(JA); s2["会議"]["C2"] = "メンバーB"; meeting(sheets(calc(w, "mb"))["会議"], "メンバーB", "A10")
+
+# 担当者別
+z = s["担当者"]; ms = BASE - TD(BASE.weekday()); ok = okl = True; info = []
+for i, m in enumerate(MEM):
+    q = [x for x in LIVE if x["C"] == m]; op = [x for x in q if x["open"]]
+    ex = [len(op), sum(x["st"] == "Not Started" for x in op), sum(x["st"] == "In Progress" for x in op), sum(x["F"] == "高" for x in op), sum(x["left"] < 0 for x in op), sum(0 <= x["left"] <= 7 for x in op), sum(x["T"].endswith("未入力") for x in q)]
+    gt = [z[f"{c}{5+i}"].value for c in "BCDEFGH"]; ok &= gt == ex; info += [(m, gt, ex)] if gt != ex else []
+    cap = CAP.get(m, 3); rem = 0; wk = [0] * 4
+    for x in op:
+        v = SIZE[x["G"]] * (.5 if x["st"] == "In Progress" else 1); rem += v; tot = wd(BASE, x["due"])
+        for k in range(4):
+            st = BASE if k == 0 else ms + TD(7 * k)
+            wk[k] += (v if k == 0 else 0) if tot <= 0 else v * wd(st, min(x["due"], ms + TD(7 * k + 6))) / tot
+    for k in range(4):
+        st = BASE if k == 0 else ms + TD(7 * k); e = wk[k] / (cap * max(1, wd(st, ms + TD(7 * k + 4))) / 5); a = z[f"{'LMNO'[k]}{5+i}"].value
+        if not same(a, e): okl = False; info.append((m, k, a, e))
+    okl &= same(z[f"P{5+i}"].value, rem)
+check("A11", "担当者別の件数", ok, info); check("A12", "負荷率（4週間・休日・使える日数）と残り作業", okl, info[:4])
+
+# KPI
+def kpi(q, S, E):
+    r = []
+    for key, f in (("U", lambda x: x["due"]), ("V", lambda x: x["I"]), ("W", lambda x: x["L"])):
+        v = [x[key] for x in q if f(x) and S <= f(x) < E and x[key]]; r += [len(v), v.count("○"), v.count("○") / len(v) if v else "-"]
+    return r
+z = s["KPI"]; bad = []
+for i in range(8, 44):
+    m = day(z[f"A{i}"].value)
+    if m:
+        e = kpi(LIVE, m, mon(m, 1)); a = [z[f"{c}{i}"].value for c in "BCDEFGHIJ"]
+        if not all(map(same, a, e)): bad.append((m, a, e))
+check("A13", "月次KPI（OTD / FCA / FTR、24か月）", not bad, bad[:1])
+
+z = s["種別"]; S0, E0 = D(2026, 4, 1), D(2027, 4, 1); bad = []
+for i, c in enumerate(CAT):
+    q = [x for x in LIVE if x["E"] == c]; p = [x for x in q if S0 <= x["due"] < E0]; e = [len(p)] + [sum(x["st"] == y for x in p) for y in ("Completed", "In Progress", "Not Started")] + [sum(x["st"] == "Completed" for x in p) / len(p), sum(x["open"] and x["left"] < 0 for x in p)] + kpi(q, S0, E0)[2::3]
+    a = [z[f"{k}{6+i}"].value for k in "BCDEFGHIJ"]
+    if not all(map(same, a, e)): bad.append((c, a, e))
+check("A14", "業務種別別の進捗とKPI", not bad, bad[:1])
+
+def trend(z, unit):
+    bad = []
+    for i in range(5, 17):
+        b = 16 - i; S = ms - TD(7 * b) if unit == "週次" else mon(BASE, -b); E = min(BASE, S + TD(6) if unit == "週次" else mon(S, 1) - TD(1))
+        op = [x for x in LIVE if x["H"] <= E and not (x["L"] and x["L"] <= E)]; dn = [x for x in LIVE if x["L"] and S <= x["L"] <= E]
+        e = [len(op), sum(x["due"] < E for x in op), sum(S <= x["H"] <= E for x in LIVE), len(dn), sum((x["L"] - x["H"]).days for x in dn) / len(dn) if dn else "-"]
+        a = [z[f"{c}{i}"].value for c in "BCDEF"]
+        if not all(map(same, a, e)): bad.append((S, a, e))
+    return bad
+b = trend(s["推移"], "月次"); check("A15", "推移グラフ（月次）", not b, b[:1])
+w, s2 = fill(JA); s2["推移"]["B2"] = "週次"; s2["原因"]["B2"] = "全期間"; s2["月報"]["K1"] = D(2026, 11, 1); s3 = sheets(calc(w, "wk")); b = trend(s3["推移"], "週次"); check("A16", "推移グラフ（週次）", not b, b[:1])
+
+def cause(z, S, E):
+    q = [x for x in LIVE if x["P"] and S <= x["due"] < E]; n = [(sum(x["P"] == c for x in q), -i, c) for i, c in enumerate(CAU[:-1])]; rk = sorted(n, reverse=True); e = [(c, a) for a, _, c in rk] + [("その他", len(q) - sum(a for a, _, _ in rk))]
+    a = [(z[f"B{r}"].value, z[f"C{r}"].value) for r in range(8, 15)]; cum = 0; f = []
+    for _, k in e[:-1]: f.append(k > 0 and round(cum / len(q), 6) < .8); cum += k
+    return a == e and [z[f"F{r}"].value == "○" for r in range(8, 14)] == f, (a, e)
+o, i_ = cause(s["原因"], mon(BASE, -5), mon(BASE, 1)); check("A17", "原因分析（直近6か月、順位・累積・重点）", o, i_)
+o, i_ = cause(s3["原因"], D(1900, 1, 1), D(2999, 1, 1)); check("A18", "原因分析（全期間）", o, i_)
+
+def report(q, S):
+    E1 = mon(S, 1); E = min(BASE, E1 - TD(1)); op = [x for x in LIVE if x["H"] <= E and not (x["L"] and x["L"] <= E)]; dn = [x for x in LIVE if x["L"] and S <= x["L"] <= E]
+    a = [q[c + "5"].value for c in "BDFH"]; e = [sum(S <= x["H"] <= E for x in LIVE), len(dn), len(op), sum(x["due"] < E for x in op)]
+    k = kpi(LIVE, S, E1); a2 = [q[f"{c}{r}"].value for r in (10, 11, 12) for c in "KF"]; e2 = [k[j] for j in (0, 2, 3, 5, 6, 8)]
+    return a == e and all(map(same, a2, e2)), (a, e, a2, e2)
+w, s2 = fill(JA); s2["月報"]["K1"] = D(2026, 12, 1); o, i_ = report(sheets(calc(w, "rp"))["月報"], D(2026, 12, 1)); check("A19", "月次報告（当月）", o, i_)
+o, i_ = report(s3["月報"], D(2026, 11, 1)); check("A20", "月次報告（前月）", o, i_)
+
+# ガント
+for m in (1, 2, 3, 4, 6, 12):
+    w = openpyxl.load_workbook(JAS); s2 = sheets(w); s2["設定"]["K25"] = BASE; s2["設定"]["K27"] = m; s2["ガント"]["O2"] = -3; q = sheets(calc(w, f"g{m}"))["ガント"]
+    ds = [day(q.cell(7, n).value) for n in range(7, 72)]; ds = [x for x in ds if x]; sp = 6 if m > 3 else 0; ok = bool(ds); n = 0
+    for r in range(8, 48):
+        if not q[f"B{r}"].value: continue
+        n += 1; due, org = [D(1899, 12, 30) + TD(int(q[f"{c}{r}"].value)) if isinstance(q[f"{c}{r}"].value, (int, float)) else day(q[f"{c}{r}"].value) for c in ("CE", "CD")]; lw = lambda v: v - TD(max(0, v.weekday() - 4))
+        for k, x in enumerate(ds): ok &= (q.cell(r, 7 + k).value or "") == ("●" if x <= lw(due) <= x + TD(sp) else "▽" if org != due and x <= lw(org) <= x + TD(sp) else "")
+    check("A21", f"ガントチャートの期間{m}か月と●▽の位置", ok and n == 7, (len(ds), n))
+
+# 設定チェック
+def setting(**ch):
+    w = openpyxl.load_workbook(JA); c = sheets(w)["設定"]
+    for k, v in {**dict(A5="山田", A6="佐藤", A7=None, C6="鈴木", C7="高橋", C8=None, C9=None, N5=d.datetime.now() + TD(30)), **ch}.items(): c[k] = v
+    q = sheets(calc(w, "set"))["設定"]; return [q[f"J{r}"].value for r in range(30, 38) if q[f"K{r}"].value != "OK"]
+T = [([], {}), (["仮の名前"], dict(C8="メンバーC")), (["一覧の空欄"], dict(C7=None, C8="高橋")), (["重複・余分な空白"], dict(A6="山田")), (["使える日数"], dict(D20=2)), (["基準の値"], dict(K8=90)), (["業務サイズ"], dict(K18=6)), (["会社の休日"], dict(N5=D(2020, 1, 1))), (["基準日"], dict(K25=D(2026, 1, 5)))]
+bad = [(e, a) for e, c in T for a in [setting(**c)] if a != e]; check("A22", "設定チェック8項目", not bad, bad)
+
+# 新規登録の移動先
+w, s2 = fill(JA, rows[:20]);
+for k in "BCDEFGHIJKLMNOP": s2["台帳"][f"{k}9"] = None
+v = sheets(calc(w, "nx"))["台帳"]["A2"].value; check("A23", "＋新規登録が最初の空行を指す", "T-0005" in str(v), v)
+
+print("== B ファイル ==")
+wbs = {p: openpyxl.load_workbook(p) for p in (JA, JAS, EN, ENS)}; val = {p: calc(openpyxl.load_workbook(p), f"v{i}") for i, p in enumerate(wbs)}
+err = [(os.path.basename(p), z.title, c.coordinate) for p, w in val.items() for z in w for r in z.iter_rows() for c in r if isinstance(c.value, str) and c.value.startswith("#") and c.value != "#"]; check("B1", "数式エラーが0件（4ファイル）", not err, err[:5])
+a, b = sheets(val[JAS]), sheets(val[ENS]); diff = [(k, c.coordinate) for k in a for r in a[k].iter_rows() for c in r if isinstance(c.value, (int, float)) and not same(c.value, b[k][c.coordinate].value) and not (k == "会議" and c.column > 14)]; check("B2", "日本語版と英語版の数値が同じ", not diff, diff[:5])
+jp = [(z.title, c.coordinate) for p in (EN, ENS) for z in wbs[p] for r in z.iter_rows() for c in r if isinstance(c.value, str) and re.search("[ぁ-んァ-ヶ一-龥]", c.value)]; check("B3", "英語版に日本語が残っていない", not jp, jp[:5])
+bad = []
+for p, w in wbs.items():
+    x = zipfile.ZipFile(p).read("xl/styles.xml").decode(); dx = re.search(r"<dxfs.*?</dxfs>", x, re.S)[0]; n = [f for f in re.findall(r"<fill>.*?</fill>", dx, re.S) if "bgColor" not in f]; bad += n
+check("B4", "条件付き書式の色がExcelで出る形式", not bad, len(bad))
+bad = []
+for p, w in wbs.items():
+    s = sheets(w); L = s["台帳"]
+    if not all(z.protection.sheet for z in w): bad.append("保護なし")
+    if any(L[f"{c}{r}"].protection.locked for c in "BCDEFGHIJKLMNOPQ" for r in (5, 500, 1004)): bad.append("入力欄がロック")
+    if not all(L[f"{c}{r}"].protection.locked for c in "ARSTUVWY" for r in (5, 1004)): bad.append("計算欄が編集可")
+    un = {k: [c for c in v if s[k][c].protection.locked] for k, v in {"会議": ["C2"], "ガント": ["C2", "E2", "O2"], "種別": ["B2", "D2"], "KPI": ["C2", "H2"], "推移": ["B2", "D2", "F2"], "原因": ["B2", "D2", "F2"], "月報": ["K1", "B68"], "設定": ["A5", "C6", "D6", "E6", "G5", "K8", "K27", "N5"]}.items()}
+    bad += [(k, v) for k, v in un.items() if v]
+check("B5", "入力欄だけ編集でき、計算欄は保護されている", not bad, bad[:4])
+bad = []
+for p, w in wbs.items():
+    for z in w:
+        for r in z.iter_rows():
+            for c in r:
+                m = re.match(r'=HYPERLINK\("#\'(.+?)\'!', c.value) if isinstance(c.value, str) else None
+                if m and m[1] not in w.sheetnames: bad.append((z.title, c.coordinate, m[1]))
+check("B6", "リンク先のシートが存在する", not bad, bad[:4])
+bad = []
+for p in (JA, JAS, EN, ENS):
+    s0, s1 = sheets(openpyxl.load_workbook(os.path.join(ROOT, "templates", os.path.basename(p)))), sheets(wbs[p])
+    bad += [(os.path.basename(p), c.coordinate) for c in s0["台帳"][4][:17] if c.value != s1["台帳"][c.coordinate].value] + [(os.path.basename(p), f"J{r}") for r in range(5, 28) if s0["設定"][f"J{r}"].value != s1["設定"][f"J{r}"].value]
+s1 = sheets(wbs[JAS])
+check("B7", "台帳と設定の入力位置が登録済みの版と同じ（移し替え用）", not bad, bad)
+n = {k: len(z._charts) for k, z in sheets(openpyxl.load_workbook(JA)).items() if z._charts}; check("B8", "グラフの数", n == {"担当者": 1, "種別": 2, "KPI": 4, "推移": 3, "原因": 1, "月報": 2}, n)
+dv = [d_ for d_ in s1["台帳"].data_validations.dataValidation]; cols = {re.match("[A-Z]+", str(d_.sqref))[0] for d_ in dv}; check("B9", "台帳の選択肢・日付の入力制限（B,C,E,F,G,H,I,J,K,L,M,O,P）", set("BCEFGHIJKLMOP") <= cols, cols)
+m = sheets(val[JA]); check("B10", "空欄版にサンプルが残っていない", all(m["台帳"][f"{c}{r}"].value is None for c in "BCDEHI" for r in range(5, 30)))
+ex = [str(sheets(wbs[JAS])["会議"]["C2"].value), sheets(wbs[JAS])["設定"]["K25"].value, sheets(wbs[JA])["設定"]["K7"].value]; check("B11", "初期値（全員、基準日=TODAY()、KPI24か月）", ex == ["全員", "=TODAY()", 24], ex)
+shutil.rmtree(TMP, ignore_errors=True)
+print(f"\n{sum(map(bool, RES))}/{len(RES)} 合格"); sys.exit(not all(RES))
