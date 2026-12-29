@@ -36,10 +36,6 @@
   "There are 9 or more categories. Select rows 13-21, right-click and choose Unhide to show the rest in the table and charts."
  ],
  [
-  "未完了と入力要確認の業務を、期限の早い順（同日なら優先度順）に表示。更新は右端の「開く」から台帳で行います。",
-  "Open tasks and entries to check, by earliest due date, then priority. Click Open on the right to update a task in the Task Log."
- ],
- [
   "残り作業（サイズの日数。In Progressは50%）を、期限までの平日に均等に割り振り、使える日数で割る",
   "Work left (size in days, 50% if In Progress) is spread over working days until the due date, then divided by capacity"
  ],
@@ -306,10 +302,6 @@
  [
   "今月の OTD / FCA / FTR",
   "This month: OTD / FCA / FTR"
- ],
- [
-  "表示は期限の早い{N}件までです。残り",
-  "Showing the {N} tasks with the earliest due dates. "
  ],
  [
   "遅れ・差戻しの原因\\n（該当時に必須）",
@@ -2038,5 +2030,25 @@
  [
   "線の始まりは依頼日で、実際に着手した日ではない",
   "Bars start at the request date, not the actual start of work"
+ ],
+ [
+  "表示しきれない業務が",
+  "Tasks that do not fit here: "
+ ],
+ [
+  "件あります。業務台帳で確認してください。",
+  ". See the Task Log."
+ ],
+ [
+  "未完了と入力要確認の業務を、期限の早い順（同日なら優先度順）に表示。長い文は下の行に続きます。更新は右端の「開く」から台帳で行います。",
+  "Open tasks and entries to check, by earliest due date, then priority. Long text continues on the next row. Click Open on the right to update a task in the Task Log."
+ ],
+ [
+  "CD,CJ=30,36",
+  "CD,CJ=54,66"
+ ],
+ [
+  "\"、。，．」）\"",
+  "\",.;:)\""
  ]
 ]

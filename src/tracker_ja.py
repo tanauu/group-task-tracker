@@ -608,22 +608,41 @@ for a,b,t,x,co in [('A','B','未完了','='+two('',s),NAVY),('C','C','今月の 
         for z in range(ci(a),ci(b)+1): V.cell(q,z).border=BD
     put(V,a+'4',t,f(size=9,color='475467'),C,GREY,bd=1); put(V,a+'5',x,f(bold=True,size=18,color=co),C,GREY,bd=1)
 V.row_dimensions[4].height=20; V.row_dimensions[5].height=36; V.row_dimensions[6].height=20
-N=60; last=8+N-1; cnt=f'COUNT({r("X")})'
-note(V,'A6',f'=IF({cnt}>{N},"表示は期限の早い{N}件までです。残り"&({cnt}-{N})&"件は業務台帳で確認してください。","未完了と入力要確認の業務を、期限の早い順（同日なら優先度順）に表示。更新は右端の「開く」から台帳で行います。")')
-VH=[('#',5,None),('業務No.',10,'A'),('業務内容',38,'D'),('担当者',13,'C'),('優先度',8,'F'),('期限',10,'R'),('残日数',8,'S'),('ステータス',13,'Y'),('アラート',19,'T'),('次アクション',38,'N'),('次アクション\n期日',17,'O'),('業務種別',14,'E'),('依頼者',12,'B'),('台帳',8,None)]
+# 長い業務内容・次アクションは、下の行に続きを送って全文を表示する。
+# O=台帳の行番号 P=順番 Q・S=この行から先の残りの文 R・T=この行に出す文字数（すべて非表示）
+N=120; last=8+N-1; cnt=f'COUNT({r("X")})'
+CD,CJ=30,36   # 1行（2段）に出す文字数：業務内容、次アクション
+more=lambda i:f'OR(LEN($Q{i})>$R{i},LEN($S{i})>$T{i})'
+left=f'({cnt}-$P{last}+IF({more(last)},1,0))'
+note(V,'A6',f'=IF(AND($O{last}<>"",{left}>0),"表示しきれない業務が"&{left}&"件あります。業務台帳で確認してください。","未完了と入力要確認の業務を、期限の早い順（同日なら優先度順）に表示。長い文は下の行に続きます。更新は右端の「開く」から台帳で行います。")')
+VH=[('#',5,None),('業務No.',10,'A'),('業務内容',38,'D'),('担当者',13,'C'),('優先度',8,'F'),('期限',10,'R'),('残日数',8,'S'),('ステータス',13,'Y'),('アラート',19,'T'),('次アクション',46,'N'),('次アクション\n期日',17,'O'),('業務種別',14,'E'),('依頼者',12,'B'),('台帳',8,None)]
 for i,(h,w,_) in enumerate(VH): head(V,f'{L(i+1)}7',h); V.column_dimensions[L(i+1)].width=w
 V.row_dimensions[7].height=32
+def cut(t,n):   # 改行で区切る。なければn文字で区切り、句読点は前の行に、英単語は途中で切らない
+    nl=f'FIND(CHAR(10),{t}&CHAR(10))'; w=f'MID({t},{n-13},15)'; k=f'(LEN({w})-LEN(SUBSTITUTE({w}," ","")))'
+    return f'=IF({t}="",0,IF({nl}<={n+1},MIN({nl},LEN({t})),IF(ISNUMBER(FIND(MID({t},{n+1},1),"、。，．」）")),{n+1},IF({k}=0,{n},{n-14}+FIND("§",SUBSTITUTE({w}," ","§",{k}))))))'
 for i in range(8,last+1):
-    V[f'O{i}']=f'=IFERROR(MATCH(SMALL({r("X")},ROW()-7),{r("X")},0),"")'
-    put(V,f'A{i}',f'=IF($O{i}="","",ROW()-7)',f(color='98A2B3'),C)
+    top=i==8; new='TRUE' if top else f'$P{i}<>$P{i-1}'
+    V[f'P{i}']=1 if top else f'=IF({more(i-1)},$P{i-1},$P{i-1}+1)'
+    V[f'O{i}']=f'=IFERROR(MATCH(SMALL({r("X")},$P{i}),{r("X")},0),"")'
+    for a,b,src,n in(('Q','R','D',CD),('S','T','N',CJ)):
+        full=f'SUBSTITUTE(SUBSTITUTE(INDEX({r(src)},$O{i})&"",CHAR(13),""),CHAR(10)&CHAR(10),CHAR(10))'
+        V[f'{a}{i}']=f'=IF($O{i}="","",'+(full if top else f'IF({new},{full},MID(${a}{i-1},${b}{i-1}+1,32767))')+')'
+        V[f'{b}{i}']=cut(f'${a}{i}',n)
+    G1st=f'OR($O{i}="",NOT({new}))'
+    put(V,f'A{i}',f'=IF({G1st},"",$P{i})',f(color='98A2B3'),C)
     for q,(h,w,src) in enumerate(VH):
-        if src:
-            ix=f'INDEX({r(src)},$O{i})'; put(V,f'{L(q+1)}{i}',f'=IF($O{i}="","",IF({ix}="","",{ix}))',f(bold=q==2),LW if q in(2,9) else C,nf='mm/dd' if src in'RO' else '0' if src=='S' else None)
-    put(V,f'N{i}',f'=IF($O{i}="","",HYPERLINK("#\'業務台帳\'!K"&($O{i}+{R0-1}),"開く"))',f(color='1D5FBF',underline='single'),C); V.row_dimensions[i].height=32
+        if src in('D','N') and src:
+            a,b=('Q','R') if src=='D' else('S','T')
+            put(V,f'{L(q+1)}{i}',f'=SUBSTITUTE(LEFT(${a}{i},${b}{i}),CHAR(10),"")',f(bold=q==2),LW)
+        elif src:
+            ix=f'INDEX({r(src)},$O{i})'; put(V,f'{L(q+1)}{i}',f'=IF({G1st},"",IF({ix}="","",{ix}))',f(),C,nf='mm/dd' if src in'RO' else '0' if src=='S' else None)
+    put(V,f'N{i}',f'=IF({G1st},"",HYPERLINK("#\'業務台帳\'!K"&($O{i}+{R0-1}),"開く"))',f(color='1D5FBF',underline='single'),C); V.row_dimensions[i].height=32
 alerts(V,f'I8:I{last}','$I8'); cf(V,f'G8:G{last}','AND(ISNUMBER($G8),$G8<0)',(GREY,RED[1])); cf(V,f'E8:E{last}','$E8="高"',(GREY,RED[1]))
 cf(V,f'K8:K{last}',f'AND(ISNUMBER($K8),$K8<{BASE})',(GREY,RED[1]))
-V.conditional_formatting.add(f'A8:N{last}',FormulaRule(formula=['$O8<>""'],border=Border(bottom=th),fill=fill(GREY)))
-V.column_dimensions['O'].hidden=True; V.freeze_panes='A8'
+V.conditional_formatting.add(f'A8:N{last}',FormulaRule(formula=['AND($O8<>"",$P8<>$P9)'],border=Border(bottom=th),fill=fill(GREY)))
+V.conditional_formatting.add(f'A8:N{last}',FormulaRule(formula=['$O8<>""'],fill=fill(GREY)))
+for x in 'OPQRST': V.column_dimensions[x].hidden=True; V.freeze_panes='A8'
 # ---- 使い方
 # 会議のアジェンダ（項目, 内容, 見るシート）
 AGENDA=[('Daily会議のアジェンダ', None, '見るシート'),
