@@ -49,6 +49,10 @@
 
 </details>
 
+## メールから業務を登録する（任意）
+
+Outlookでメールにフラグを付けると、Power Automateが受付箱（Microsoft Lists）に業務を自動で追加します。設定方法は「[メールからワンクリック業務登録 設定手順](docs/outlook-power-automate.md)」にあります。実際の環境ではまだ試していない手順です。
+
 ## KPIの定義
 
 | 指標 | 意味 |
