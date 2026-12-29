@@ -1,27 +1,7 @@
 [
  [
-  "次アクション遅れ：次アクションの期日超過 ／ 着手遅れ：期限が近いのにNot Started ／ 次アクション未設定：In Progressで次アクションが空欄",
-  "Next action late: its due date has passed / Late start: Not Started although the due date is near / No next action: In Progress with next action blank"
- ],
- [
-  "「業務台帳」のサンプル（B{R0}〜P{R0+len(SM)-1}）を選択し、Deleteキーで消す（業務No.は残し、行ごと削除しない）",
-  "In the Task Log, select the sample data (B{R0}:P{R0+len(SM)-1}) and press Delete. Keep the Task No. column and do not delete rows"
- ],
- [
-  "「業務台帳」のサンプル（B{R0}〜Q{R0+len(SM)-1}）を選択し、Deleteキーで消す（業務No.は残し、行ごと削除しない）",
-  "In the Task Log, select the sample data (B{R0}:Q{R0+len(SM)-1}) and press Delete. Keep the Task No. column and do not delete rows"
- ],
- [
-  "OTDは有効期限の月、FCAは当初期日の月、FTRは完了日の月で集計。未完了で期限を過ぎた業務は×、期限前の業務は対象外。目標未達は赤。",
-  "Month basis: OTD = effective due date, FCA = original due date, FTR = done date. Open tasks past due count as missed; tasks not yet due are excluded. Red = below target."
- ],
- [
   "← 入力できるのはこの黄色のセルだけ（選んだ人の業務だけ表示）。業務の内容は、一覧の右端の「開く」から業務台帳で更新します。",
   "< This yellow cell is the only one to enter here (filters by member). To update a task, click Open on the right to go to the Task Log."
- ],
- [
-  "黄色の列に入力します。業務No.は記入済みなので、上の空行から順に使ってください。灰色の列は自動計算のため入力できません。",
-  "Fill in the yellow columns. Task No. is pre-filled, so use the first empty row. Gray columns are calculated and locked."
  ],
  [
   "SSS=2時間、SS=半日、S=1日、M=2日、L=1週間、LL=2週間が目安（設定で変更可）。空欄はMとして計算",
@@ -36,36 +16,12 @@
   "There are 9 or more categories. Select rows 13-21, right-click and choose Unhide to show the rest in the table and charts."
  ],
  [
-  "残り作業（サイズの日数。In Progressは50%）を、期限までの平日に均等に割り振り、使える日数で割る",
-  "Work left (size in days, 50% if In Progress) is spread over working days until the due date, then divided by capacity"
- ],
- [
-  "台帳のB〜P列と、黄色のセルだけ編集できる（数式を守るため）。台帳は並べ替えできないが、絞り込みはできる",
-  "Only Task Log columns B-P and yellow cells, to protect the formulas. The Task Log can be filtered but not sorted"
- ],
- [
-  "台帳のB〜Q列と、黄色のセルだけ編集できる（数式を守るため）。台帳は並べ替えできないが、絞り込みはできる",
-  "Only Task Log columns B-Q and yellow cells, to protect the formulas. The Task Log can be filtered but not sorted"
- ],
- [
-  "上の空行から順に入力します。業務No.は記入済み、ステータスは空欄ならNot Started扱いです。",
-  "Fill in from the first empty row. Task No. is pre-filled. A blank status counts as Not Started."
- ],
- [
   "件数・完了率・期限超過・OTDは有効期限、FCAは当初期日、FTRは完了日が期間内の業務で計算します。",
   "Tasks, Completion, Overdue and OTD use the effective due date; FCA uses the original due date; FTR uses the done date."
  ],
  [
-  "「設定」にない担当者・業務種別や、選択肢にない値が入っている。未完了の業務は会議ビューにも表示される",
-  "The entry has an assignee or category not in Settings, or a value not in the dropdown. Open tasks also appear in the Meeting sheet"
- ],
- [
   "メンバーが11人以上のときは、行番号14〜35を選び、右クリック→「再表示」で残りを表示します。",
   "For 11 or more members, select rows 14-35, right-click and choose Unhide."
- ],
- [
-  "台帳の次の空行に、依頼者・担当者・業務内容・業務種別・優先度・サイズ・依頼日・完了期日を入力する",
-  "In the next empty row of the Task Log, enter requester, assignee, task, category, priority, size, request date and original due date"
  ],
  [
   "期限が期間内の業務を集計（Cancelledは除く）。黄色のセルで期間と担当者を変えられます。",
@@ -80,16 +36,8 @@
   "Weeks run Mon-Sun. Darker = more tasks, darkest at 5 or more. Overdue tasks are not included."
  ],
  [
-  "台帳の次の空行に、依頼者・担当者・業務内容・業務種別・優先度・依頼日・完了期日を入力する",
-  "In the next empty row of the Task Log, enter requester, assignee, task, category, priority, request date and original due date"
- ],
- [
   "「設定」の依頼者・担当者・業務種別・KPI目標を書き換え、使える日数と会社の休日を入れる",
   "In Settings, replace the requesters, assignees, categories and KPI targets, then enter capacity and company holidays"
- ],
- [
-  "「担当者別」で赤（100%超）のメンバーを確認し、業務の振り直しか期限の調整を相談する",
-  "In By Member, look for red (over 100%) and discuss reassigning tasks or moving due dates"
  ],
  [
   "赤：100%超　黄：80〜100%　緑：80%未満。期限超過の業務は今週に含めます。",
@@ -102,10 +50,6 @@
  [
   "In Progressの業務は、サイズの日数にこの割合を掛けて残りの作業とみなす",
   "For In Progress tasks, work left = size in days x this rate"
- ],
- [
-  "未完了・期限超過・新規依頼・完了の件数と平均リードタイムを、月次か週次で確認する",
-  "In the Trends sheet, check open, overdue, new and completed tasks and lead time, monthly or weekly"
  ],
  [
   "黄色のセルで切り替えられます。一番下の行は、基準日（今日）時点の途中経過です。",
@@ -140,56 +84,16 @@
   "KPIs start from this month. Any day of the month works (e.g. 2026/4/1)"
  ],
  [
-  "決まったことは「開く」から台帳へ移動し、次アクションとその期日に書く",
-  "Click Open to go to the task, then record what was decided as the next action and its due date"
- ],
- [
-  "「業務種別別」シートで、期間と担当者を選ぶと表とグラフが切り替わる",
-  "In the By Category sheet, choose a period and assignee to update the table and charts"
- ],
- [
-  "完了日 ≦ 調整後の期限 の割合。調整後が空欄なら当初期日で判定",
-  "Share of tasks done on or before the adjusted due date. If blank, the original due date is used"
- ],
- [
-  "完了日 ≦ 当初の完了期日 の割合。当初期日は後から書き換えない",
-  "Share of tasks done on or before the original due date. Do not change that date later"
- ],
- [
   "KPI集計の開始月から何か月分を表示するか。1〜36の整数で入力",
   "How many months to show from the KPI start month. Enter a whole number from 1 to 36"
- ],
- [
-  "「会議ビュー」で期限超過・本日期限・期限間近の業務から確認する",
-  "In the Meeting sheet, start with tasks that are overdue, due today or due soon"
- ],
- [
-  "入力する。会議ビューは担当者の絞り込みだけ、業務台帳はB〜Q列",
-  "Enter here. Meeting: assignee filter only. Task Log: columns B-Q"
  ],
  [
   "通常はこのまま（今日の日付）。過去時点で見たいときだけ上書き",
   "Leave as is (today). Overwrite only to view the status as of a past date"
  ],
  [
-  "校閲タブの「シート保護の解除」で解除できる（パスワードなし）",
-  "Review tab > Unprotect Sheet (no password)"
- ],
- [
-  "黄色のセルを編集すると、台帳の選択肢と判定に反映されます。",
-  "Edit the yellow cells. Changes apply to the dropdowns and checks in the Task Log."
- ],
- [
   "月初日を入力（例: 2028/3/1）。その月末までを集計",
   "Enter the first day of the month (e.g. 2028/3/1). Counts through the end of that month"
- ],
- [
-  "「設定」の依頼者・担当者・業務種別・KPI目標を書き換える",
-  "In Settings, replace the requesters, assignees, categories and KPI targets"
- ],
- [
-  "会議前に、各自が台帳のステータスと次アクションを更新する",
-  "Before the meeting, each member updates status and next action in the Task Log"
  ],
  [
   "日付で入力してください（例: 2026/12/28）。",
@@ -224,16 +128,8 @@
   "Enter each non-weekend holiday. These days are excluded from the load rate"
  ],
  [
-  "入力しない。自動で計算・表示され、ロックされている",
-  "Do not enter. Calculated automatically and locked"
- ],
- [
   "期限を変えたときだけ入力。空欄なら当初期日で判定",
   "Enter only if the date changed. If blank, the original due date is used"
- ],
- [
-  "遅れ・期限変更・差戻しがあった業務は、原因を選ぶ",
-  "If there was a delay, date change or rework, choose the cause"
  ],
  [
   "2日程度の業務。サイズが空欄の業務もMとして計算",
@@ -252,20 +148,12 @@
   "Calendar days. Shows Due soon when days left is at or below this value"
  ],
  [
-  "完了した業務のうち、初回確認が「OK」の割合",
-  "Share of finished tasks whose first review was OK"
- ],
- [
   "期限変更・遅れ・差戻しがあった業務だけ選ぶ",
   "Choose only for tasks with a date change, delay or rework"
  ],
  [
   "OTD / FCA / FTR の月次推移",
   "Monthly OTD / FCA / FTR"
- ],
- [
-  "今後4週間の負荷（期限が来る未完了の件数）",
-  "Workload, next 4 weeks (open tasks by due date)"
  ],
  [
   "'今週','来週','2週後','3週後'",
@@ -278,18 +166,6 @@
  [
   "\"今週\",\"来週\",\"2週後\",\"3週後\"",
   "\"This week\",\"Next week\",\"In 2 weeks\",\"In 3 weeks\""
- ],
- [
-  "入力もれ。今すぐ入力が必要（業務台帳のみ）",
-  "Missing entry. Fill in now (Task Log only)"
- ],
- [
-  "← 選ぶと、その人の業務だけ表示されます",
-  "< Choose a member to show only their tasks"
- ],
- [
-  "月初日を入力。ここから24か月分を集計",
-  "Enter the first day of the month. KPIs cover 24 months from here"
  ],
  [
   "「設定」の業務種別に追加してください。",
@@ -320,10 +196,6 @@
   "The To month is before the From month."
  ],
  [
-  "Cancelledは全KPIから除外",
-  "Cancelled tasks are excluded from all KPIs"
- ],
- [
   "0.1〜7の数字で入力してください。",
   "Enter a number from 0.1 to 7."
  ],
@@ -332,16 +204,8 @@
   "OTD (vs. adjusted due date) and target"
  ],
  [
-  "遅れ・差戻しの原因（表の24か月）",
-  "Causes of delay / rework (24 months)"
- ],
- [
   "1〜36の整数で入力してください。",
   "Enter a whole number from 1 to 36."
- ],
- [
-  "件は業務台帳で確認してください。",
-  " more are in the Task Log."
  ],
  [
   "FCA（当初期日の順守率）と目標",
@@ -368,16 +232,8 @@
   "Causes of delay / rework (period shown)"
  ],
  [
-  "仮置きの値。実際の目標に変更",
-  "Placeholder. Replace with your actual target"
- ],
- [
   "測定データの受領が1週間遅れ",
   "Measurement data arrived a week late"
- ],
- [
-  "台帳は{R1-R0+1}件分",
-  "The Task Log holds {R1-R0+1} tasks"
  ],
  [
   "In Progressの残り",
@@ -496,10 +352,6 @@
   "Status (do not change)"
  ],
  [
-  "遅れ・差戻し\\nの原因",
-  "Cause of\\ndelay / rework"
- ],
- [
   "評価データの集計と報告",
   "Compile and report test data"
  ],
@@ -530,14 +382,6 @@
  [
   "着手遅れとみなす日数",
   "Late start threshold"
- ],
- [
-  "自動計算（入力不可）",
-  "Calculated (do not edit)"
- ],
- [
-  "完了期日\\n（当初）",
-  "Original\\ndue date"
  ],
  [
   "次アクション\\n期日",
@@ -660,10 +504,6 @@
   "Waiting on others / information"
  ],
  [
-  "進捗に応じて更新",
-  "Update as work progresses"
- ],
- [
   "診断仕様書の改訂",
   "Revise diagnostic specification"
  ],
@@ -690,10 +530,6 @@
  [
   "直近30日の完了",
   "Done, last 30 days"
- ],
- [
-  "業務が終わったら",
-  "When a task is finished"
  ],
  [
   "使える日数の標準",
@@ -788,14 +624,6 @@
   "Due today / soon"
  ],
  [
-  "業務を登録する",
-  "Register a task"
- ],
- [
-  "編集できるセル",
-  "Editable cells"
- ],
- [
   "使える日数/週",
   "Capacity (days/wk)"
  ],
@@ -810,10 +638,6 @@
  [
   "未入力・一覧外",
   "Blank / not in list"
- ],
- [
-  "業務負荷の見方",
-  "Reading the workload"
  ],
  [
   "'推移グラフ'",
@@ -852,10 +676,6 @@
   "Underestimated effort"
  ],
  [
-  "登録時に入力",
-  "Enter when registering"
- ],
- [
   "構成案を共有",
   "Share draft outline"
  ],
@@ -886,14 +706,6 @@
  [
   "優先度「高」",
   "High priority"
- ],
- [
-  "KPIの定義",
-  "KPI definitions"
- ],
- [
-  "停滞アラート",
-  "Stalled alerts"
  ],
  [
   "次アクション",
@@ -938,14 +750,6 @@
  [
   "'入力する'",
   "'Enter here'"
- ],
- [
-  "（空欄＝中）",
-  "(blank=Med)"
- ],
- [
-  "（空欄＝M）",
-  "(blank=M)"
  ],
  [
   "'オレンジ'",
@@ -1000,16 +804,8 @@
   "Entry check"
  ],
  [
-  "種別未入力",
-  "No category"
- ],
- [
   "最初の準備",
   "Getting started"
- ],
- [
-  "毎日の会議",
-  "Daily meeting"
  ],
  [
   "保護の解除",
@@ -1056,10 +852,6 @@
   "Company holidays"
  ],
  [
-  "サイズSの",
-  "Size S"
- ],
- [
   "'サイズ'",
   "'Size'"
  ],
@@ -1070,10 +862,6 @@
  [
   "月次,週次",
   "Monthly,Weekly"
- ],
- [
-  "推移の見方",
-  "Reading the trends"
  ],
  [
   "\" 〜 \"",
@@ -1174,10 +962,6 @@
  [
   "負荷率'",
   "Load rate'"
- ],
- [
-  "計算方法",
-  "Calculation"
  ],
  [
   "（必須）",
@@ -1312,16 +1096,8 @@
   "Stalled"
  ],
  [
-  "見方",
-  "How to view"
- ],
- [
   "注意",
   "Notes"
- ],
- [
-  "行数",
-  "Capacity"
  ],
  [
   "設定",
@@ -1404,10 +1180,6 @@
   "('Status\\n(auto)',15)"
  ],
  [
-  "完了日と初回確認（OK／差戻し）を入力する。完了日を入れると自動でCompletedになる（ステータスの変更は不要）",
-  "Enter the done date and first review (OK / Rework). The done date marks the task as Completed (no need to change Status)"
- ],
- [
   "黄色は必ず入力、青は状況に応じて入力、白は任意です。灰色は自動計算のため入力できません。業務No.は記入済みなので、上の空行から順に使ってください。",
   "Yellow = required, blue = as needed, white = optional. Gray is calculated and locked. Task No. is pre-filled, so use the first empty row."
  ],
@@ -1476,116 +1248,12 @@
   "'White'"
  ],
  [
-  "状況に応じて入力する（業務台帳のみ）。着手したら次アクション、完了したら完了日と初回確認など",
-  "Enter as needed (Task Log only), e.g. next action once started, done date and first review when done"
- ],
- [
-  "任意。空欄でも使える（業務台帳のみ）。優先度は中、サイズはMとして扱う",
-  "Optional (Task Log only). Blank priority counts as Medium and blank size as M"
- ],
- [
-  "'入力しない（自動）。自動で計算・表示され、ロックされている'",
-  "'Do not enter. Calculated automatically and locked'"
- ],
- [
-  "業務台帳のB〜Q列と、ほかのシートの黄色のセルだけ編集できる（数式を守るため）。台帳は並べ替えできないが、絞り込みはできる",
-  "Only Task Log columns B-Q and yellow cells in other sheets, to protect the formulas. The Task Log can be filtered but not sorted"
- ],
- [
-  "必ず入力する。業務台帳は担当者・業務内容・業務種別・依頼日・完了期日。ほかのシートでは、変更できるセル",
-  "Required. In the Task Log: assignee, task, category, request date and original due date. In other sheets: cells you can change"
- ],
- [
-  "台帳の次の空行に、担当者・業務内容・業務種別・依頼日・完了期日（黄色）を入力する。依頼者・優先度・サイズ（白）は必要に応じて入れる",
-  "In the next empty row of the Task Log, enter assignee, task, category, request date and original due date (yellow). Requester, priority and size (white) are optional"
- ],
- [
-  "('Daily会議のアジェンダ', None, '見るシート')",
-  "('Daily meeting agenda', None, 'Where to look')"
- ],
- [
-  "('目的', '業務を止めない。納期遅延を防ぐ', '')",
-  "('Purpose', 'Keep work moving and prevent missed due dates', '')"
- ],
- [
-  "('1. 全体状況の確認', '未完了件数・期限超過・期限間近・停滞業務', '会議ビュー（上の件数）')",
-  "('1. Overall status', 'Open tasks, overdue, due soon and stalled tasks', 'Meeting (counts at the top)')"
- ],
- [
-  "('2. 要対応業務の確認', '遅延リスク・課題・相談事項・支援要否', '会議ビュー（アラート）')",
-  "('2. Tasks needing action', 'Delay risks, issues, points to discuss, whether support is needed', 'Meeting (Alert)')"
- ],
- [
-  "('3. 新規業務の確認', '担当者・優先順位・納期の確認', '業務台帳')",
-  "('3. New tasks', 'Confirm assignee, priority and due date', 'Task Log')"
- ],
- [
-  "('4. 本日の重点業務の確認', '今日優先して取り組む業務の認識合わせ', '会議ビュー')",
-  "('4. Focus for today', 'Agree on the tasks to prioritize today', 'Meeting')"
- ],
- [
-  "('5. 決定事項の確認', '次アクション・担当者・期日の明確化', '業務台帳（次アクション）')",
-  "('5. Decisions', 'Make the next action, owner and due date clear', 'Task Log (Next action)')"
- ],
- [
-  "('月次会議のアジェンダ', None, '見るシート ')",
-  "('Monthly meeting agenda', None, 'Where to look ')"
- ],
- [
-  "('目的 ', 'チーム全体の生産性・品質・業務プロセスを改善する', '')",
-  "('Purpose ', 'Improve productivity, quality and work processes across the team', '')"
- ],
- [
-  "('1. 月間実績の確認', '新規業務数・完了業務数・未完了業務数', '月次報告（1）、推移グラフ')",
-  "('1. Monthly results', 'New, completed and open tasks', 'Monthly Report (1), Trends')"
- ],
- [
-  "('2. KPIの確認', 'OTD・FCA・FTRの実績と推移', '月次報告（2）、月次KPI')",
-  "('2. KPIs', 'OTD, FCA and FTR results and trends', 'Monthly Report (2), Monthly KPI')"
- ],
- [
-  "('3. 業務傾向・原因分析', '納期遅延・手戻り・業務負荷・属人化', '月次報告（3）、担当者別、業務種別別')",
-  "('3. Trends and causes', 'Missed due dates, rework, workload, dependence on specific people', 'Monthly Report (3), By Member, By Category')"
- ],
- [
-  "('4. 振り返り（KPT）', '良かったこと・問題点・改善案', '月次報告（4）に記入')",
-  "('4. Retrospective (KPT)', 'Keep, Problem, Try', 'Write in Monthly Report (4)')"
- ],
- [
-  "('5. 翌月の重点改善施策の決定', '改善テーマを1〜2件に絞る', '月次報告（5）に記入')",
-  "('5. Improvement actions for next month', 'Narrow down to 1 or 2 themes', 'Write in Monthly Report (5)')"
- ],
- [
-  "('6. 翌月の方針共有', '重点業務・目標・改善施策の担当と期日', '月次報告（6）に記入、施策は業務台帳にも登録')",
-  "('6. Direction for next month', 'Key tasks, targets, and the owner and due date of each action', 'Write in Monthly Report (6), log actions')"
- ],
- [
-  "'毎日の会議での操作'",
-  "'What to do in the daily meeting'"
- ],
- [
-  "a.strip() in ('目的',)",
-  "a.strip() in ('Purpose',)"
- ],
- [
-  "# 会議のアジェンダ（項目, 内容, 見るシート）",
-  "# meeting agendas"
- ],
- [
   "RP=\"'月次報告'!\"",
   "RP=\"'Monthly Report'!\""
  ],
  [
-  "wb.create_sheet('月次報告',6)",
-  "wb.create_sheet('Monthly Report',6)"
- ],
- [
   "# ---- 月次報告",
   "# ---- Report"
- ],
- [
-  "# 台帳：報告対象の並び順（非表示）",
-  "#"
  ],
  [
   "('報告用',9)",
@@ -1876,22 +1544,6 @@
   "- OTD 90% or higher\\n- No overdue tasks at month end"
  ],
  [
-  "月次報告の出力",
-  "Monthly report"
- ],
- [
-  "「月次報告」の対象月（黄色）を選ぶ。1〜3は自動で表示される",
-  "In Monthly Report, set the month (yellow). Sections 1-3 fill in automatically"
- ],
- [
-  "4〜6の黄色の欄に、振り返り・改善施策・翌月の方針を書く",
-  "In the yellow boxes of sections 4-6, write the retrospective, actions and direction for next month"
- ],
- [
-  "「月次報告」を開いた状態で「ファイル」→「印刷」（または「エクスポート」）からPDFにする。A4横3ページ",
-  "With Monthly Report open, use File > Print (or Export) to make a PDF. 3 landscape A4 pages"
- ],
- [
   "'ガントチャートの表示期間'",
   "'Gantt chart period'"
  ],
@@ -2000,36 +1652,12 @@
   ". Red line = today. Change the period in Settings."
  ],
  [
-  "ガントチャートの見方",
-  "Reading the Gantt chart"
- ],
- [
   "put(Z,'AR4','今日',",
   "put(Z,'AR4','Today',"
  ],
  [
   "# 今日の列（土日は直前の金曜）。棒の色と赤い縦線を同じ規則で指定し、線が棒の上でも途切れないようにする",
   "# today line"
- ],
- [
-  "'使う場面'",
-  "'When to use'"
- ],
- [
-  "週1回の業務の割り振り。担当者順に並べて、期限の重なりと遅れを確認する",
-  "Weekly planning. Sort by assignee to see overlapping due dates and delays"
- ],
- [
-  "('期間','「設定」のガントチャートの表示期間（1〜12か月）と、「ガントチャート」の表示を始める週で変える')",
-  "('Period','Set the Gantt chart period in Settings (1-12 months) and Start from in the Gantt Chart sheet')"
- ],
- [
-  "'注意点'",
-  "'Note'"
- ],
- [
-  "線の始まりは依頼日で、実際に着手した日ではない",
-  "Bars start at the request date, not the actual start of work"
  ],
  [
   "表示しきれない業務が",
@@ -2050,5 +1678,1009 @@
  [
   "\"、。，．」）\"",
   "\",.;:)\""
+ ],
+ [
+  "wb.create_sheet('月次報告',7)",
+  "wb.create_sheet('Monthly Report',7)"
+ ],
+ [
+  "wb.create_sheet('原因分析',6)",
+  "wb.create_sheet('Cause Analysis',6)"
+ ],
+ [
+  "# ---- 原因分析（パレート図）",
+  "# ---- Cause Analysis"
+ ],
+ [
+  "遅れ・差戻しの原因分析",
+  "Causes of Delay and Rework"
+ ],
+ [
+  "有効期限の月で絞り込む。直近は今月を含む",
+  "Filters by month of the effective due date. This month is included."
+ ],
+ [
+  "黄色のセルで切り替えられます。台帳で原因を選んだ業務の件数です（Cancelledは除く）。",
+  "Change the yellow cells to filter. Counts tasks with a cause in the Task Log (Cancelled excluded)."
+ ],
+ [
+  "# X=件数 Y=並べ替え用（同じ件数なら設定の並び順）。「その他」は順位に入れず最後にまとめる",
+  "# X=count Y=sort key"
+ ],
+ [
+  "累積比率",
+  "Cumulative"
+ ],
+ [
+  "順位",
+  "Rank"
+ ],
+ [
+  "割合",
+  "Share"
+ ],
+ [
+  "重点",
+  "Focus"
+ ],
+ [
+  "この条件で、原因を選んだ業務はありません。",
+  "No tasks with a cause match these filters."
+ ],
+ [
+  "「その他」だけです。原因の分類を見直してください。",
+  "All causes are Other. Review the list of causes in Settings."
+ ],
+ [
+  "\"重点：\"&MID(",
+  "\"Focus: \"&MID("
+ ],
+ [
+  "\"（合わせて\"&",
+  "\" (\"&"
+ ],
+ [
+  "\"0%\")&\"）\"",
+  "\"0%\")&\" of tasks)\""
+ ],
+ [
+  "件数が10件未満のため、順位は参考程度に見てください。",
+  "Fewer than 10 tasks: treat this ranking as a rough guide."
+ ],
+ [
+  "「その他」が3割以上です。原因の分類を見直すと、傾向が見えやすくなります。",
+  "Other is 30% or more. Refining the list of causes would show clearer trends."
+ ],
+ [
+  "重点（○、赤）：件数の多い順に、累積比率が80%に届くまでの原因。",
+  "Focus (Y, red): the most frequent causes, up to where the cumulative share reaches 80%."
+ ],
+ [
+  "「その他」には、7位以下の原因と、「設定」の一覧にない原因を含みます。",
+  "Other also includes causes ranked 7th or lower and causes not listed in Settings."
+ ],
+ [
+  "原因が未入力の業務：",
+  "Tasks with a missing cause: "
+ ],
+ [
+  "\"件（件数に含みません）\"",
+  "\" (not counted above)\""
+ ],
+ [
+  "遅れ・差戻しの原因（件数と累積比率）",
+  "Causes of delay and rework (tasks and cumulative share)"
+ ],
+ [
+  "重点の原因",
+  "Focus causes"
+ ],
+ [
+  "そのほかの原因",
+  "Remaining causes"
+ ],
+ [
+  "パレート図",
+  "Pareto chart"
+ ],
+ [
+  "直近3か月",
+  "Last 3 months"
+ ],
+ [
+  "直近6か月",
+  "Last 6 months"
+ ],
+ [
+  "直近12か月",
+  "Last 12 months"
+ ],
+ [
+  "全期間",
+  "All time"
+ ],
+ [
+  "SEP='、'",
+  "SEP='; '"
+ ],
+ [
+  "# ---- 使い方（引いて使うガイド）",
+  "# ---- How to Use"
+ ],
+ [
+  "# 列：A=項目 B=内容 C=補足 D=シートへ移動。sec=見出し（目次に載る） row=1行（fl=A列の塗り, fc=A列の文字色）",
+  "# guide"
+ ],
+ [
+  "1. まずこれだけ",
+  "1. Start here"
+ ],
+ [
+  "入力する列（業務台帳）",
+  "What to enter (Task Log)"
+ ],
+ [
+  "ポイント",
+  "Tips"
+ ],
+ [
+  "業務を受けたら",
+  "New task"
+ ],
+ [
+  "担当者・業務内容・業務種別・依頼日・完了期日",
+  "Assignee, Task, Category, Requested, Due (original)"
+ ],
+ [
+  "着手したら",
+  "Work started"
+ ],
+ [
+  "ステータスを「In Progress」にし、次アクションとその期日を書く",
+  "Set Status to In Progress, then enter Next action and its due date"
+ ],
+ [
+  "次アクションは、次の一手だけを短く書く。経緯はメモに書く",
+  "Keep Next action to the next step only. Put background in Notes."
+ ],
+ [
+  "会議の前に",
+  "Before the meeting"
+ ],
+ [
+  "次アクションとその期日を、今の内容に直す",
+  "Update Next action and its due date"
+ ],
+ [
+  "終わった行動が残っていると、会議が確認だけで終わる",
+  "Out-of-date actions turn the meeting into a status check."
+ ],
+ [
+  "期限を変えるとき",
+  "Due date changes"
+ ],
+ [
+  "調整後の期限と、遅れ・差戻しの原因",
+  "Adjusted due date, and Cause of delay / rework"
+ ],
+ [
+  "当初の完了期日は書き換えない（FCAが正しく出なくなる）",
+  "Do not change the original due date, or FCA will be wrong."
+ ],
+ [
+  "終わったら",
+  "Work finished"
+ ],
+ [
+  "完了日と、初回確認（OK／差戻し）",
+  "Done date, and First review (OK / Rework)"
+ ],
+ [
+  "完了日は、依頼者がOKした日。入れると自動でCompletedになる。遅れや差戻しがあれば原因も選ぶ",
+  "Done date is the day the requester approved it. The task becomes Completed automatically. If it was late or reworked, choose a cause too."
+ ],
+ [
+  "中止になったら",
+  "Task cancelled"
+ ],
+ [
+  "ステータスを「Cancelled」にする",
+  "Set Status to Cancelled"
+ ],
+ [
+  "行は消さない。集計から自動で外れる",
+  "Do not delete the row. It is left out of the totals automatically."
+ ],
+ [
+  "2. 色の意味",
+  "2. Colors"
+ ],
+ [
+  "意味",
+  "Meaning"
+ ],
+ [
+  "例",
+  "Examples"
+ ],
+ [
+  "必ず入力する",
+  "Required"
+ ],
+ [
+  "業務台帳：担当者、業務内容、業務種別、依頼日、完了期日。ほかのシート：切り替えられるセル",
+  "Task Log: Assignee, Task, Category, Requested, Due (original). Other sheets: cells you can change"
+ ],
+ [
+  "状況に応じて入力する",
+  "Fill in when it applies"
+ ],
+ [
+  "着手したら次アクション、完了したら完了日と初回確認",
+  "Next action once started; Done date and First review once finished"
+ ],
+ [
+  "任意。空欄でもよい",
+  "Optional. Can be left blank"
+ ],
+ [
+  "優先度は「中」、サイズは「M」として扱う",
+  "Priority counts as Medium and Size as M"
+ ],
+ [
+  "入力もれ。今すぐ入力する",
+  "Missing entry. Fill in now"
+ ],
+ [
+  "In Progressなのに次アクションが空欄、など",
+  "For example, In Progress with no Next action"
+ ],
+ [
+  "計算結果。ロックされているので、消える心配はない",
+  "Calculated results. Locked, so they cannot be erased by mistake."
+ ],
+ [
+  "3. アラートが出たら",
+  "3. When an alert appears"
+ ],
+ [
+  "3. アラート",
+  "3. Alerts"
+ ],
+ [
+  "やること",
+  "What to do"
+ ],
+ [
+  "期限を過ぎても終わっていない",
+  "Past the due date and not finished"
+ ],
+ [
+  "終わっていれば完了日を入れる。終わっていなければ、依頼者と相談して調整後の期限を入れる",
+  "If finished, enter Done date. If not, agree a new date with the requester and enter it as the adjusted due date."
+ ],
+ [
+  "本日期限／期限間近",
+  "Due today / Due soon"
+ ],
+ [
+  "今日が期限／期限まで残りわずか（日数は設定で変更）",
+  "Due today / only a few days left (days are set in Settings)"
+ ],
+ [
+  "間に合うかを会議で確認する。難しければ、期限を過ぎる前に相談する",
+  "Check in the meeting that it will be on time. If not, raise it before the due date passes."
+ ],
+ [
+  "次アクションの期日を過ぎている",
+  "The next action is past its due date"
+ ],
+ [
+  "済んでいれば次の一手に書き換える。止まっていれば、理由と必要な支援を会議で話す",
+  "If done, replace it with the next step. If stuck, explain why and what help is needed in the meeting."
+ ],
+ [
+  "期限が近いのに、まだNot Started（日数は設定で変更）",
+  "Due date is near but still Not Started (days are set in Settings)"
+ ],
+ [
+  "今日着手するか、担当者か期限を見直す",
+  "Start today, or change the assignee or due date."
+ ],
+ [
+  "In Progressなのに、次アクションが空欄",
+  "In Progress with no Next action"
+ ],
+ [
+  "次の一手と期日を書く",
+  "Enter the next step and its due date"
+ ],
+ [
+  "〇〇未入力",
+  "Missing ..."
+ ],
+ [
+  "必要な項目が空欄",
+  "A required entry is blank"
+ ],
+ [
+  "オレンジのセルに入力する",
+  "Fill in the orange cell"
+ ],
+ [
+  "完了日が今日より後になっている",
+  "Done date is later than today"
+ ],
+ [
+  "日付を直す。予定日は次アクション期日に書く",
+  "Correct the date. Put planned dates in Next action due."
+ ],
+ [
+  "「設定」にない担当者・業務種別や、選択肢にない値が入っている",
+  "An assignee or category not in Settings, or a value not among the choices"
+ ],
+ [
+  "一覧から選び直すか、「設定」に追加する",
+  "Choose from the list, or add it to Settings"
+ ],
+ [
+  "4. 知りたいことから探す",
+  "4. Find by question"
+ ],
+ [
+  "4. シートを探す",
+  "4. Find by question "
+ ],
+ [
+  "見るところ",
+  "Where to look"
+ ],
+ [
+  "使い方のコツ",
+  "Tips "
+ ],
+ [
+  "今日、何を確認すべきか",
+  "What needs attention today?"
+ ],
+ [
+  "上の件数と、アラートの付いた業務",
+  "The counts at the top and tasks with alerts"
+ ],
+ [
+  "期限の早い順に並ぶ。右端の「開く」で台帳のその行へ移動する",
+  "Sorted by due date. Open on the right jumps to that row in the Task Log."
+ ],
+ [
+  "誰に仕事を頼めるか",
+  "Who can take more work?"
+ ],
+ [
+  "今後4週間の負荷率（赤は100%超）",
+  "Load for the next 4 weeks (red = over 100%)"
+ ],
+ [
+  "赤の人の業務を振り直すか、期限を調整する",
+  "For anyone in red, reassign tasks or move due dates."
+ ],
+ [
+  "期限がどこで重なるか",
+  "Where do due dates pile up?"
+ ],
+ [
+  "棒の重なりと、赤い縦線（今日）から●（期限）までの長さ",
+  "Overlapping bars, and the distance from the red line (today) to ● (due)"
+ ],
+ [
+  "担当者順に並べる。棒の始まりは依頼日で、着手日ではない",
+  "Sort by assignee. Bars start on the request date, not the actual start."
+ ],
+ [
+  "仕事はたまっているか",
+  "Is work piling up?"
+ ],
+ [
+  "未完了件数の線と、新規・完了の棒",
+  "The open-task line and the new / done bars"
+ ],
+ [
+  "完了が新規より少ない月が続くと、たまっていく",
+  "Work piles up when done stays below new for months."
+ ],
+ [
+  "目標を達成しているか",
+  "Are we meeting targets?"
+ ],
+ [
+  "OTD・FCA・FTRと目標の線",
+  "OTD, FCA, FTR and the target lines"
+ ],
+ [
+  "赤は目標未達。件数が少ない月は、1件で大きく動く",
+  "Red = below target. In months with few tasks, one task moves the rate a lot."
+ ],
+ [
+  "なぜ遅れるのか",
+  "Why are we late?"
+ ],
+ [
+  "赤い棒（重点の原因）",
+  "Red bars (focus causes)"
+ ],
+ [
+  "累積80%までを占める原因。対策は1〜2件に絞る",
+  "The causes that make up the first 80%. Act on one or two."
+ ],
+ [
+  "どの種類の業務が弱いか",
+  "Which category struggles?"
+ ],
+ [
+  "期間と担当者で切り替えられる",
+  "Can be filtered by period and assignee"
+ ],
+ [
+  "報告資料がほしい",
+  "Need a report?"
+ ],
+ [
+  "対象月を選び、黄色の欄に記入する",
+  "Choose the month and fill in the yellow boxes"
+ ],
+ [
+  "「ファイル」→「印刷」でPDFにする（A4横3ページ）",
+  "Use File > Print to save as PDF (A4 landscape, 3 pages)"
+ ],
+ [
+  "5. Daily会議（30分）",
+  "5. Daily meeting (30 min)"
+ ],
+ [
+  "5. Daily会議",
+  "5. Daily meeting"
+ ],
+ [
+  "確認すること",
+  "What to cover"
+ ],
+ [
+  "時間の目安",
+  "Suggested time"
+ ],
+ [
+  "アラートのない業務は読み上げない。長い相談は、関係者だけで会議の後に行う",
+  "Do not read out tasks without alerts. Take long discussions offline with only the people involved."
+ ],
+ [
+  "'3分'",
+  "'3 min'"
+ ],
+ [
+  "'12分'",
+  "'12 min'"
+ ],
+ [
+  "'5分'",
+  "'5 min'"
+ ],
+ [
+  "5分。その場で台帳に入力する",
+  "5 min. Enter them in the Task Log on the spot"
+ ],
+ [
+  "6. 月次会議",
+  "6. Monthly meeting"
+ ],
+ [
+  "月次報告の1、推移グラフ",
+  "Monthly Report 1, Trends"
+ ],
+ [
+  "月次報告の2、月次KPI",
+  "Monthly Report 2, Monthly KPI"
+ ],
+ [
+  "月次報告の3、原因分析、担当者別、業務種別別",
+  "Monthly Report 3, Cause Analysis, By Member, By Category"
+ ],
+ [
+  "月次報告の4に記入",
+  "Fill in Monthly Report 4"
+ ],
+ [
+  "月次報告の5に記入",
+  "Fill in Monthly Report 5"
+ ],
+ [
+  "月次報告の6に記入。施策は業務台帳にも登録する",
+  "Fill in Monthly Report 6. Add the actions to the Task Log too."
+ ],
+ [
+  "7. KPIと計算のルール",
+  "7. KPIs and rules"
+ ],
+ [
+  "7. KPI'",
+  "7. KPIs'"
+ ],
+ [
+  "例・補足",
+  "Example / note"
+ ],
+ [
+  "調整後の期限までに完了した割合",
+  "Share finished by the adjusted due date"
+ ],
+ [
+  "当初10/23、調整後10/30、完了10/29 → 守れた（○）。調整後が空欄なら当初で判定",
+  "Original 10/23, adjusted 10/30, done 10/29: met (Y). If there is no adjusted date, the original date is used."
+ ],
+ [
+  "当初の完了期日までに完了した割合",
+  "Share finished by the original due date"
+ ],
+ [
+  "同じ例では、当初の10/23に遅れた（×）",
+  "Same example: missed the original 10/23 (N)"
+ ],
+ [
+  "初回確認が「OK」だった割合",
+  "Share with OK at the first review"
+ ],
+ [
+  "差戻しの後にOKになっても「差戻し」のまま（×）",
+  "Stays Rework (N) even if approved later"
+ ],
+ [
+  "残り作業の日数 ÷ 使える日数",
+  "Days of work left ÷ capacity"
+ ],
+ [
+  "サイズの日数（In Progressは残り50%）を、期限までの平日に均等に割り振って計算する",
+  "Size in days (50% left if In Progress) is spread evenly over workdays until the due date."
+ ],
+ [
+  "対象外の業務",
+  "Not counted"
+ ],
+ [
+  "Cancelledは、すべてのKPIから除く",
+  "Cancelled tasks are left out of every KPI"
+ ],
+ [
+  "OTDとFCAは、未完了でも期限を過ぎたら×。期限前の業務は数えない",
+  "For OTD and FCA, open tasks past the due date count as missed. Tasks not yet due are not counted."
+ ],
+ [
+  "8. 管理者の作業",
+  "8. For the administrator"
+ ],
+ [
+  "8. 管理者'",
+  "8. Administrator'"
+ ],
+ [
+  "手順",
+  "Steps"
+ ],
+ [
+  "KPI目標の90%と、使える日数の3日は仮の値",
+  "The 90% KPI targets and capacity of 3 days are placeholders."
+ ],
+ [
+  "サンプルの消し方",
+  "Clearing the sample"
+ ],
+ [
+  "業務台帳のB{R0}〜Q{R0+len(SM)-1}を選び、Deleteキーで消す",
+  "In the Task Log, select B{R0}:Q{R0+len(SM)-1} and press Delete"
+ ],
+ [
+  "業務No.は残す。行ごと削除しない",
+  "Keep the Task No. Do not delete whole rows."
+ ],
+ [
+  "メンバーの入れ替わり",
+  "Member changes"
+ ],
+ [
+  "「設定」の担当者に追加する",
+  "Add new members to the assignees in Settings"
+ ],
+ [
+  "外れた人は、未完了の業務を別の人に移してから消す（移す前に消すと「一覧にない値」になる）",
+  "Before removing someone, reassign their open tasks (otherwise they show as Not in list)."
+ ],
+ [
+  "新しい版への移し替え",
+  "Moving to a new version"
+ ],
+ [
+  "業務台帳のB〜Q列と、「設定」の黄色のセルを、同じ位置に値だけ貼り付ける",
+  "Paste values only into the same cells: Task Log columns B:Q and the yellow cells in Settings"
+ ],
+ [
+  "「設定」の基準日は貼り付けない（毎日変わる数式が消えるため）",
+  "Do not paste over the As-of date in Settings. It holds a formula that updates daily."
+ ],
+ [
+  "9. 困ったとき",
+  "9. Troubleshooting"
+ ],
+ [
+  "'対処'",
+  "'Fix'"
+ ],
+ [
+  "入力できない",
+  "Cannot type in a cell"
+ ],
+ [
+  "自動計算のセルはロックされている",
+  "Calculated cells are locked"
+ ],
+ [
+  "業務台帳のB〜Q列と、ほかのシートの黄色のセルに入力する",
+  "Type in Task Log columns B:Q or the yellow cells on other sheets"
+ ],
+ [
+  "並べ替えできない",
+  "Cannot sort"
+ ],
+ [
+  "数式を守るため、並べ替えは使えない",
+  "Sorting is turned off to protect the formulas"
+ ],
+ [
+  "見出しの▼で絞り込む。期限順に見たいときは会議ビューを使う",
+  "Use the filter arrows in the header. For due-date order, use Meeting."
+ ],
+ [
+  "会議ビューに業務が出ない",
+  "A task is not in Meeting"
+ ],
+ [
+  "担当者で絞り込んでいるか、完了・中止になっている",
+  "An assignee filter is on, or the task is Completed or Cancelled"
+ ],
+ [
+  "左上の担当者を「全員」に戻し、台帳のステータスと完了日を確認する",
+  "Set the assignee at the top left to All, then check Status and Done date in the Task Log"
+ ],
+ [
+  "ほかの人の画面も変わった",
+  "The view changed for others too"
+ ],
+ [
+  "同じファイルを同時に開くと、黄色のセルの切り替えは全員に反映される",
+  "When several people have the file open, changes to yellow cells apply to everyone"
+ ],
+ [
+  "会議中の切り替えは、画面を映す人だけが行う",
+  "During meetings, only the person sharing the screen should change them"
+ ],
+ [
+  "形を変えたい",
+  "Changing the layout"
+ ],
+ [
+  "シートは保護されている（パスワードなし）",
+  "Sheets are protected (no password)"
+ ],
+ [
+  "「校閲」→「シート保護の解除」。数式を消すと戻せないので、先にコピーを残す",
+  "Review > Unprotect Sheet. Keep a copy first, since deleted formulas are hard to restore."
+ ],
+ [
+  "行が足りない",
+  "Out of rows"
+ ],
+ [
+  "業務台帳は{R1-R0+1}件まで",
+  "The Task Log holds up to {R1-R0+1} tasks"
+ ],
+ [
+  "完了した業務が増えたら、ファイルを複製して年度ごとに分ける",
+  "When completed tasks build up, copy the file and split it by year"
+ ],
+ [
+  "毎日入力するのは「業務台帳」だけ。会議ビュー・グラフ・報告は自動で更新されます。",
+  "The Task Log is the only sheet you fill in every day. The meeting view, charts and reports update automatically."
+ ],
+ [
+  "下の青い文字を押すと、その項目へ移動します。",
+  "Click a blue link to jump to that section."
+ ],
+ [
+  "hrow('目的'",
+  "hrow('Purpose'"
+ ],
+ [
+  "見るシート",
+  "Go to sheet"
+ ],
+ [
+  "業務を止めない。納期遅延を防ぐ",
+  "Keep work moving and prevent missed due dates"
+ ],
+ [
+  "1. 全体状況の確認",
+  "1. Overall status"
+ ],
+ [
+  "未完了件数・期限超過・期限間近・停滞業務",
+  "Open tasks, overdue, due soon and stalled tasks"
+ ],
+ [
+  "2. 要対応業務の確認",
+  "2. Tasks needing action"
+ ],
+ [
+  "遅延リスク・課題・相談事項・支援要否",
+  "Delay risks, issues, points to discuss, whether support is needed"
+ ],
+ [
+  "3. 新規業務の確認",
+  "3. New tasks"
+ ],
+ [
+  "担当者・優先順位・納期の確認",
+  "Confirm assignee, priority and due date"
+ ],
+ [
+  "4. 本日の重点業務の確認",
+  "4. Focus for today"
+ ],
+ [
+  "今日優先して取り組む業務の認識合わせ",
+  "Agree on the tasks to prioritize today"
+ ],
+ [
+  "5. 決定事項の確認",
+  "5. Decisions"
+ ],
+ [
+  "次アクション・担当者・期日の明確化",
+  "Make the next action, owner and due date clear"
+ ],
+ [
+  "チーム全体の生産性・品質・業務プロセスを改善する",
+  "Improve productivity, quality and work processes across the team"
+ ],
+ [
+  "1. 月間実績の確認",
+  "1. Monthly results"
+ ],
+ [
+  "新規業務数・完了業務数・未完了業務数",
+  "New, completed and open tasks"
+ ],
+ [
+  "2. KPIの確認",
+  "2. KPIs"
+ ],
+ [
+  "OTD・FCA・FTRの実績と推移",
+  "OTD, FCA and FTR results and trends"
+ ],
+ [
+  "hrow('3. 業務傾向・原因分析'",
+  "hrow('3. Trends and causes'"
+ ],
+ [
+  "納期遅延・手戻り・業務負荷・属人化",
+  "Missed due dates, rework, workload, dependence on specific people"
+ ],
+ [
+  "hrow('4. 振り返り（KPT）'",
+  "hrow('4. Retrospective (KPT)'"
+ ],
+ [
+  "良かったこと・問題点・改善案",
+  "Keep, Problem, Try"
+ ],
+ [
+  "5. 翌月の重点改善施策の決定",
+  "5. Improvement actions for next month"
+ ],
+ [
+  "改善テーマを1〜2件に絞る",
+  "Narrow down to 1 or 2 themes"
+ ],
+ [
+  "6. 翌月の方針共有",
+  "6. Direction for next month"
+ ],
+ [
+  "重点業務・目標・改善施策の担当と期日",
+  "Key tasks, targets, and the owner and due date of each action"
+ ],
+ [
+  "黄色のセルを変えると、すべてのシートに反映されます。",
+  "Changes to the yellow cells apply to every sheet."
+ ],
+ [
+  "90%は仮の値。グラフの目標線と、未達（赤）の判定に使う",
+  "90% is a placeholder. Used for the target line in charts and the below-target (red) check"
+ ],
+ [
+  "# ---- 設定の案内と自動チェック（セルの位置は変えない）",
+  "# ---- Settings check"
+ ],
+ [
+  "① 最初に書き換える（途中を空けず、上から詰める）",
+  "(1) Replace these first (no gaps, fill from the top)"
+ ],
+ [
+  "② 必要なら直す",
+  "(2) Edit if needed"
+ ],
+ [
+  "③ 基準の値（まずは目標だけ決めれば使える）",
+  "(3) Rules (to start, just set the targets)"
+ ],
+ [
+  "④ 年1回",
+  "(4) Yearly"
+ ],
+ [
+  "変更しない",
+  "Do not change"
+ ],
+ [
+  "\"依頼者?\"",
+  "\"Requester ?\""
+ ],
+ [
+  "\"メンバー?\"",
+  "\"Member ?\""
+ ],
+ [
+  "'依頼者?'",
+  "'Requester ?'"
+ ],
+ [
+  "'メンバー?'",
+  "'Member ?'"
+ ],
+ [
+  "('原因','$G$5:$G$14',4)",
+  "('Cause','$G$5:$G$14',4)"
+ ],
+ [
+  "仮の名前",
+  "Placeholder names"
+ ],
+ [
+  "「依頼者A」「メンバーA」などの仮の名前を、実際の名前に書き換えてください（",
+  "Replace placeholder names such as Requester A and Member A with real names ("
+ ],
+ [
+  "\"件）\"",
+  "\")\""
+ ],
+ [
+  "一覧の空欄",
+  "Gaps in lists"
+ ],
+ [
+  "途中の空欄をなくし、上から詰めてください（下の名前が選べなくなります）：",
+  "Remove blanks between names, or the last names cannot be chosen: "
+ ],
+ [
+  "重複・余分な空白",
+  "Duplicates / spaces"
+ ],
+ [
+  "同じ名前か、前後に空白のある名前があります：",
+  "Duplicate names, or names with extra spaces: "
+ ],
+ [
+  "担当者が空欄の行に、使える日数が残っています",
+  "Capacity is entered on a row with no assignee"
+ ],
+ [
+  "基準の値'",
+  "Rules'"
+ ],
+ [
+  "空欄か、範囲外の値です：",
+  "Blank or out of range: "
+ ],
+ [
+  "('業務サイズ',",
+  "('Task size',"
+ ],
+ [
+  "SSSからLLまで、日数が順に大きくなるようにしてください",
+  "Days must increase from SSS to LL"
+ ],
+ [
+  "今日以降の休日が登録されていません。負荷率が実際より低く出ます（N列）",
+  "No holidays from today onward (column N). Load will look lower than it really is."
+ ],
+ [
+  "今日の日付ではありません。過去時点を見終わったら =TODAY() に戻してください",
+  "This is not today. When you finish viewing a past date, set it back to =TODAY()"
+ ],
+ [
+  "設定チェック（自動）",
+  "Settings check (auto)"
+ ],
+ [
+  "設定チェック：問題ありません",
+  "Settings check: no problems"
+ ],
+ [
+  "設定チェック：要確認が",
+  "Settings check: "
+ ],
+ [
+  "件あります → J{CK0-1}の表を見て直してください",
+  " to review. See the table at J{CK0-1}"
+ ],
+ [
+  "要確認",
+  "Review"
+ ],
+ [
+  "# 直すセルをオレンジで示す（仮の名前・途中の空欄・重複・余分な空白）",
+  "# highlight"
+ ],
+ [
+  "1%〜100%で入力してください。",
+  "Enter 1% to 100%."
+ ],
+ [
+  "0〜60の整数で入力してください。",
+  "Enter a whole number from 0 to 60."
+ ],
+ [
+  "0.05〜60の数字で入力してください。",
+  "Enter a number from 0.05 to 60."
+ ],
+ [
+  "日付で入力してください（例: 2026/4/1）。",
+  "Enter a date (example: 2026/4/1)."
+ ],
+ [
+  "左上の「設定チェック」が「問題ありません」になれば完了。KPI目標の90%と、使える日数の3日は仮の値",
+  "Done when the Settings check at the top left shows no problems. The 90% KPI targets and capacity of 3 days are placeholders."
+ ],
+ [
+  "('使える日数','SUMPRODUCT",
+  "('Capacity','SUMPRODUCT"
+ ],
+ [
+  "# 上に固定する移動ボタン（次の空行、会議ビュー）",
+  "# links"
+ ],
+ [
+  "＋ 新規登録（",
+  "+ New task (go to "
+ ],
+ [
+  "&\" へ移動）\"",
+  "&\")\""
+ ],
+ [
+  "空いている行がありません",
+  "No empty rows left"
+ ],
+ [
+  "← 会議ビューへ戻る",
+  "< Back to Meeting"
+ ],
+ [
+  "# 100%の線。値はQ列（細い余白の列）に見えない書式で置く（隠した列はグラフに出ないため）",
+  "# 100% line"
+ ],
+ [
+  "100%（上限の目安）",
+  "100% (limit)"
+ ],
+ [
+  "台帳の左上の「＋ 新規登録」で、次の空行へ移動できる。ステータスは空欄のままでよい（Not Startedになる）",
+  "Click + New task at the top left of the Task Log to jump to the next empty row. Leave Status blank (it counts as Not Started)."
  ]
 ]
