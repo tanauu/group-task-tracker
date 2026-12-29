@@ -1,5 +1,7 @@
 # グループ業務管理表（Excelの雛形）
 
+**日本語** | [English](README.en.md)
+
 グループ内の業務を、毎日30分の会議で管理するためのExcelです。**業務台帳に1回入力すると**、会議用の一覧、ガントチャート、担当者の負荷、KPI、議事録、月次報告まで自動で更新されます。
 
 マクロは使っていません。日本語版と英語版があります。
@@ -104,15 +106,3 @@ python build.py --release  # templates/ を更新
 2. 自動テストに合格したら、`dist/` のファイルをExcelで開いて確認する。項目は「[回帰テストの項目](docs/regression-test.md)」にある
 3. `--release` で `templates/` を更新し、Excelで一度開いて上書き保存する（数式の計算結果を保存するため）
 4. `CHANGELOG.md` に変更内容を書き、版番号のタグを付ける
-
----
-
-## English
-
-An Excel template for running a team's tasks in a daily 30-minute meeting. Fill in the **Task Log** once, and the meeting view, Gantt chart, workload, KPIs, cause analysis, meeting minutes and monthly report update automatically. No macros.
-
-1. Download [Group_Task_Tracker.xlsx](templates/Group_Task_Tracker.xlsx), or the [sample](templates/Group_Task_Tracker_Sample.xlsx) to look around first
-2. Fill in **Settings** until the top left shows "Settings check: no problems"
-3. Click **+ New task** in the Task Log and enter your tasks
-
-See the **How to Use** sheet in the file for details. Do not upload files containing real task data to this repository.
