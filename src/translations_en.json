@@ -3164,18 +3164,6 @@
   "Change the yellow cells to filter. A task with two causes counts once for each (Cancelled excluded)."
  ],
  [
-  "業務台帳のB{R0}〜S{R0+len(SM)-1}を選び、Deleteキーで消す",
-  "In the Task Log, select B{R0}:S{R0+len(SM)-1} and press Delete"
- ],
- [
-  "業務台帳のB〜S列と、「設定」の黄色のセルを、同じ位置に値だけ貼り付ける",
-  "Paste values only into the same cells: Task Log columns B:S and the yellow cells in Settings"
- ],
- [
-  "業務台帳のB〜S列と、ほかのシートの黄色のセルに入力する",
-  "Type in Task Log columns B:S or the yellow cells on other sheets"
- ],
- [
   "原因の重複",
   "Duplicate cause"
  ],
@@ -3232,10 +3220,6 @@
   "All causes = Cause 2 and Cause 3 are counted too"
  ],
  [
-  "\"対象の業務：\"&COUNTIFS({r(\"AK\")},\">0\",{pq})&\"件\"",
-  "\"Tasks: \"&COUNTIFS({r(\"AK\")},\">0\",{pq})"
- ],
- [
   "),\"\",\"、\"&{X(c)})'",
   "),\"\",\", \"&{X(c)})'"
  ],
@@ -3254,5 +3238,569 @@
  [
   "   # 同じ原因は1回だけ",
   ""
+ ],
+ [
+  "工数予実",
+  "Hours"
+ ],
+ [
+  "工数実績",
+  "Timesheet"
+ ],
+ [
+  "工数計画",
+  "Budget"
+ ],
+ [
+  "台帳外（定常業務など）",
+  "Outside the log (routine)"
+ ],
+ [
+  "工数の予実（単位：人時）",
+  "Hours: Budget vs Actual (person-hours)"
+ ],
+ [
+  "工数の実績（単位：人時）",
+  "Timesheet (person-hours)"
+ ],
+ [
+  "工数の計画（単位：人時）",
+  "Hours Budget (person-hours)"
+ ],
+ [
+  "0以上の数字（人時）で入力してください。",
+  "Enter hours as a number, 0 or more."
+ ],
+ [
+  "年度の開始月",
+  "Year starts in"
+ ],
+ [
+  "差の目安（±）",
+  "Tolerance (±)"
+ ],
+ [
+  "確保に対する実績の差がこの割合を超えたら、色で知らせます。",
+  "Actuals that differ from the budget by more than this are colored."
+ ],
+ [
+  "下の表に、プロジェクトごとの確保工数を月ごとに入れます。予実の集計に使うのは、合計の行だけです。",
+  "Enter the monthly budget of each project in the table below. Only the total row is used."
+ ],
+ [
+  "グループ全体（人時）",
+  "Whole group (hours)"
+ ],
+ [
+  "年間の合計",
+  "Year total"
+ ],
+ [
+  "プロジェクトA",
+  "Project A"
+ ],
+ [
+  "プロジェクトB",
+  "Project B"
+ ],
+ [
+  "プロジェクトC",
+  "Project C"
+ ],
+ [
+  "プロジェクトD",
+  "Project D"
+ ],
+ [
+  "共通（定常業務など）",
+  "Shared (routine work)"
+ ],
+ [
+  "確保工数の合計（自動）",
+  "Total budget (auto)"
+ ],
+ [
+  "見直した見込み（変わる月だけ）",
+  "Revised forecast (if changed)"
+ ],
+ [
+  "見直した見込みは、グループ全体の人時を入れます。空欄の月は、確保と同じとみなします。締め月（オレンジの見出し）までの月は実績を使うので、無視されます。",
+  "Enter the revised forecast for the whole group. Empty months use the budget. Months up to the closing month (orange) use actuals, so a forecast there is ignored."
+ ],
+ [
+  "head(XP,'A9','プロジェクト'",
+  "head(XP,'A9','Project'"
+ ],
+ [
+  "数字以外の入力",
+  "Not a number"
+ ],
+ [
+  "グループの合計",
+  "Group total"
+ ],
+ [
+  "担当者が空欄",
+  "No assignee"
+ ],
+ [
+  "同じ組み合わせがある",
+  "Duplicate row"
+ ],
+ [
+  "put(X,'A2','締め月'",
+  "put(X,'A2','Closing month'"
+ ],
+ [
+  "('締め月','実績がそろった最後の月。空欄なら先月')",
+  "('Closing month','The last month with complete actuals. Empty = last month')"
+ ],
+ [
+  "年度の開始前です。まだ実績は集計しません。",
+  "The year has not started. No actuals are counted yet."
+ ],
+ [
+  "までを実績、その後を見込みとして集計しています。",
+  " and earlier are actuals. Later months are forecast."
+ ],
+ [
+  "'締め月までの確保'",
+  "'Budget to date'"
+ ],
+ [
+  "'締め月までの実績'",
+  "'Actual to date'"
+ ],
+ [
+  "差（消化率）",
+  "Difference (used)"
+ ],
+ [
+  "年度末の見込み（年間の確保との差）",
+  "Year-end forecast (vs budget)"
+ ],
+ [
+  "&IF(A5=0,\"\",\"（\"&TEXT(C5/A5,\"0%\")&\"）\")",
+  "&IF(A5=0,\"\",\" (\"&TEXT(C5/A5,\"0%\")&\")\")"
+ ],
+ [
+  "&\"（\"&TEXT(H21-G21,\"+#,##0;-#,##0;0\")&\"）\"",
+  "&\" (\"&TEXT(H21-G21,\"+#,##0;-#,##0;0\")&\")\""
+ ],
+ [
+  "\"「工数計画」に確保工数を入れると、ここに結果が出ます。\"",
+  "\"Enter the budget in the Budget sheet to see the result here.\""
+ ],
+ [
+  "TEXT($X$2,\"m月\")&\"までの実績は、確保\"&IF(ROUND($C$5-$A$5,0)=0,\"と同じ\",\"より\"&TEXT(ABS($C$5-$A$5),\"#,##0\")&\"人時\"&IF($C$5>$A$5,\"多い\",\"少ない\"))&\"。\"",
+  "\"To \"&TEXT($X$2,\"mmm\")&\": \"&IF(ROUND($C$5-$A$5,0)=0,\"on budget\",TEXT(ABS($C$5-$A$5),\"#,##0\")&\" hours \"&IF($C$5>$A$5,\"over\",\"under\")&\" budget\")&\". \""
+ ],
+ [
+  "\"年度末は、確保\"&IF(ROUND($H$21-$G$21,0)=0,\"どおり\",\"より\"&TEXT(ABS($H$21-$G$21),\"#,##0\")&\"人時\"&IF($H$21>$G$21,\"多く\",\"少なく\"))&\"なる見込み。\"",
+  "\"Year-end forecast: \"&IF(ROUND($H$21-$G$21,0)=0,\"on budget\",TEXT(ABS($H$21-$G$21),\"#,##0\")&\" hours \"&IF($H$21>$G$21,\"over\",\"under\")&\" budget\")&\".\""
+ ],
+ [
+  "=0,\"、\"&設定!$C${6+i},\"\"))",
+  "=0,\", \"&Settings!$C${6+i},\"\"))"
+ ],
+ [
+  "\"締め月の実績が未入力：\"&MID($AC$4,2,500)&\"　\"",
+  "\"No actuals for the closing month: \"&MID($AC$4,3,500)&\"   \""
+ ],
+ [
+  "\"入力に確認が要る行が\"&{ngx}&\"件あります（「工数実績」「工数計画」の「確認」の列）\"",
+  "\"Rows to check: \"&{ngx}&\" (see the Check column in Timesheet and Budget)\""
+ ],
+ [
+  "月ごとの予実",
+  "By month"
+ ],
+ [
+  "['月','確保','実績','見込み','差','消化率','確保の累積','実績＋見込み\\nの累積','累積の差']",
+  "['Month','Budget','Actual','Forecast','Difference','Used','Budget\\n(cumulative)','Actual + forecast\\n(cumulative)','Difference\\n(cumulative)']"
+ ],
+ [
+  "\"m月\")'; X[f'Y{i}']",
+  "\"mmm\")'; X[f'Y{i}']"
+ ],
+ [
+  "['締め月まで\\nの累計','割合','前月までの\\n月平均','締め月','平均との差']",
+  "['Actual\\nto date','Share','Monthly avg\\nbefore','Closing\\nmonth','vs average']"
+ ],
+ [
+  "月ごとの工数（人時）",
+  "Hours by month"
+ ],
+ [
+  "工数の累積（人時）",
+  "Cumulative hours"
+ ],
+ [
+  "確保との差の累積（人時、＋は使いすぎ）",
+  "Cumulative difference from budget (+ = over)"
+ ],
+ [
+  "('C','実績','1F3A5F'),('D','見込み','B8C1CE')",
+  "('C','Actual','1F3A5F'),('D','Forecast','B8C1CE')"
+ ],
+ [
+  "ser(lc,'B','確保'",
+  "ser(lc,'B','Budget'"
+ ],
+ [
+  "ser(lc,'G','確保'",
+  "ser(lc,'G','Budget'"
+ ],
+ [
+  "('Z','実績','1F3A5F')",
+  "('Z','Actual','1F3A5F')"
+ ],
+ [
+  "'実績＋見込み','667085'",
+  "'Actual + forecast','667085'"
+ ],
+ [
+  "('AA','実績','1F3A5F'),('AB','見込み','B8C1CE')",
+  "('AA','Actual','1F3A5F'),('AB','Forecast','B8C1CE')"
+ ],
+ [
+  " 見込み：確保と同じとみなし、「工数計画」で見直した月だけ、その値を使います。",
+  " Forecast = budget, unless you revised the month in Budget."
+ ],
+ [
+  "hrow('月末に'",
+  "hrow('At month end'"
+ ],
+ [
+  "工数は足りているか",
+  "Do we have enough hours?"
+ ],
+ [
+  "確保と実績の差、年度末の見込み",
+  "Budget vs actual, and the year-end forecast"
+ ],
+ [
+  "締め月を選ぶ。先の見込みが変わるときは「工数計画」を直す",
+  "Choose the closing month. If the outlook changes, revise the forecast in Budget."
+ ],
+ [
+  "工数の準備",
+  "Setting up hours"
+ ],
+ [
+  "年度の初めに1回だけ。予実には確保の合計だけを使う。工数を管理しないなら空欄でよい",
+  "Once a year. Only the total budget is used. Leave both empty if you do not track hours."
+ ],
+ [
+  "実際のサイズ\\n（見積りと違ったとき）",
+  "Actual size\\n(if different)"
+ ],
+ [
+  "('実際のサイズ','終わってみて、見積りのサイズと違ったときだけ選ぶ。空欄は見積りどおりとみなす')",
+  "('Actual size','Choose only if the task turned out bigger or smaller than its size. Empty = as estimated')"
+ ],
+ [
+  "\"対象の業務：\"&COUNTIFS({r(\"AL\")},\">0\",{pq})&\"件\"",
+  "\"Tasks: \"&COUNTIFS({r(\"AL\")},\">0\",{pq})"
+ ],
+ [
+  "例：10月に確保",
+  "e.g. agreed in October"
+ ],
+ [
+  "1月から縮小",
+  "Reduced from January"
+ ],
+ [
+  "1月から開始",
+  "Starts in January"
+ ],
+ [
+  "プロジェクトごとの確保と実績（実績はコードで自動集計。「工数予実」のグラフには合計だけを使う）",
+  "Budget and actual by project (actuals are matched by code; charts use only the total)"
+ ],
+ [
+  "head(XP,'B9','プロジェクト\\nコード',SL)",
+  "head(XP,'B9','Project\\ncode',SL)"
+ ],
+ [
+  "head(XP,'P9','メモ',SL)",
+  "head(XP,'P9','Memo',SL)"
+ ],
+ [
+  "head(XP,'Q9','確認',SL)",
+  "head(XP,'Q9','Check',SL)"
+ ],
+ [
+  "'確保\\n（締め月まで）'",
+  "'Budget\\nto date'"
+ ],
+ [
+  "'実績\\n（締め月まで）'",
+  "'Actual\\nto date'"
+ ],
+ [
+  "('T','差')",
+  "('T','Difference')"
+ ],
+ [
+  "コードが空欄",
+  "No code"
+ ],
+ [
+  "コードの重複",
+  "Duplicate code"
+ ],
+ [
+  "コードなし・計画にないコード",
+  "No code, or code not in budget"
+ ],
+ [
+  "担当者とプロジェクトコードごとに1行です。毎月、勤怠の時間（人時）をその月の列に写します。休みの時間は含めません。",
+  "One row per assignee and project code. Each month, copy the hours from your time system. Leave out time off."
+ ],
+ [
+  "オレンジの見出しが、今の締め月です。業務の内訳は、業務台帳のサイズから自動で計算します。",
+  "The orange heading is the closing month. The split by category is calculated from task sizes in the Task Log."
+ ],
+ [
+  "head(XA,'B4','プロジェクト\\nコード')",
+  "head(XA,'B4','Project\\ncode')"
+ ],
+ [
+  "プロジェクト（自動）",
+  "Project (auto)"
+ ],
+ [
+  "head(XA,'Q4','確認',SL)",
+  "head(XA,'Q4','Check',SL)"
+ ],
+ [
+  "計画にないコード\"",
+  "Code not in budget\""
+ ],
+ [
+  "('プロジェクトコード','「工数計画」に書いたコードを選ぶ')",
+  "('Project code','Choose a code entered in Budget')"
+ ],
+ [
+  "先に「工数計画」にプロジェクトコードを追加してください。",
+  "Add the project code in Budget first."
+ ],
+ [
+  "業務種別ごとの内訳（何に使ったか。業務台帳のサイズから計算した目安）",
+  "Hours by category (estimated from task sizes in the Task Log)"
+ ],
+ [
+  "台帳外＝合計時間から、台帳の業務の分を引いた残りです。赤（マイナス）になったら、サイズの付け方か「1日の工数」が大きすぎます。",
+  "Outside the log = total hours minus the hours of logged tasks. If it is red (negative), the sizes or Hours per day are too large."
+ ],
+ [
+  "\" 赤：確保より\"&TEXT(工数計画!$G$2,\"0%\")&\"を超えて多い　黄：\"&TEXT(工数計画!$G$2,\"0%\")&\"を超えて少ない（目安は「工数計画」で変えられます）\"",
+  "\" Red: more than \"&TEXT(Budget!$G$2,\"0%\")&\" over budget. Yellow: more than \"&TEXT(Budget!$G$2,\"0%\")&\" under (set in Budget).\""
+ ],
+ [
+  "工数比較",
+  "Compare"
+ ],
+ [
+  "差がこの割合を超えたら、色で知らせます。",
+  "Differences above this are colored."
+ ],
+ [
+  "1日の工数（時間）",
+  "Hours per day"
+ ],
+ [
+  "('1日の工数','サイズの日数を人時に直すときに使う')",
+  "('Hours per day','Turns task sizes from days into hours')"
+ ],
+ [
+  "1〜24の数字で入力してください。",
+  "Enter a number from 1 to 24."
+ ],
+ [
+  "工数の比較：予測・見積り・実績（単位：人時）",
+  "Hours: Forecast, Estimate and Actual (person-hours)"
+ ],
+ [
+  "\"年度の開始前です。\"",
+  "\"The year has not started.\""
+ ],
+ [
+  "\"までの実績で比べています。締め月は「工数予実」で選びます。\"",
+  "\" and earlier are compared. Choose the closing month in Hours.\""
+ ],
+ [
+  "見積り＝業務台帳のサイズを人時に直し、依頼日から期限までの平日に均等に割った値。実績との違いは、「実際のサイズ」（台帳のT列）で見ます。",
+  "Estimate = task sizes in hours, spread evenly over workdays from request to due date. Accuracy is checked with Actual size (Task Log column T)."
+ ],
+ [
+  "W[f'W{i}']=f'=TEXT(A{i},\"m月\")'",
+  "W[f'W{i}']=f'=TEXT(A{i},\"mmm\")'"
+ ],
+ [
+  "(22,'締め月まで',1),(23,'年間',None)",
+  "(22,'To date',1),(23,'Year',None)"
+ ],
+ [
+  "'予測（締め月まで）'",
+  "'Forecast (to date)'"
+ ],
+ [
+  "'受け入れた業務の見積り＋台帳外'",
+  "'Accepted work (estimate) + outside the log'"
+ ],
+ [
+  "'=E22'),('F','H','実績'",
+  "'=E22'),('F','H','Actual'"
+ ],
+ [
+  "\"同じ\",TEXT(ABS({x}),\"#,##0\")&\"人時\"&IF({x}>0,\"多い\",\"少ない\")",
+  "\"equal to\",TEXT(ABS({x}),\"#,##0\")&\" hours \"&IF({x}>0,\"above\",\"below\")"
+ ],
+ [
+  "\"業務台帳に、締め月までの業務がありません。\"",
+  "\"No tasks in the Task Log up to the closing month.\""
+ ],
+ [
+  "\"受け入れた業務の見積りは、予測より\"&",
+  "\"Accepted work is \"&"
+ ],
+ [
+  "&\"。\"&IF({CNTX}=0,\"実際のサイズがまだ入っていないので、見積りの正しさは分かりません。\",\"台帳の業務には、見積りの\"&TEXT(($F$22-$D$22)/$C$22,\"0.00\")&\"倍かかった。\")",
+  "&\" the forecast. \"&IF({CNTX}=0,\"No actual sizes yet, so accuracy is unknown.\",\"Logged tasks took \"&TEXT(($F$22-$D$22)/$C$22,\"0.00\")&\"x the estimate.\")"
+ ],
+ [
+  "月ごとの比較'",
+  "By month'"
+ ],
+ [
+  "['月','予測','見積り\\\\n（台帳の業務）','台帳外','見積り\\\\n＋台帳外','実績','受け入れの差\\\\n（見積り−予測）','見積りの差\\\\n（実績−見積り）']",
+  "['Month','Forecast','Estimate\\\\n(logged tasks)','Outside\\\\nthe log','Estimate +\\\\noutside','Actual','Intake gap\\\\n(est. - forecast)','Estimate gap\\\\n(actual - est.)']"
+ ],
+ [
+  "=\"業務種別ごとの見積りの正しさ（締め月まで。実際のサイズを入れた業務：\"&{CNT}&\"件）\"",
+  "=\"Estimate accuracy by category (to date; tasks with an actual size: \"&{CNT}&\")\""
+ ],
+ [
+  "['業務の件数','見積り','実際\\n（サイズから）','差','実際÷見積り','判定']",
+  "['Tasks','Estimate','Actual\\n(from sizes)','Difference','Actual / estimate','Judgment']"
+ ],
+ [
+  "'0.00\"倍\"'",
+  "'0.00\"x\"'"
+ ],
+ [
+  "未確認",
+  "Not checked"
+ ],
+ [
+  "見積りが小さい",
+  "Underestimated"
+ ],
+ [
+  "見積りが大きい",
+  "Overestimated"
+ ],
+ [
+  "合っている",
+  "Accurate"
+ ],
+ [
+  "受け入れの差　赤：予測より多く受けている　黄：まだ受けられる",
+  "Intake gap: red = more work than forecast, yellow = room for more"
+ ],
+ [
+  "見積りの差　赤：見積りより多くかかった　黄：見積りより少なく済んだ（色の目安は「工数計画」の±）",
+  "Estimate gap: red = took longer, yellow = took less (tolerance is set in Budget)"
+ ],
+ [
+  "台帳外＝合計時間から台帳の業務の分を引いた残り。先の月は月平均を使います。先の月の見積りは、今までに登録した業務だけの値です。",
+  "Outside the log = total minus logged tasks (future months use the average). Future estimates cover only tasks logged so far."
+ ],
+ [
+  "見積り＋台帳外','6FB5AC'",
+  "Estimate + outside the log','6FB5AC'"
+ ],
+ [
+  "ser(lc,'B','予測'",
+  "ser(lc,'B','Forecast'"
+ ],
+ [
+  "月ごとの比較（人時）",
+  "By month (hours)"
+ ],
+ [
+  "ser(lc,'Z','予測'",
+  "ser(lc,'Z','Forecast'"
+ ],
+ [
+  "'AA','見積り＋台帳外'",
+  "'AA','Estimate + outside the log'"
+ ],
+ [
+  "累計の比較（人時）",
+  "Cumulative (hours)"
+ ],
+ [
+  "('F','実績','1F3A5F')",
+  "('F','Actual','1F3A5F')"
+ ],
+ [
+  "('AB','実績','1F3A5F')",
+  "('AB','Actual','1F3A5F')"
+ ],
+ [
+  "見積りと違ったら",
+  "If the size was wrong"
+ ],
+ [
+  "実際のサイズ（T列）を選ぶ",
+  "Choose Actual size (column T)"
+ ],
+ [
+  "終わってみて、見積りのサイズより大きかったか、小さかったときだけ。空欄は見積りどおりとみなす",
+  "Only if the finished task was bigger or smaller than its size. Empty = as estimated."
+ ],
+ [
+  "その月の時間（人時）を、担当者とプロジェクトコードごとに「工数実績」に入れる",
+  "Enter the hours of the month in Timesheet, by assignee and project code"
+ ],
+ [
+  "勤怠から写す。まとめ役が全員分を入れてよい。工数を管理しないなら不要",
+  "Copy them from your time system. One person can do it for everyone. Skip if you do not track hours."
+ ],
+ [
+  "業務台帳のB{R0}〜T{R0+len(SM)-1}を選び、Deleteキーで消す",
+  "In the Task Log, select B{R0}:T{R0+len(SM)-1} and press Delete"
+ ],
+ [
+  "「工数計画」にプロジェクト名・コード・確保工数を、「工数実績」に担当者とプロジェクトコードを入れる",
+  "Enter project names, codes and hours in Budget, and assignees and project codes in Timesheet"
+ ],
+ [
+  "業務台帳のB〜T列と、「設定」・工数の2シートの黄色のセルを、同じ位置に値だけ貼り付ける",
+  "Paste values only into the same cells: Task Log columns B:T and the yellow cells in Settings, Timesheet and Budget"
+ ],
+ [
+  "業務台帳のB〜T列と、ほかのシートの黄色のセルに入力する",
+  "Type in Task Log columns B:T or the yellow cells on other sheets"
+ ],
+ [
+  "['メンバーA'",
+  "['Member A'"
+ ],
+ [
+  "['メンバーB'",
+  "['Member B'"
+ ],
+ [
+  "['メンバーC'",
+  "['Member C'"
+ ],
+ [
+  "['メンバーD'",
+  "['Member D'"
  ]
 ]

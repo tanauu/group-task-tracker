@@ -58,6 +58,8 @@ Everything goes into the Task Log. Cell colors show what is needed.
 | Need meeting minutes? | Minutes (email text and table, chat text, attendance) |
 | Where do due dates pile up? | Gantt Chart (1 to 12 months) |
 | Who can take more work? | By Member (load for the next 4 weeks) |
+| Do we have enough hours? | Hours (budget, actual and year-end forecast; optional) |
+| Are we taking on too much? Are estimates right? | Compare (forecast, estimate and actual) |
 | What stops if someone is away? | Coverage (assignee x category) |
 | Which category struggles? | By Category |
 | Are we meeting targets? | Monthly KPI (OTD / FCA / FTR) |
@@ -66,13 +68,17 @@ Everything goes into the Task Log. Cell colors show what is needed.
 | Need a report? | Monthly Report (3 landscape A4 pages, for PDF) |
 
 <details>
-<summary>See Minutes, Gantt Chart and Cause Analysis</summary>
+<summary>See Minutes, Gantt Chart, Cause Analysis and Hours</summary>
 
 ![Minutes](docs/en/minutes.png)
 
 ![Gantt Chart](docs/en/gantt.png)
 
 ![Cause Analysis](docs/en/causes.png)
+
+![Hours](docs/en/hours.png)
+
+![Compare](docs/en/compare.png)
 
 </details>
 
@@ -89,9 +95,10 @@ The done date is the day the requester approved the work. Cancelled tasks are no
 ## Moving to a new version
 
 1. Open the blank file of the new version
-2. Copy columns B to S of the old Task Log and paste them into the same place, **values only**
+2. Copy columns B to T of the old Task Log and paste them into the same place, **values only**
+   - v2.0.0 has no column T (Actual size), so B to S is enough
    - From v1: paste columns B to P into the same place, and **Memo (column Q) into column S** (v2.0.0 added Cause 2 and Cause 3)
-3. Do the same for the yellow cells in Settings, **except the As-of date**
+3. Do the same for the yellow cells in Settings, Timesheet and Budget, **except the As-of date**
 
 See [CHANGELOG.md](CHANGELOG.md) (in Japanese) for changes. Do not use v1.0.0 to v1.3.0: alert colors do not show in Excel.
 
@@ -115,7 +122,7 @@ Do not edit the Excel files directly. Rebuild them from the script.
 ```
 pip install -r requirements.txt
 python build.py            # writes to dist/
-python tests/regression.py # tests dist/ (69 checks, needs LibreOffice)
+python tests/regression.py # tests dist/ (73 checks, needs LibreOffice)
 python build.py --release  # updates templates/
 ```
 
