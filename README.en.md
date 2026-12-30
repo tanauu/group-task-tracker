@@ -52,6 +52,8 @@ Everything goes into the Task Log. Cell colors show what is needed.
 
 ## What you can see
 
+Sheet tabs are colored by use: **blue = daily**, green = monthly review, orange = hours, gray = setup and help. Team members only need the blue ones.
+
 | Question | Sheet |
 |---|---|
 | What needs attention today? | Meeting (sorted by due date, with alerts) |
@@ -122,7 +124,7 @@ Do not edit the Excel files directly. Rebuild them from the script.
 ```
 pip install -r requirements.txt
 python build.py            # writes to dist/
-python tests/regression.py # tests dist/ (73 checks, needs LibreOffice)
+python tests/regression.py # tests dist/ (74 checks, needs LibreOffice)
 python build.py --release  # updates templates/
 ```
 

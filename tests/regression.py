@@ -26,12 +26,26 @@ def same(a, b):
     a = "" if a is None else a; b = "" if b is None else b
     return abs(a - b) < 1e-6 if isinstance(a, (int, float)) and isinstance(b, (int, float)) else a == b
 def mon(x, k): n = x.year * 12 + x.month - 1 + k; return D(n // 12, n % 12 + 1, 1)
-def sheets(wb):
-    k = "会議 台帳 議事 ガント 担当者 種別 偏り KPI 推移 原因 月報 予実 比較 工数 計画 設定 使い方".split()
-    if len(wb.worksheets) <= 13: k = [x for x in k if x not in ("予実", "比較", "工数", "計画")]   # v2.0.0以前
-    if len(wb.worksheets) <= 12: k.remove("偏り")   # v1.8.0以前
-    if len(wb.worksheets) == 11: k.remove("議事")   # v1.6.0以前
-    return dict(zip(k, wb.worksheets))
+NAMES = {
+    "会議": ("会議ビュー", "Meeting"),
+    "台帳": ("業務台帳", "Task Log"),
+    "議事": ("議事録", "Minutes"),
+    "ガント": ("ガントチャート", "Gantt Chart"),
+    "担当者": ("担当者別", "By Member"),
+    "種別": ("業務種別別", "By Category"),
+    "偏り": ("担当の偏り", "Coverage"),
+    "KPI": ("月次KPI", "Monthly KPI"),
+    "推移": ("推移グラフ", "Trends"),
+    "原因": ("原因分析", "Cause Analysis"),
+    "月報": ("月次報告", "Monthly Report"),
+    "予実": ("工数予実", "Hours"),
+    "比較": ("工数比較", "Compare"),
+    "工数": ("工数実績", "Timesheet"),
+    "計画": ("工数計画", "Budget"),
+    "設定": ("設定", "Settings"),
+    "使い方": ("使い方", "How to Use"),
+}
+def sheets(wb): return {k: wb[n] for k, v in NAMES.items() for n in v if n in wb.sheetnames}   # 並びが変わっても名前で探す
 
 
 # ---- 仮のデータ（300件）
@@ -373,6 +387,7 @@ check("B7", "台帳のA〜O列と設定の入力位置が登録済みの版と�
 n = {k: len(z._charts) for k, z in sheets(openpyxl.load_workbook(JA)).items() if z._charts}; check("B8", "グラフの数", n == {"担当者": 1, "種別": 2, "KPI": 4, "推移": 3, "原因": 1, "月報": 2, "予実": 3, "比較": 2}, n)
 dv = [d_ for d_ in s1["台帳"].data_validations.dataValidation]; cols = {re.match("[A-Z]+", str(d_.sqref))[0] for d_ in dv}; check("B9", "台帳の選択肢・日付の入力制限（B,C,E,F,G,H,I,J,K,L,M,O,P,Q,R,T）", set("BCEFGHIJKLMOPQRT") <= cols, cols)
 m = sheets(val[JA]); check("B10", "空欄版にサンプルが残っていない", all(m["台帳"][f"{c}{r}"].value is None for c in "BCDEHI" for r in range(5, 30)))
+od = "会議 台帳 議事 ガント 担当者 月報 KPI 推移 原因 種別 偏り 予実 比較 工数 計画 設定 使い方".split(); bad = [os.path.basename(p) for p, w in wbs.items() if [next(k for k, v in NAMES.items() if n in v) for n in w.sheetnames] != od or len(set(z.sheet_properties.tabColor.rgb for z in w)) != 4 or w.active.title != w.sheetnames[0]]; check("B12", "シートの並びと、タブの色4種類", not bad, bad)
 ex = [str(sheets(wbs[JAS])["会議"]["C2"].value), sheets(wbs[JAS])["設定"]["K25"].value, sheets(wbs[JA])["設定"]["K7"].value]; check("B11", "初期値（全員、基準日=TODAY()、KPI24か月）", ex == ["全員", "=TODAY()", 24], ex)
 shutil.rmtree(TMP, ignore_errors=True)
 print(f"\n{sum(map(bool, RES))}/{len(RES)} 合格"); sys.exit(not all(RES))

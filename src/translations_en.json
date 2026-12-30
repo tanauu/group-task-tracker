@@ -1280,10 +1280,6 @@
   "Figures as of the end of the month."
  ],
  [
-  "['月初','表示','月末','未完了','期限超過','新規','完了','平均LT','OTD件数','OTD','FCA件数','FCA','FTR件数','FTR']",
-  "['Start','Label','End','Open','Overdue','New','Done','Avg LT','OTD n','OTD','FCA n','FCA','FTR n','FTR']"
- ],
- [
   "# 1ページ目",
   "# page 1"
  ],
@@ -1314,10 +1310,6 @@
  [
   "('期限超過（月末）',",
   "('Overdue (month end)',"
- ],
- [
-  "('平均リードタイム（日）',",
-  "('Avg lead time (days)',"
  ],
  [
   "('遅れ・差戻し',",
@@ -3814,5 +3806,13 @@
  [
   "業務台帳は消さずに続けて使う。詳しい手順はGitHubの「運用手引き」",
   "Keep using the same Task Log. Set the year start in Budget and clear the closing month in Hours."
+ ],
+ [
+  "['月初','表示','月末','未完了','期限超過','新規','完了','OTD件数','OTD','FCA件数','FCA','FTR件数','FTR']",
+  "['Start','Label','End','Open','Overdue','New','Completed','OTD tasks','OTD','FCA tasks','FCA','FTR tasks','FTR']"
+ ],
+ [
+  "hrow('タブの色','青＝毎日使う、緑＝月次の管理、オレンジ＝工数の管理、灰色＝準備と説明','メンバーは青のシートだけ使えばよい')",
+  "hrow('Sheet tabs','Blue = daily, green = monthly review, orange = hours, gray = setup and help','Team members only need the blue sheets')"
  ]
 ]

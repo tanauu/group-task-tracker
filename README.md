@@ -32,6 +32,8 @@
 
 ## できること
 
+シートのタブは、使う場面で色を分けています。**青＝毎日使う**、緑＝月次の管理、オレンジ＝工数の管理、灰色＝準備と説明。メンバーは青のシートだけで足ります。
+
 | 知りたいこと | シート |
 |---|---|
 | 今日、何を確認すべきか | 会議ビュー（期限の早い順、アラートつき） |
@@ -105,7 +107,7 @@ Excelを直接直さず、スクリプトから作り直します。
 ```
 pip install -r requirements.txt
 python build.py            # dist/ に作成
-python tests/regression.py # dist/ を自動テスト（73項目、LibreOfficeが必要）
+python tests/regression.py # dist/ を自動テスト（74項目、LibreOfficeが必要）
 python build.py --release  # templates/ を更新
 ```
 

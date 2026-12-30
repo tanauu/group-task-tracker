@@ -577,7 +577,7 @@ mg('I1','J1','対象月',f(bold=True),Alignment(horizontal='right',vertical='cen
 mg('K1','L1',D(2026,12,1) if SAMPLE else f'=EDATE({BASE}-DAY({BASE})+1,-1)',f(bold=True,size=12),C,INP,'yyyy/mm',unlock=True)
 dv(Q,'K1',('対象月','報告する月の日付を入力（例: 2027/1/1）。空欄にせず、日付は月のどの日でもよい'),type='date',operator='greaterThan',formula1='36526',error='日付で入力してください（例: 2027/1/1）。')
 note(Q,'B2',f'=IF($AA$10>{BASE},"対象月がまだ始まっていません。",IF($AC$10={BASE},"月の途中のため、基準日（今日）までの集計です。","対象月の月末時点の集計です。"))')
-for c,h in zip(['AA','AB','AC','AD','AE','AF','AG','AH','AI','AJ','AK','AL','AM','AN'],['月初','表示','月末','未完了','期限超過','新規','完了','平均LT','OTD件数','OTD','FCA件数','FCA','FTR件数','FTR']): Q[c+'4']=h
+for c,h in zip(['AA','AB','AC','AD','AE','AF','AG','AI','AJ','AK','AL','AM','AN'],['月初','表示','月末','未完了','期限超過','新規','完了','OTD件数','OTD','FCA件数','FCA','FTR件数','FTR']): Q[c+'4']=h
 MB="'担当者別'!"
 NC=f'{r("AB")},"<>Cancelled"'
 for i in range(5,11):
@@ -585,17 +585,16 @@ for i in range(5,11):
     Q[f'AA{i}']=f'=EDATE(DATE(YEAR($K$1),MONTH($K$1),1),-{b})'; Q[f'AB{i}']=f'=TEXT(AA{i},"yyyy/mm")'; Q[f'AC{i}']=f'=IF(AA{i}>{BASE},EDATE(AA{i},1)-1,MIN({BASE},EDATE(AA{i},1)-1))'
     rq=f'{r("H")},">0",{r("H")},"<="&$AC{i}'
     lv=lambda ex:f'COUNTIFS({rq},{ex}{NC})-COUNTIFS({rq},{r("L")},">0",{r("L")},"<="&$AC{i},{ex}{NC})-COUNTIFS({rq},{r("L")},"",{r("AB")},"Completed"{","+ex.rstrip(",") if ex else ""})'
-    dn=f'{r("AB")},"Completed",{r("L")},">="&$AA{i},{r("L")},"<="&$AC{i}'; lt=f'{r("H")},">0",{dn}'
+    dn=f'{r("AB")},"Completed",{r("L")},">="&$AA{i},{r("L")},"<="&$AC{i}'
     Q[f'AD{i}']='='+lv(''); Q[f'AE{i}']='='+lv(f'{r("U")},"<"&$AC{i},')
     Q[f'AF{i}']=f'=COUNTIFS({r("H")},">="&$AA{i},{r("H")},"<="&$AC{i},{NC})'; Q[f'AG{i}']=f'=COUNTIFS({dn})'
-    Q[f'AH{i}']=f'=IF(COUNTIFS({lt})=0,"-",(SUMIFS({r("L")},{lt})-SUMIFS({r("H")},{lt}))/COUNTIFS({lt}))'
     for (n,v),j,m in zip((('AI','AJ'),('AK','AL'),('AM','AN')),'XYZ','UIL'):
         q=f'{r(m)},">="&$AA{i},{r(m)},"<"&EDATE($AA{i},1)'
         Q[f'{n}{i}']=f'=COUNTIFS({r(j)},"○",{q})+COUNTIFS({r(j)},"×",{q})'; Q[f'{v}{i}']=f'=IF({n}{i}=0,"-",COUNTIFS({r(j)},"○",{q})/{n}{i})'
 # 1ページ目
 sec(3,'1. 月間実績')
-for k,(t,c,nf,co) in enumerate([('新規業務','AF','0',NAVY),('完了業務','AG','0',NAVY),('未完了業務（月末）','AD','0',NAVY),('期限超過（月末）','AE','0',RED[1]),('平均リードタイム（日）','AH','0.0',NAVY),('遅れ・差戻し',None,'0',AMB[1])]):
-    a,b='BDFHJL'[k],'CEGIKM'[k]
+for k,(t,c,nf,co) in enumerate([('新規業務','AF','0',NAVY),('完了業務','AG','0',NAVY),('未完了業務（月末）','AD','0',NAVY),('期限超過（月末）','AE','0',RED[1]),('遅れ・差戻し',None,'0',AMB[1])]):
+    a,b='BDFHK'[k],'CEGJM'[k]
     mg(f'{a}4',f'{b}4',t,f(size=9,color='475467'),C,GREY)
     mg(f'{a}5',f'{b}5',f'={c}10' if c else f'=COUNT({r("AJ")})',f(bold=True,size=20,color=co),C,None,nf)
     mg(f'{a}6',f'{b}6',f'=IF(AND(ISNUMBER({c}9),ISNUMBER({c}10)),"前月 "&TEXT({c}9,"{nf}")&"（"&TEXT({c}10-{c}9,"+{nf};-{nf};±0")&"）","前月 "&{c}9)' if c else '一覧は3を参照',f(size=9,color=SL),C)
@@ -1100,7 +1099,7 @@ for w_,h_ in ((X,1),(XA,0),(XP,1)):
 XA.print_title_rows='4:4'; X.print_area='A1:V50'
 for k_,w_ in enumerate((X,XA,XP)): wb.move_sheet(w_,offset=wb.index(S)-wb.index(w_))
 # ---- 3つの比較（予測・受け入れた業務の見積り・実績）
-W=wb.create_sheet('工数比較'); W.sheet_view.showGridLines=False
+W=W_=wb.create_sheet('工数比較'); W.sheet_view.showGridLines=False
 put(XP,'H2','差がこの割合を超えたら、色で知らせます。',f(color=SL,size=9),PL)
 XP.merge_cells('L2:N2'); put(XP,'L2','1日の工数（時間）',f(bold=True),RT); put(XP,'O2',8,f(bold=True),C,INP,'0.0#',1); XP['O2'].protection=U_
 dv(XP,'O2',('1日の工数','サイズの日数を人時に直すときに使う'),type='decimal',operator='between',formula1='1',formula2='24',error='1〜24の数字で入力してください。')
@@ -1205,6 +1204,7 @@ hrow('青','状況に応じて入力する','着手したら次アクション�
 hrow('白','任意。空欄でもよい','優先度は「中」、サイズは「M」として扱う')
 hrow('オレンジ','入力もれ。今すぐ入力する','In Progressなのに次アクションが空欄、など',fl=ORG)
 hrow('灰色','入力しない（自動）','計算結果。ロックされているので、消える心配はない',fl=GREY)
+hrow('タブの色','青＝毎日使う、緑＝月次の管理、オレンジ＝工数の管理、灰色＝準備と説明','メンバーは青のシートだけ使えばよい')
 hsec('3. アラートが出たら','意味','やること','開く','3. アラート')
 hrow('期限超過','期限を過ぎても終わっていない','終わっていれば完了日を入れる。終わっていなければ、依頼者と相談して調整後の期限を入れる',T,*RED)
 hrow('本日期限／期限間近','今日が期限／期限まで残りわずか（日数は設定で変更）','間に合うかを会議で確認する。難しければ、期限を過ぎる前に相談する',V,*AMB)
@@ -1303,4 +1303,10 @@ for w in wb:
             n=sum(max(1,math.ceil(sum(2.35 if ord(ch)>255 else 1.2 for ch in ln)*c.font.sz/10/W)) for ln in c.value.split(chr(10)))
             h=n*c.font.sz*1.45+4
             if h>(w.row_dimensions[c.row].height or 15)+2.5: w.row_dimensions[c.row].height=h
+# シートの並びとタブの色：毎日使う（青）、月次の管理（緑）、工数の管理（オレンジ）、準備・説明（灰色）
+GRP=[('2F6FBF',[V,T,MI,Z,M]),('3A9D6B',[Q,K,G,PA,Y,CO]),('E08E2B',[X,W_,XA,XP]),('98A2B3',[S,H])]
+wb._sheets=[w for _,g in GRP for w in g]; assert len(wb._sheets)==len(set(wb.sheetnames))==17
+for co,g in GRP:
+    for w in g: w.sheet_properties.tabColor=co
+wb.active=0
 wb.save(os.environ['TRACKER_OUT'])
