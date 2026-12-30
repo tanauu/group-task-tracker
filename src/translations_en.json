@@ -176,10 +176,6 @@
   "This month: OTD / FCA / FTR"
  ],
  [
-  "遅れ・差戻しの原因\\n（該当時に必須）",
-  "Cause of delay / rework\\n(if any)"
- ],
- [
   "「設定」の依頼者に追加してください。",
   "Add this requester in the Settings sheet first."
  ],
@@ -1696,10 +1692,6 @@
   "Filters by month of the effective due date. This month is included."
  ],
  [
-  "黄色のセルで切り替えられます。台帳で原因を選んだ業務の件数です（Cancelledは除く）。",
-  "Change the yellow cells to filter. Counts tasks with a cause in the Task Log (Cancelled excluded)."
- ],
- [
   "累積比率",
   "Cumulative"
  ],
@@ -1733,7 +1725,7 @@
  ],
  [
   "\"0%\")&\"）\"",
-  "\"0%\")&\" of tasks)\""
+  "\"0%\")&\" in total)\""
  ],
  [
   "件数が10件未満のため、順位は参考程度に見てください。",
@@ -1757,7 +1749,7 @@
  ],
  [
   "遅れ・差戻しの原因（件数と累積比率）",
-  "Causes of delay and rework (tasks and cumulative share)"
+  "Causes of delay and rework (count and cumulative share)"
  ],
  [
   "重点の原因",
@@ -2248,10 +2240,6 @@
   "Clearing the sample"
  ],
  [
-  "業務台帳のB{R0}〜Q{R0+len(SM)-1}を選び、Deleteキーで消す",
-  "In the Task Log, select B{R0}:Q{R0+len(SM)-1} and press Delete"
- ],
- [
   "業務No.は残す。行ごと削除しない",
   "Keep the Task No. Do not delete whole rows."
  ],
@@ -2272,10 +2260,6 @@
   "Moving to a new version"
  ],
  [
-  "業務台帳のB〜Q列と、「設定」の黄色のセルを、同じ位置に値だけ貼り付ける",
-  "Paste values only into the same cells: Task Log columns B:Q and the yellow cells in Settings"
- ],
- [
   "「設定」の基準日は貼り付けない（毎日変わる数式が消えるため）",
   "Do not paste over the As-of date in Settings. It holds a formula that updates daily."
  ],
@@ -2294,10 +2278,6 @@
  [
   "自動計算のセルはロックされている",
   "Calculated cells are locked"
- ],
- [
-  "業務台帳のB〜Q列と、ほかのシートの黄色のセルに入力する",
-  "Type in Task Log columns B:Q or the yellow cells on other sheets"
  ],
  [
   "並べ替えできない",
@@ -3158,5 +3138,121 @@
  [
   "\"【議事録】\"&IF(",
   "\"[Minutes] \"&IF("
+ ],
+ [
+  "遅れ・差戻しの主な原因\\n（該当時に必須）",
+  "Main cause of delay / rework\\n(if any)"
+ ],
+ [
+  "原因2\\n（任意）",
+  "Cause 2\\n(optional)"
+ ],
+ [
+  "原因3\\n（任意）",
+  "Cause 3\\n(optional)"
+ ],
+ [
+  "議事録用",
+  "Minutes key"
+ ],
+ [
+  "原因の数",
+  "Cause count"
+ ],
+ [
+  "黄色のセルで切り替えられます。1業務に原因が2つあれば、それぞれ1件と数えます（Cancelledは除く）。",
+  "Change the yellow cells to filter. A task with two causes counts once for each (Cancelled excluded)."
+ ],
+ [
+  "業務台帳のB{R0}〜S{R0+len(SM)-1}を選び、Deleteキーで消す",
+  "In the Task Log, select B{R0}:S{R0+len(SM)-1} and press Delete"
+ ],
+ [
+  "業務台帳のB〜S列と、「設定」の黄色のセルを、同じ位置に値だけ貼り付ける",
+  "Paste values only into the same cells: Task Log columns B:S and the yellow cells in Settings"
+ ],
+ [
+  "業務台帳のB〜S列と、ほかのシートの黄色のセルに入力する",
+  "Type in Task Log columns B:S or the yellow cells on other sheets"
+ ],
+ [
+  "原因の重複",
+  "Duplicate cause"
+ ],
+ [
+  "同じ原因を2回以上選んでいる",
+  "The same cause is chosen more than once"
+ ],
+ [
+  "オレンジのセルを消すか、別の原因に変える",
+  "Clear the orange cell or choose another cause"
+ ],
+ [
+  "v1からの移し替え",
+  "Moving from v1"
+ ],
+ [
+  "v1は原因の列が1つ。B〜P列はそのまま、メモ（Q列）はS列に貼り付ける",
+  "v1 has one cause column. Paste B:P as they are, and Memo (column Q) into column S"
+ ],
+ [
+  "Q列とR列（原因2・原因3）は空欄のままでよい",
+  "Columns Q and R (Cause 2 and Cause 3) can stay empty"
+ ],
+ [
+  "完了日は、依頼者がOKした日。入れると自動でCompletedになる。遅れや差戻しがあれば原因も選ぶ（3つまで。いちばん大きいものを「主な原因」に）",
+  "Done date is the day the requester approved it. The task becomes Completed automatically. If it was late or reworked, choose up to 3 causes, with the biggest one as the main cause."
+ ],
+ [
+  "'主な原因','期限変更・遅れ・差戻しがあった業務だけ選ぶ。原因が複数あるときは、いちばん大きいものをここに'",
+  "'Main cause','Only for tasks with a changed date, delay or rework. If there are several causes, put the biggest one here'"
+ ],
+ [
+  "('原因2','ほかにも原因があるときだけ選ぶ')",
+  "('Cause 2','Only if there is another cause')"
+ ],
+ [
+  "('原因3','ほかにも原因があるときだけ選ぶ')",
+  "('Cause 3','Only if there is another cause')"
+ ],
+ [
+  "数える原因",
+  "Causes to count"
+ ],
+ [
+  "すべての原因",
+  "All causes"
+ ],
+ [
+  "主な原因だけ",
+  "Main cause only"
+ ],
+ [
+  "すべて＝原因2・原因3も1件ずつ数える",
+  "All causes = Cause 2 and Cause 3 are counted too"
+ ],
+ [
+  "\"対象の業務：\"&COUNTIFS({r(\"AK\")},\">0\",{pq})&\"件\"",
+  "\"Tasks: \"&COUNTIFS({r(\"AK\")},\">0\",{pq})"
+ ],
+ [
+  "),\"\",\"、\"&{X(c)})'",
+  "),\"\",\", \"&{X(c)})'"
+ ],
+ [
+  "PA,c+'7',h",
+  "PA,c+'7',{'Tasks':'Count'}.get(h,h)"
+ ],
+ [
+  "head(K,'M5','件数'",
+  "head(K,'M5','Count'"
+ ],
+ [
+  "th_('F34','F34','件数')",
+  "th_('F34','F34','Count')"
+ ],
+ [
+  "   # 同じ原因は1回だけ",
+  ""
  ]
 ]

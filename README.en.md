@@ -89,14 +89,15 @@ The done date is the day the requester approved the work. Cancelled tasks are no
 ## Moving to a new version
 
 1. Open the blank file of the new version
-2. Copy columns B to Q of the old Task Log and paste them into the same place, **values only**
+2. Copy columns B to S of the old Task Log and paste them into the same place, **values only**
+   - From v1: paste columns B to P into the same place, and **Memo (column Q) into column S** (v2.0.0 added Cause 2 and Cause 3)
 3. Do the same for the yellow cells in Settings, **except the As-of date**
 
 See [CHANGELOG.md](CHANGELOG.md) (in Japanese) for changes. Do not use v1.0.0 to v1.3.0: alert colors do not show in Excel.
 
 ## Good to know
 
-- Limits: 1,000 tasks, 20 categories, 15 causes, and 50 open tasks in the Gantt Chart
+- Limits: 1,000 tasks, 20 categories, 15 causes (up to 3 per task), and 50 open tasks in the Gantt Chart
 - Sheets are protected to keep the formulas safe. There is no password (Review > Unprotect Sheet)
 - When several people have the file open, changing a filter such as the assignee changes it for everyone
 - Attendance and notes in Minutes stay until you change them. The task list changes every day, so send the minutes the same day
@@ -114,7 +115,7 @@ Do not edit the Excel files directly. Rebuild them from the script.
 ```
 pip install -r requirements.txt
 python build.py            # writes to dist/
-python tests/regression.py # tests dist/ (65 checks, needs LibreOffice)
+python tests/regression.py # tests dist/ (69 checks, needs LibreOffice)
 python build.py --release  # updates templates/
 ```
 
