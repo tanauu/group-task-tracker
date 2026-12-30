@@ -93,7 +93,7 @@ Excelを直接直さず、スクリプトから作り直します。
 ```
 pip install -r requirements.txt
 python build.py            # dist/ に作成
-python tests/regression.py # dist/ を自動テスト（64項目、LibreOfficeが必要）
+python tests/regression.py # dist/ を自動テスト（65項目、LibreOfficeが必要）
 python build.py --release  # templates/ を更新
 ```
 

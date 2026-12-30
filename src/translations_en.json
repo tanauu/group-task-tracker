@@ -2820,10 +2820,6 @@
   "\"None\""
  ],
  [
-  "【議事録】グループ業務 会議 ",
-  "[Minutes] Group task meeting "
- ],
- [
   "お疲れさまです。本日の会議の議事録を共有します。担当業務の内容と期日をご確認ください。",
   "Hi all, here are the minutes of our meeting. Please check the details and dates of your tasks."
  ],
@@ -2916,10 +2912,6 @@
   "\"\",\" (by \"&TEXT({ix(\"O\",\"U\")},\"m/d\")&\")\")"
  ],
  [
-  "mrow(8,'件名'",
-  "mrow(8,'Subject'"
- ],
- [
   "次アクションは、次の一手だけを短く書く。この文がそのまま議事録に載る。経緯はメモに書く",
   "Keep Next action to the next step only. It goes into the minutes as written. Put background in Memo."
  ],
@@ -2948,10 +2940,6 @@
   "Minutes show old notes"
  ],
  [
-  "# 5〜6行=書く欄、10行〜のA〜H列=メール用の本文と表、J〜M列=参加者、N列=チャット用の文章",
-  "# layout"
- ],
- [
   "# 参加者：名前は「設定」から。W=参加した担当者 X=欠席の担当者 Y=参加した依頼者（1行ずつつなげていく）",
   "# attendance"
  ],
@@ -2978,10 +2966,6 @@
  [
   "　欠席：",
   "   Absent: "
- ],
- [
-  "mrow(12,'参加者'",
-  "mrow(12,'Attendees'"
  ],
  [
   "参加者：",
@@ -3146,5 +3130,33 @@
  [
   "表とグラフには「設定」の原因がすべて出ます（まだ使っていない原因は0件）。",
   "The table and chart show every cause in Settings (0 if not used yet)."
+ ],
+ [
+  "# 左から A〜D列=出席、F〜M列=書く欄（5〜10行）とメール用の本文と表（14行〜）、Z列=チャット用の文章。O〜Y列は非表示の計算列",
+  "# layout"
+ ],
+ [
+  "put(MI,'A2','議事録'",
+  "put(MI,'A2','Minutes'"
+ ],
+ [
+  "   # n行分をまとめて1つの欄にする",
+  ""
+ ],
+ [
+  "mrow(12,'件名'",
+  "mrow(12,'Subject'"
+ ],
+ [
+  "mrow(16,'参加者'",
+  "mrow(16,'Attendees'"
+ ],
+ [
+  "mrow(5,'件名の会議名','グループ業務 会議'",
+  "mrow(5,'Meeting name','Group task meeting'"
+ ],
+ [
+  "\"【議事録】\"&IF(",
+  "\"[Minutes] \"&IF("
  ]
 ]

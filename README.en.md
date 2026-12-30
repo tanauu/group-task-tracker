@@ -114,7 +114,7 @@ Do not edit the Excel files directly. Rebuild them from the script.
 ```
 pip install -r requirements.txt
 python build.py            # writes to dist/
-python tests/regression.py # tests dist/ (64 checks, needs LibreOffice)
+python tests/regression.py # tests dist/ (65 checks, needs LibreOffice)
 python build.py --release  # updates templates/
 ```
 

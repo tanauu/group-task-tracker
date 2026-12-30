@@ -138,7 +138,7 @@ for i in range(R0,R1+1):
      f'=IF($Y{i}="","",IF(OR($E{i}="",COUNTIF(設定!$E$6:$E$25,$E{i})=0),"§未",$E{i}))',
      f'=IF(OR($Y{i}="",$C{i}=""),"",IF(COUNTIF(設定!$C$6:$C$35,$C{i})=0,"§外",$C{i}))',
      f'=IF(OR($Y{i}="",$Y{i}="Cancelled"),"",IF(OR(AND($U{i}="×",$R{i}>={RP}$AA$10,$R{i}<={RP}$AC$10),AND($V{i}="×",$I{i}>={RP}$AA$10,$I{i}<={RP}$AC$10),AND($W{i}="×",$L{i}>={RP}$AA$10,$L{i}<={RP}$AC$10)),N($R{i})+ROW()/100000,""))',
-     f'=IF(OR($Y{i}="",$Y{i}="Cancelled"),"",IF($Y{i}="Completed",IF(AND(N($L{i})>={MIN}$V$2,N($L{i})<={BASE}),$L{i}+ROW()/100000,""),IF(AND(N($H{i})>={MIN}$V$2,N($H{i})<={BASE}),1000000+IF($R{i}="",99999,$R{i})+ROW()/100000,IF(OR({MIN}$C$2<>"要対応だけ",$T{i}<>"",$F{i}="高",N($S{i})<=7),2000000+IF($R{i}="",99999,$R{i})+ROW()/100000,""))))']
+     f'=IF(OR($Y{i}="",$Y{i}="Cancelled"),"",IF($Y{i}="Completed",IF(AND(N($L{i})>={MIN}$V$2,N($L{i})<={BASE}),$L{i}+ROW()/100000,""),IF(AND(N($H{i})>={MIN}$V$2,N($H{i})<={BASE}),1000000+IF($R{i}="",99999,$R{i})+ROW()/100000,IF(OR({MIN}$H$2<>"要対応だけ",$T{i}<>"",$F{i}="高",N($S{i})<=7),2000000+IF($R{i}="",99999,$R{i})+ROW()/100000,""))))']
     for j,v in enumerate(fm):
         c=T.cell(i,18+j,v); c.font=f(color='475467'); c.fill=fill(GREY); c.border=BD; c.alignment=C
     T.cell(i,18).number_format=DF; T.cell(i,19).number_format='0'
@@ -729,7 +729,7 @@ Z.page_setup.orientation='landscape'; Z.page_setup.paperSize=9; Z.page_setup.fit
 # ---- 会議ビュー
 V.merge_cells('A2:B2'); put(V,'A2','担当者',f(bold=True),C); put(V,'C2','全員',f(bold=True,size=11),C,INP,bd=1)
 dv(V,'C2',type='list',formula1=lst('C',5,NM+1),error=PICK); note(V,'D2','← 黄色のセルで担当者を選べます。業務の更新は、一覧の右端の「開く」から行います。')
-V.merge_cells('K2:N2'); put(V,'K2','=HYPERLINK("#\'議事録\'!C5","会議の後：議事録を作る →")',f(bold=True,color='1D5FBF'),C,'E8F0FB',bd=1)
+V.merge_cells('K2:N2'); put(V,'K2','=HYPERLINK("#\'議事録\'!A5","会議の後：議事録を作る →")',f(bold=True,color='1D5FBF'),C,'E8F0FB',bd=1)
 for x in 'LMN': V[f'{x}2'].border=BD
 V.merge_cells('E1:F1'); put(V,'E1','入力する',f(bold=True,size=9),C,INP,bd=1); V['F1'].border=BD
 V.merge_cells('G1:H1'); put(V,'G1','入力しない（自動）',f(bold=True,size=9,color='475467'),C,'DDE1E7',bd=1); V['H1'].border=BD
@@ -785,48 +785,51 @@ V.conditional_formatting.add(f'A8:N{last}',FormulaRule(formula=['AND($O8<>"",$P8
 V.conditional_formatting.add(f'A8:N{last}',FormulaRule(formula=['$O8<>""'],fill=fill(GREY)))
 for x in 'OPQRST': V.column_dimensions[x].hidden=True; V.freeze_panes='A8'
 # ---- 議事録（並びは台帳のAH列：完了→新規→継続。長い文は会議ビューと同じ方法で下の行に続ける）
-# 5〜6行=書く欄、10行〜のA〜H列=メール用の本文と表、J〜M列=参加者、N列=チャット用の文章
+# 左から A〜D列=出席、F〜M列=書く欄（5〜10行）とメール用の本文と表（14行〜）、Z列=チャット用の文章。O〜Y列は非表示の計算列
 MI=wb.create_sheet('議事録'); MI.sheet_view.showGridLines=False
 MW=[('区分',9),('業務No.',10),('業務内容',38),('担当者',13),('期限',10),('今の状況',18),('決定事項・次アクション',46),('次の期日',10)]
-for (h,w_),x in zip(MW,'ABCDEFGH'): MI.column_dimensions[x].width=w_
-MI.column_dimensions['I'].width=3; MI.column_dimensions['N'].width=110
-for x,w_ in zip('JKLM',(6,18,6,18)): MI.column_dimensions[x].width=w_
-M0,MN=18,120; M1=M0+MN-1; AH=r("AH"); NT=f'COUNT({AH})'
+for (h,w_),x in zip(MW,'FGHIJKLM'): MI.column_dimensions[x].width=w_
+MI.column_dimensions['E'].width=3; MI.column_dimensions['N'].width=3; MI.column_dimensions['Z'].width=110
+for x,w_ in zip('ABCD',(6,18,6,18)): MI.column_dimensions[x].width=w_
+M0,MN=22,120; M1=M0+MN-1; AH=r("AH"); NT=f'COUNT({AH})'
 WK,WL='月火水木金土日',1
 KL,KR,KC='（','）','、'
 MD=f'TEXT({BASE},"m/d")&"{KL}"&MID("{WK}",(WEEKDAY({BASE},2)-1)*{WL}+1,{WL})&"{KR}"'
 note(MI,'A1','① 出席と黄色の欄を直す　② 青いボタンを押して範囲を選ぶ　③ Ctrl+Cでコピーし、メールかチャットに貼り付ける（PDFは、印刷の設定で「選択した部分を印刷」を選ぶ）')
-MI.merge_cells('A2:B2'); put(MI,'A2','載せる業務',f(bold=True),RT); put(MI,'C2','未完了すべて',f(bold=True),C,INP,bd=1)
-MI.merge_cells('D2:E2'); put(MI,'D2','前回の会議日',f(bold=True),RT); put(MI,'F2',None,f(bold=True),C,INP,nf=DF,bd=1)
-MI['V2']=f'=IF(ISNUMBER($F$2),$F$2,WORKDAY({BASE},-1,設定!$N$5:$N$44))'
-dv(MI,'C2',('載せる業務','「要対応だけ」は、アラートあり・優先度「高」・期限まで7日以内。会議中に更新してアラートが消えた業務は載らなくなる'),type='list',formula1='"未完了すべて,要対応だけ"',error=PICK)
-dv(MI,'F2',('前回の会議日','空欄なら前の営業日。会議が空いたときだけ入力し、次の会議では消す'),type='date',operator='greaterThan',formula1='36526',error='日付で入力してください（例: 2026/12/28）。')
-MI.merge_cells('G2:H2'); btn=lambda a,rg,t:put(MI,a,f'=HYPERLINK("#\'{MI.title}\'!{rg},"{t}")',f(bold=True,color='FFFFFF'),C,'1D5FBF',bd=1)
-btn('G2',f'A10:H"&MAX({M0},{M0-1}+COUNT($P${M0}:$P${M1}))','メール用の本文と表を選ぶ'); MI['H2'].border=BD
-MI.merge_cells('J2:M2'); btn('J2',f'N10:N"&MIN({M1},{M0-1}+MAX(1,{NT}))','チャット用の文章を選ぶ')
-for x in 'KLM': MI[f'{x}2'].border=BD
-note(MI,'A3',f'=IF({NT}>MAX($P${M0}:$P${M1}),"表に載せきれない業務があります。「要対応だけ」に切り替えてください。","内容は毎日変わります。会議のたびに、その日のうちに送るか残してください。")')
-MI.row_dimensions[2].height=26
+put(MI,'A2','議事録',f(bold=True,size=16,color=NAVY),PL)
+MI.merge_cells('F2:G2'); put(MI,'F2','載せる業務',f(bold=True),RT); put(MI,'H2','未完了すべて',f(bold=True),C,INP,bd=1)
+MI.merge_cells('I2:J2'); put(MI,'I2','前回の会議日',f(bold=True),RT); put(MI,'K2',None,f(bold=True),C,INP,nf=DF,bd=1)
+MI['V2']=f'=IF(ISNUMBER($K$2),$K$2,WORKDAY({BASE},-1,設定!$N$5:$N$44))'
+dv(MI,'H2',('載せる業務','「要対応だけ」は、アラートあり・優先度「高」・期限まで7日以内。会議中に更新してアラートが消えた業務は載らなくなる'),type='list',formula1='"未完了すべて,要対応だけ"',error=PICK)
+dv(MI,'K2',('前回の会議日','空欄なら前の営業日。会議が空いたときだけ入力し、次の会議では消す'),type='date',operator='greaterThan',formula1='36526',error='日付で入力してください（例: 2026/12/28）。')
+btn=lambda a,z,rg,t:(MI.merge_cells(f'{a}:{z}'),[setattr(c_,'border',BD) for c_ in MI[f'{a}:{z}'][0]],put(MI,a,f'=HYPERLINK("#\'{MI.title}\'!{rg},"{t}")',f(bold=True,color='FFFFFF'),C,'1D5FBF',bd=1))
+btn('F3','H3',f'F14:M"&MAX({M0},{M0-1}+COUNT($P${M0}:$P${M1}))','メール用の本文と表を選ぶ'); btn('I3','K3',f'Z14:Z"&MIN({M1},{M0-1}+MAX(1,{NT}))','チャット用の文章を選ぶ')
+MI.merge_cells('L2:M3'); put(MI,'L2',f'=IF({NT}>MAX($P${M0}:$P${M1}),"表に載せきれない業務があります。「要対応だけ」に切り替えてください。","内容は毎日変わります。会議のたびに、その日のうちに送るか残してください。")',f(size=9,color=SL),LW)
+MI.row_dimensions[2].height=28; MI.row_dimensions[3].height=28
 def bar_(a,b,t): MI.merge_cells(f'{a}:{b}'); put(MI,a,t,f(bold=True,color='FFFFFF'),PL,NAVY)
-bar_('A4','H4','書く欄（業務のことは台帳から入るので、書かなくてよい）'); bar_('A7','H7','メール用（自動で作成）'); put(MI,'N7','チャット用（自動で作成）',f(bold=True,color='FFFFFF'),PL,NAVY)
-def mrow(i,t,v,yl,h):
-    MI.merge_cells(f'A{i}:B{i}'); MI.merge_cells(f'C{i}:H{i}')
-    for x in 'ABCDEFGH': MI[f'{x}{i}'].border=BD
-    put(MI,f'A{i}',t,f(bold=True),LW,GREY,bd=1); put(MI,f'C{i}',v,f(),LW,INP if yl else None,bd=1); MI.row_dimensions[i].height=h
+bar_('F4','M4','書く欄（業務のことは台帳から入るので、書かなくてよい）'); bar_('F11','M11','メール用（自動で作成）'); put(MI,'Z11','チャット用（自動で作成）',f(bold=True,color='FFFFFF'),PL,NAVY)
+for i_ in (4,11): MI.row_dimensions[i_].height=24
+def mrow(i,t,v,yl,h,n=1):   # n行分をまとめて1つの欄にする
+    e_=i+n-1
+    for x in 'FGHIJKLM':
+        for q in range(i,e_+1): MI[f'{x}{q}'].border=BD
+    MI.merge_cells(f'F{i}:G{e_}'); MI.merge_cells(f'H{i}:M{e_}')
+    put(MI,f'F{i}',t,f(bold=True),LW,GREY,bd=1); put(MI,f'H{i}',v,f(),LW,INP if yl else None,bd=1)
+    for q in range(i,e_+1): MI.row_dimensions[q].height=h
 from openpyxl.formatting.rule import Rule
 from openpyxl.styles.differential import DifferentialStyle
 from openpyxl.styles.numbers import NumberFormat
 # 参加者：名前は「設定」から。W=参加した担当者 X=欠席の担当者 Y=参加した依頼者（1行ずつつなげていく）
-for a,b,t in (('J','K','出席：担当者'),('L','M','出席：依頼者')): bar_(f'{a}4',f'{b}4',t)
+for a,b,t in (('A','B','出席：担当者'),('C','D','出席：依頼者')): bar_(f'{a}4',f'{b}4',t)
 for i in range(5,5+NM):
     k=i==5
-    put(MI,f'J{i}','☑',f(size=13),C); put(MI,f'L{i}','☐',f(size=13),C)
-    put(MI,f'K{i}',f'=IF(設定!$C${i+1}="","",設定!$C${i+1})',f(),PL); put(MI,f'M{i}',f'=IF(設定!$A${i}="","",設定!$A${i})',f(),PL)
+    put(MI,f'A{i}','☑',f(size=13),C); put(MI,f'C{i}','☐',f(size=13),C)
+    put(MI,f'B{i}',f'=IF(設定!$C${i+1}="","",設定!$C${i+1})',f(),PL); put(MI,f'D{i}',f'=IF(設定!$A${i}="","",設定!$A${i})',f(),PL)
     pv=lambda x:'' if k else f'{x}{i-1}&'
-    MI[f'W{i}']=f'={pv("W")}IF(AND($K{i}<>"",$J{i}="☑"),"{KC}"&$K{i},"")'
-    MI[f'X{i}']=f'={pv("X")}IF(AND($K{i}<>"",$J{i}<>"☑"),"{KC}"&$K{i},"")'
-    MI[f'Y{i}']=f'={pv("Y")}IF(AND($M{i}<>"",$L{i}="☑",COUNTIFS($K$5:$K${4+NM},$M{i},$J$5:$J${4+NM},"☑")=0),"{KC}"&$M{i},"")'
-for a,b in (('J','K'),('L','M')):
+    MI[f'W{i}']=f'={pv("W")}IF(AND($B{i}<>"",$A{i}="☑"),"{KC}"&$B{i},"")'
+    MI[f'X{i}']=f'={pv("X")}IF(AND($B{i}<>"",$A{i}<>"☑"),"{KC}"&$B{i},"")'
+    MI[f'Y{i}']=f'={pv("Y")}IF(AND($D{i}<>"",$C{i}="☑",COUNTIFS($B$5:$B${4+NM},$D{i},$A$5:$A${4+NM},"☑")=0),"{KC}"&$D{i},"")'
+for a,b in (('A','B'),('C','D')):
     g=f'{a}5:{b}{4+NM}'
     MI.conditional_formatting.add(f'{a}5:{a}{4+NM}',Rule(type='expression',formula=[f'${b}5=""'],dxf=DifferentialStyle(font=Font(color='FFFFFF'),numFmt=NumberFormat(numFmtId=190,formatCode=';;;'))))
     MI.conditional_formatting.add(f'{a}5:{a}{4+NM}',FormulaRule(formula=[f'${b}5<>""'],fill=fill(INP),border=BD))
@@ -835,22 +838,23 @@ for a,b in (('J','K'),('L','M')):
     dv(MI,f'{a}5:{a}{4+NM}',('出席','☑＝出席、☐＝欠席。前回の内容が残るので、変わった人だけ直す'),type='list',formula1='"☑,☐"',error=PICK)
 LS_=4+NM; cutk=lambda x:f'MID({x},{len(KC)+1},2000)'
 PT=f'=IF($W${LS_}&$Y${LS_}="","なし",IF($W${LS_}="","",{cutk(f"$W${LS_}")})&IF($Y${LS_}="","",IF($W${LS_}="","","{KC}")&{cutk(f"$Y${LS_}")}&"{KL}依頼者{KR}"))&IF($X${LS_}="","","　欠席："&{cutk(f"$X${LS_}")})'
-FD=[('決定事項・共有事項',5,14,50),('相談・未決事項',6,15,50)]
-for t,a,b,h in FD: mrow(a,t,None,True,h); mrow(b,t,f'=IF($C${a}="","なし",$C${a})',False,h)
-mrow(8,'件名',f'="【議事録】グループ業務 会議 "&{MD}',False,26)
-MI.merge_cells('A10:H10'); GR='お疲れさまです。本日の会議の議事録を共有します。担当業務の内容と期日をご確認ください。'
-put(MI,'A10',GR,f(),PL); MI.row_dimensions[10].height=26
-mrow(11,'会議日',f'=TEXT({BASE},"yyyy/")&{MD}',False,22)
+mrow(5,'件名の会議名','グループ業務 会議',True,24)
+FD=[('決定事項・共有事項',6,18,50,3),('相談・未決事項',9,19,50,2)]
+for t,a,b,h,n in FD: mrow(a,t,None,True,24,n); mrow(b,t,f'=IF($H${a}="","なし",$H${a})',False,h)
+mrow(12,'件名',f'="【議事録】"&IF(TRIM($H$5)="","",TRIM($H$5)&" ")&TEXT({BASE},"yyyy/")&{MD}',False,26)
+MI.merge_cells('F14:M14'); GR='お疲れさまです。本日の会議の議事録を共有します。担当業務の内容と期日をご確認ください。'
+put(MI,'F14',GR,f(),PL); MI.row_dimensions[14].height=26
+mrow(15,'会議日',f'=TEXT({BASE},"yyyy/")&{MD}',False,22)
 al2=lambda x:f'COUNTIFS({r("T")},"{x}")'
 ST_=f'"未完了 "&(COUNTIFS({r("Y")},"Not Started")+COUNTIFS({r("Y")},"In Progress"))&"件（期限超過 "&COUNTIFS({r("S")},"<0")&"、本日・期限間近 "&COUNTIFS({r("S")},">=0",{r("S")},"<="&{NEAR})&"、停滞 "&({"+".join(al2(x) for x in STALL)})&"）。前回（"&TEXT($V$2,"m/d")&"）以降の完了 "&COUNTIFS({AH},"<1000000")&"件、新規 "&COUNTIFS({AH},">=1000000",{AH},"<2000000")&"件"'
-mrow(12,'参加者',PT,False,36)
-mrow(13,'全体状況','='+ST_,False,26)
-MI.merge_cells('A16:H16'); put(MI,'A16','■ 業務ごとの決定事項・次アクション',f(bold=True,size=11,color=NAVY),PL); MI.row_dimensions[16].height=26
-for (h,_),x in zip(MW,'ABCDEFGH'): head(MI,f'{x}17',h)
-MI.row_dimensions[17].height=24
+mrow(16,'参加者',PT,False,36)
+mrow(17,'全体状況','='+ST_,False,26)
+MI.merge_cells('F20:M20'); put(MI,'F20','■ 業務ごとの決定事項・次アクション',f(bold=True,size=11,color=NAVY),PL); MI.row_dimensions[20].height=26
+for (h,_),x in zip(MW,'FGHIJKLM'): head(MI,f'{x}21',h)
+MI.row_dimensions[21].height=24
 one_=lambda x:f'SUBSTITUTE(SUBSTITUTE({x}&"",CHAR(13),""),CHAR(10)," / ")'   # 改行があると貼り付けで崩れるため1行にする
-for i,v in ((10,f'=$C$8'),(11,'本日の会議の議事録です。'),(12,'="参加者："&$C$12'),(13,'="全体状況："&$C$13'),(14,f'="決定事項・共有事項："&{one_("$C$14")}'),(15,f'="相談・未決事項："&{one_("$C$15")}'),(16,'=""'),(17,'■ 業務ごとの決定事項・次アクション')):
-    put(MI,f'N{i}',v,f(bold=i in(10,17)),Alignment(vertical='center',indent=1))
+for i,v in ((14,f'=$H$12'),(15,'本日の会議の議事録です。'),(16,'="参加者："&$H$16'),(17,'="全体状況："&$H$17'),(18,f'="決定事項・共有事項："&{one_("$H$18")}'),(19,f'="相談・未決事項："&{one_("$H$19")}'),(20,'=""'),(21,'■ 業務ごとの決定事項・次アクション')):
+    put(MI,f'Z{i}',v,f(bold=i in(14,21)),Alignment(vertical='center',indent=1))
 KB=lambda ah:f'IF({ah}<1000000,"完了",IF({ah}<2000000,"新規","継続"))'
 for i in range(M0,M1+1):
     top=i==M0; new='TRUE' if top else f'$P{i}<>$P{i-1}'; k=i-M0+1
@@ -864,18 +868,18 @@ for i in range(M0,M1+1):
         MI[f'{a}{i}']=f'=IF($O{i}="","",'+(full if top else f'IF({new},{full},MID(${a}{i-1},${b}{i-1}+1,32767))')+')'
         MI[f'{b}{i}']=cut(f'${a}{i}',n)
     sk=f'OR($O{i}="",NOT({new}))'
-    for x,v,nf in (('A',KB(ix('AH')),None),('B',ix('A'),None),('D',f'{ix("C")}&""',None),('E',ix('R'),'mm/dd'),('F',now('O'),None),('H',f'IF(OR({ix("Y")}="Completed",{ix("O")}=""),"",{ix("O")})','mm/dd')):
+    for x,v,nf in (('F',KB(ix('AH')),None),('G',ix('A'),None),('I',f'{ix("C")}&""',None),('J',ix('R'),'mm/dd'),('K',now('O'),None),('M',f'IF(OR({ix("Y")}="Completed",{ix("O")}=""),"",{ix("O")})','mm/dd')):
         put(MI,f'{x}{i}',f'=IF({sk},"",{v})',f(),C,nf=nf)
-    for x,a,b in (('C','Q','R'),('G','S','T')): put(MI,f'{x}{i}',f'=SUBSTITUTE(LEFT(${a}{i},${b}{i}),CHAR(10),"")',f(bold=x=='C'),LW)
+    for x,a,b in (('H','Q','R'),('L','S','T')): put(MI,f'{x}{i}',f'=SUBSTITUTE(LEFT(${a}{i},${b}{i}),CHAR(10),"")',f(bold=x=='H'),LW)
     # 文章：1業務1行
     MI[f'U{i}']=f'=IF({k}>{NT},"",MATCH(SMALL({AH},{k}),{AH},0))'
     dt=lambda c:f'IF(ISNUMBER({ix(c,"U")}),TEXT({ix(c,"U")},"m/d"),"未定")'
-    put(MI,f'N{i}',f'=IF($U{i}="","","・【"&{KB(ix("AH","U"))}&"】"&{ix("A","U")}&" "&{one_(ix("D","U"))}&"{KL}"&{ix("C","U")}&"、期限 "&{dt("R")}&"{KC}"&{now("U")}&"{KR}"&IF({act("U")}="",""," → "&{one_(act("U"))}&IF(OR({ix("Y","U")}="Completed",{ix("O","U")}=""),"","（期日 "&TEXT({ix("O","U")},"m/d")&"）")))',f(),Alignment(vertical='center',indent=1))
+    put(MI,f'Z{i}',f'=IF($U{i}="","","・【"&{KB(ix("AH","U"))}&"】"&{ix("A","U")}&" "&{one_(ix("D","U"))}&"{KL}"&{ix("C","U")}&"、期限 "&{dt("R")}&"{KC}"&{now("U")}&"{KR}"&IF({act("U")}="",""," → "&{one_(act("U"))}&IF(OR({ix("Y","U")}="Completed",{ix("O","U")}=""),"","（期日 "&TEXT({ix("O","U")},"m/d")&"）")))',f(),Alignment(vertical='center',indent=1))
     MI.row_dimensions[i].height=32
-cf(MI,f'F{M0}:F{M1}',f'$F{M0}="期限超過"',(None,RED[1])); cf(MI,f'A{M0}:A{M1}',f'$A{M0}="完了"',(None,GRN[1])); cf(MI,f'A{M0}:A{M1}',f'$A{M0}="新規"',(None,'1D5FBF'))
-MI.conditional_formatting.add(f'A{M0}:H{M1}',FormulaRule(formula=[f'AND($O{M0}<>"",$P{M0}<>$P{M0+1})'],border=Border(bottom=th)))
+cf(MI,f'K{M0}:K{M1}',f'$K{M0}="期限超過"',(None,RED[1])); cf(MI,f'F{M0}:F{M1}',f'$F{M0}="完了"',(None,GRN[1])); cf(MI,f'F{M0}:F{M1}',f'$F{M0}="新規"',(None,'1D5FBF'))
+MI.conditional_formatting.add(f'F{M0}:M{M1}',FormulaRule(formula=[f'AND($O{M0}<>"",$P{M0}<>$P{M0+1})'],border=Border(bottom=th)))
 for x in 'OPQRSTUVWXY': MI.column_dimensions[x].hidden=True
-MI.freeze_panes='A4'; MI.sheet_properties.tabColor=RED[1]; MI.print_title_rows='17:17'; MI.print_area=f'A10:H{M1}'
+MI.freeze_panes='A4'; MI.sheet_properties.tabColor=RED[1]; MI.print_title_rows='21:21'; MI.print_area=f'F14:M{M1}'
 MI.page_setup.orientation='landscape'; MI.page_setup.paperSize=9; MI.page_setup.fitToWidth=1; MI.page_setup.fitToHeight=0; MI.sheet_properties.pageSetUpPr=PageSetupProperties(fitToPage=True)
 wb.move_sheet(MI,offset=2-wb.index(MI))
 # ---- 担当の偏り（縦=業務種別、横=担当者）
@@ -1020,7 +1024,7 @@ for w,c in zip([V,T,M,K,S,H],[RED[1],NAVY,'E08E2B',TEAL,'98A2B3','98A2B3']): w.s
 U=Protection(locked=False)
 for row in T[f'B{R0}:Q{R1}']:
     for c in row: c.protection=U
-for w,cs in ((V,['C2']),(K,['C2','D2','H2','I2']),(Y,['B2','D2','G2','H2']),(G,['B2','D2','F2']),(PA,['B2','D2','F2']),(CO,['B2']),(MI,['C2','F2','C5','C6',*[f'{x}{i}' for x in 'JL' for i in range(5,5+NM)]])):
+for w,cs in ((V,['C2']),(K,['C2','D2','H2','I2']),(Y,['B2','D2','G2','H2']),(G,['B2','D2','F2']),(PA,['B2','D2','F2']),(CO,['B2']),(MI,['H2','K2','H5','H6','H9',*[f'{x}{i}' for x in 'AC' for i in range(5,5+NM)]])):
     for a in cs: w[a].protection=U
 for row in S.iter_rows():
     for c in row:
