@@ -2336,10 +2336,6 @@
   "The Task Log holds up to {R1-R0+1} tasks"
  ],
  [
-  "完了した業務が増えたら、ファイルを複製して年度ごとに分ける",
-  "When completed tasks build up, copy the file and split it by year"
- ],
- [
   "毎日入力するのは「業務台帳」だけ。会議ビュー・グラフ・報告は自動で更新されます。",
   "The Task Log is the only sheet you fill in every day. The meeting view, charts and reports update automatically."
  ],
@@ -3396,7 +3392,7 @@
   "\"To \"&TEXT($X$2,\"mmm\")&\": \"&IF(ROUND($C$5-$A$5,0)=0,\"on budget\",TEXT(ABS($C$5-$A$5),\"#,##0\")&\" hours \"&IF($C$5>$A$5,\"over\",\"under\")&\" budget\")&\". \""
  ],
  [
-  "\"年度末は、確保\"&IF(ROUND($H$21-$G$21,0)=0,\"どおり\",\"より\"&TEXT(ABS($H$21-$G$21),\"#,##0\")&\"人時\"&IF($H$21>$G$21,\"多く\",\"少なく\"))&\"なる見込み。\"",
+  "\"年度末は、確保\"&IF(ROUND($H$21-$G$21,0)=0,\"どおりに\",\"より\"&TEXT(ABS($H$21-$G$21),\"#,##0\")&\"人時\"&IF($H$21>$G$21,\"多く\",\"少なく\"))&\"なる見込み。\"",
   "\"Year-end forecast: \"&IF(ROUND($H$21-$G$21,0)=0,\"on budget\",TEXT(ABS($H$21-$G$21),\"#,##0\")&\" hours \"&IF($H$21>$G$21,\"over\",\"under\")&\" budget\")&\".\""
  ],
  [
@@ -3802,5 +3798,21 @@
  [
   "['メンバーD'",
   "['Member D'"
+ ],
+ [
+  "900件を超えたら、次の年度替わりに、未完了の業務だけを新しいファイルへ移す（手順はGitHubの「運用手引き」）",
+  "Past 900 tasks, move only the open tasks to a new file at the next year change"
+ ],
+ [
+  "年度が替わったら",
+  "When a new year starts"
+ ],
+ [
+  "ファイルの写しを残し、「工数計画」「工数実績」の数字と会社の休日を入れ替える",
+  "Keep a copy of the file, then replace the hours in Budget and Timesheet, and the company holidays"
+ ],
+ [
+  "業務台帳は消さずに続けて使う。詳しい手順はGitHubの「運用手引き」",
+  "Keep using the same Task Log. Set the year start in Budget and clear the closing month in Hours."
  ]
 ]
