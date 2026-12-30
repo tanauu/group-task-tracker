@@ -853,7 +853,7 @@ for a,b in (('A','B'),('C','D')):
     MI.conditional_formatting.add(f'{b}5:{b}{4+NM}',FormulaRule(formula=[f'${b}5<>""'],border=BD))
     dv(MI,f'{a}5:{a}{4+NM}',('出席','☑＝出席、☐＝欠席。前回の内容が残るので、変わった人だけ直す'),type='list',formula1='"☑,☐"',error=PICK)
 LS_=4+NM; cutk=lambda x:f'MID({x},{len(KC)+1},2000)'
-PT=f'=IF($W${LS_}&$Y${LS_}="","なし",IF($W${LS_}="","",{cutk(f"$W${LS_}")})&IF($Y${LS_}="","",IF($W${LS_}="","","{KC}")&{cutk(f"$Y${LS_}")}&"{KL}依頼者{KR}"))&IF($X${LS_}="","","　欠席："&{cutk(f"$X${LS_}")})'
+PT=f'=IF($W${LS_}&$Y${LS_}="","なし",IF($W${LS_}="","",{cutk(f"$W${LS_}")})&IF($Y${LS_}="","",IF($W${LS_}="","","{KC}")&{cutk(f"$Y${LS_}")}))&IF($X${LS_}="","","　欠席："&{cutk(f"$X${LS_}")})'
 mrow(5,'件名の会議名','グループ業務 会議',True,24)
 FD=[('決定事項・共有事項',6,18,50,3),('相談・未決事項',9,19,50,2)]
 for t,a,b,h,n in FD: mrow(a,t,None,True,24,n); mrow(b,t,f'=IF($H${a}="","なし",$H${a})',False,h)

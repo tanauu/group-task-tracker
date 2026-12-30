@@ -2928,10 +2928,6 @@
   "☑ = attended, ☐ = absent. Last choices stay, so change only who differs."
  ],
  [
-  "{KL}依頼者{KR}",
-  "{KL}requester{KR}"
- ],
- [
   "　欠席：",
   "   Absent: "
  ],

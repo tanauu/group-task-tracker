@@ -272,7 +272,7 @@ prev = BASE - TD(1)
 o = minutes(s["議事"], "未完了すべて", prev); check("A24a", "議事録の表（区分・並び・全文）", o[0], o[3]); check("A24b", "議事録の文章（1業務1行、改行なし）", o[1], o[3]); check("A24c", "議事録の全体状況", o[2], o[3])
 w, s2 = fill(JA); z = s2["議事"]; z["H2"] = "要対応だけ"; z["K2"] = BASE - TD(20); z["H5"] = "週次 定例"; z["H6"] = "一行目\n二行目"; z["A6"] = "☐"; z["C5"] = z["C7"] = "☑"; s2["設定"]["A7"] = "メンバーC"; z = sheets(calc(w, "mi"))["議事"]
 o = minutes(z, "要対応だけ", BASE - TD(20)); check("A25a", "議事録（要対応だけ、前回の会議日を指定）", all(o[:3]), o); check("A25b", "書いた内容が本文と文章に入る", z["H18"].value == "一行目\n二行目" and z["Z18"].value == "決定事項・共有事項：一行目 / 二行目" and z["H19"].value == "なし", (z["H18"].value, z["Z18"].value))
-ex = "メンバーA、メンバーC、メンバーD、依頼者A（依頼者）　欠席：メンバーB"; check("A25d", "参加者（欠席、依頼者、両方に名前がある人は1回だけ）", z["H16"].value == ex and z["Z16"].value == "参加者：" + ex, z["H16"].value)
+ex = "メンバーA、メンバーC、メンバーD、依頼者A　欠席：メンバーB"; check("A25d", "参加者（欠席、依頼者、両方に名前がある人は1回だけ）", z["H16"].value == ex and z["Z16"].value == "参加者：" + ex, z["H16"].value)
 rg = [re.search(r'![A-Z]+\d+:[A-Z]+"&', sheets(w)["議事"][c].value) is not None for c in ("F3", "I3")]; check("A25e", "2つのボタンが、本文の表と文章の範囲を指す", rg == [True, True] and "!F14:M" in sheets(w)["議事"]["F3"].value and "!Z14:Z" in sheets(w)["議事"]["I3"].value, rg)
 check("A25c", "件名（会議名の変更、年・日付・曜日）", z["H12"].value == z["Z14"].value == "【議事録】週次 定例 2026/12/29（火）" and s["議事"]["H12"].value.startswith("【議事録】グループ業務 会議 20"), z["H12"].value)
 
