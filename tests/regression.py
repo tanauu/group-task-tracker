@@ -88,6 +88,7 @@ def fill(path, data=rows):
     for i, x in enumerate(data):
         for k in "BCDEFGHIJKLMNOPQR": t[f"{k}{5+i}"] = x.get(k)
         t[f"T{5+i}"] = x.get("real")
+        if "link" in x: t[f"U{5+i}"] = x["link"]   # v2.1.3以前のU列は自動計算なので、指定があるときだけ書く
     for i, h in enumerate(HOL): c[f"N{5+i}"] = h
     for m, v in CAP.items(): c[f"D{6+MEM.index(m)}"] = v
     return w, s
@@ -101,7 +102,7 @@ w, s = fill(JA); s["会議"]["C2"] = "全員"
 s["種別"]["B2"], s["種別"]["D2"] = D(2026, 4, 1), D(2027, 3, 1)
 W = calc(w, "main"); s = sheets(W); t = s["台帳"]
 g = lambda c, i: t[f"{c}{5+i}"].value
-for no, nm, col, key in (("A1", "ステータスの自動判定（完了日→Completed）", "AB", "st"), ("A2", "有効期限（調整後→当初）", "U", "due"), ("A3", "残日数", "V", "left"), ("A4", "アラートと優先順", "W", "T"), ("A5", "OTDの○×", "X", "U"), ("A6", "FCAの○×", "Y", "V"), ("A7", "FTRの○×", "Z", "W")):
+for no, nm, col, key in (("A1", "ステータスの自動判定（完了日→Completed）", "AC", "st"), ("A2", "有効期限（調整後→当初）", "V", "due"), ("A3", "残日数", "W", "left"), ("A4", "アラートと優先順", "X", "T"), ("A5", "OTDの○×", "Y", "U"), ("A6", "FCAの○×", "Z", "V"), ("A7", "FTRの○×", "AA", "W")):
     bad = [x["no"] for i, x in enumerate(rows) if not same(day(g(col, i)), x[key])]; check(no, nm, not bad, bad[:5])
 print("   出たアラート:", sorted({x["T"] for x in rows if x["T"]}))
 
@@ -110,7 +111,7 @@ base = dict(B="依頼者A", C="メンバーA", D="x", E="その他", H=D(2026, 1
 bads = [("業務内容未入力", dict(D=None)), ("担当者未入力", dict(C=None)), ("期日未入力", dict(I=None)), ("依頼日未入力", dict(H=None)), ("完了日未入力", dict(K="Completed")), ("完了日が未来", dict(L=D(2027, 1, 20))),
         ("初回確認未入力", dict(L=D(2026, 12, 20))), ("原因未入力", dict(L=D(2026, 12, 20), M="差戻し")), ("原因未入力", dict(Q=CAU[1])), ("原因の重複", dict(P=CAU[1], Q=CAU[1])), ("原因の重複", dict(P=CAU[1], R=CAU[1])), ("原因の重複", dict(P=CAU[0], Q=CAU[1], R=CAU[1])), ("", dict(P=CAU[0], Q=CAU[1], R=CAU[2])), ("", dict(P=CAU[1], Q=CAU[1], K="Cancelled")), ("一覧にない値", dict(C="不明な人")), ("一覧にない値", dict(E="不明な種別")), ("一覧にない値", dict(F="最高")), ("一覧にない値", dict(real="XL")), ("", dict(K="Cancelled")), ("期限超過", dict(I=D(2026, 12, 28))), ("本日期限", dict(I=BASE)), ("期限間近", dict(I=D(2027, 1, 1))), ("次アクション遅れ", dict(O=D(2026, 12, 28))), ("着手遅れ", dict(K=None, I=D(2027, 1, 5))), ("次アクション未設定", dict(N=None)), ("", {})]
 w, s2 = fill(JA, [dict(base, **b) for _, b in bads]); s2["原因"]["B2"] = "全期間"; B = sheets(calc(w, "bad"))
-got = [B["台帳"][f"W{5+i}"].value or "" for i in range(len(bads))]; CB = B["原因"]; check("A32a", "同じ原因を重ねて選んでも1回と数える", {CB[f"B{r}"].value: CB[f"C{r}"].value for r in range(9, 12)} == {CAU[1]: 5, CAU[0]: 2, CAU[2]: 1} and CB["C8"].value == 8, [(CB[f"B{r}"].value, CB[f"C{r}"].value) for r in range(8, 16)])
+got = [B["台帳"][f"X{5+i}"].value or "" for i in range(len(bads))]; CB = B["原因"]; check("A32a", "同じ原因を重ねて選んでも1回と数える", {CB[f"B{r}"].value: CB[f"C{r}"].value for r in range(9, 12)} == {CAU[1]: 5, CAU[0]: 2, CAU[2]: 1} and CB["C8"].value == 8, [(CB[f"B{r}"].value, CB[f"C{r}"].value) for r in range(8, 16)])
 check("A8", "アラート全16種類を1件ずつ", got == [a for a, _ in bads], [(a, b) for (a, _), b in zip(bads, got) if a != b])
 
 
@@ -296,7 +297,7 @@ a = [(z["KPI"][f"L{r}"].value, z["KPI"][f"M{r}"].value) for r in range(6, 21)]; 
 check("A29a", "原因15個：月次KPI", a == [(c, sum(c in CS(x) for x in k)) for c in P15] and z["KPI"]["M21"].value == 0, a[-3:])
 pz = [x for x in bl if x["P"]]; e = sorted([(-sum(c in CS(x) for x in pz), i) for i, c in enumerate(P15[:-1])]); a = [(z["原因"][f"B{r}"].value, z["原因"][f"C{r}"].value) for r in range(9, 24)]; h = z["原因"]; lump = h["Z3"].value == 15 and [h[f"AE{r}"].value for r in range(9, 24)] == [h[f"B{r}"].value for r in range(9, 24)] and sum(h[f"AA{r}"].value + h[f"AB{r}"].value for r in range(9, 24)) == sum(len(CS(x)) for x in pz)
 check("A29b", "原因15個：原因分析の表とグラフに全部出る", lump and a == [(P15[i], -n) for n, i in e] + [("その他", sum(len(CS(x)) for x in pz) + sum(n for n, _ in e))], (a, e))
-bad = [x["no"] for i, x in enumerate(big) if (z["台帳"][f"W{5+i}"].value or "") == "一覧にない値"]; ck = [z["設定"][f"K{r}"].value for r in (31, 32)]; check("A29c", "上限まで入れても「一覧にない値」や要確認にならない", not bad and ck == ["OK", "OK"], (bad[:3], ck))
+bad = [x["no"] for i, x in enumerate(big) if (z["台帳"][f"X{5+i}"].value or "") == "一覧にない値"]; ck = [z["設定"][f"K{r}"].value for r in (31, 32)]; check("A29c", "上限まで入れても「一覧にない値」や要確認にならない", not bad and ck == ["OK", "OK"], (bad[:3], ck))
 
 # グラフの範囲（件数に合わせて伸び縮み）
 names = {k: {n: d_.attr_text for n, d_ in z_.defined_names.items() if n.startswith("CH_")} for k, z_ in sheets(openpyxl.load_workbook(JA)).items()}
@@ -352,6 +353,20 @@ w, s2 = fill(JA, rows[:20]);
 for k in "BCDEFGHIJKLMNOPQR": s2["台帳"][f"{k}9"] = None
 v = sheets(calc(w, "nx"))["台帳"]["A2"].value; check("A23", "＋新規登録が最初の空行を指す", "T-0005" in str(v), v)
 
+# 関連資料リンク（U列）
+val_ = lambda q: {(k, c.coordinate): c.value for k, z in q.items() if k != "台帳" for r in z.iter_rows() for c in r if c.value not in (None, "")}
+base_ = sheets(calc(fill(JA, rows)[0], "ln0")); lk = [dict(x, link=f"https://example.com/doc/{i}") for i, x in enumerate(rows)]; full = sheets(calc(fill(JA, lk)[0], "ln1"))
+auto = lambda q: [[q["台帳"].cell(r, c).value for c in range(22, 58)] for r in range(5, 5 + len(rows) + 3)]
+a, b = val_(base_), val_(full); bad = [k for k in a.keys() | b.keys() if not same(a.get(k), b.get(k))]; check("A34a", "関連資料リンクの有無で、アラート・集計・ほかのシートが変わらない", not bad and auto(base_) == auto(full), bad[:5])
+w, s2 = fill(JA, rows[:20])
+for k in "BCDEFGHIJKLMNOPQRST": s2["台帳"][f"{k}9"] = None
+s2["台帳"]["U9"] = "https://example.com/only"; v = sheets(calc(w, "ln2"))["台帳"]; check("A34b", "リンクだけの行を空行とみなさない（＋新規登録は次の空行へ）", "T-0021" in str(v["A2"].value) and v["AC9"].value == "Not Started", (v["A2"].value, v["AC9"].value))
+# 登録済みの版のB〜T列を、値だけ新しい空欄版へ移す
+w, s2 = fill(os.path.join(ROOT, "templates", os.path.basename(JA)), [dict(x, real="L" if i % 7 == 0 else None) for i, x in enumerate(rows)]); old = val_(sheets(calc(w, "mv0"))); w, s3 = fill(JA, [])
+for r in range(5, 5 + len(rows)):
+    for c in "BCDEFGHIJKLMNOPQRST": s3["台帳"][f"{c}{r}"] = s2["台帳"][f"{c}{r}"].value
+new = val_(sheets(calc(w, "mv1"))); bad = [k for k in old.keys() | new.keys() if k[0] != "使い方" and not same(old.get(k), new.get(k))]; check("A35", "登録済みの版からB〜T列を値だけ移すと、ほかのシートの結果が同じ", not bad, [(k, old.get(k), new.get(k)) for k in bad[:4]])
+
 print("== B ファイル ==")
 wbs = {p: openpyxl.load_workbook(p) for p in (JA, JAS, EN, ENS)}; val = {p: calc(openpyxl.load_workbook(p), f"v{i}") for i, p in enumerate(wbs)}
 err = [(os.path.basename(p), z.title, c.coordinate) for p, w in val.items() for z in w for r in z.iter_rows() for c in r if isinstance(c.value, str) and c.value.startswith("#") and c.value != "#"]; check("B1", "数式エラーが0件（4ファイル）", not err, err[:5])
@@ -365,8 +380,8 @@ bad = []
 for p, w in wbs.items():
     s = sheets(w); L = s["台帳"]
     if not all(z.protection.sheet for z in w): bad.append("保護なし")
-    if any(L[f"{c}{r}"].protection.locked for c in "BCDEFGHIJKLMNOPQRST" for r in (5, 500, 1004)): bad.append("入力欄がロック")
-    if not all(L[f"{c}{r}"].protection.locked for c in ["A", *"UVWXYZ", "AB", "AL", "BD"] for r in (5, 1004)): bad.append("計算欄が編集可")
+    if any(L[f"{c}{r}"].protection.locked for c in "BCDEFGHIJKLMNOPQRSTU" for r in (5, 500, 1004)): bad.append("入力欄がロック")
+    if not all(L[f"{c}{r}"].protection.locked for c in ["A", *"VWXYZ", "AA", "AC", "AM", "BE"] for r in (5, 1004)): bad.append("計算欄が編集可")
     un = {k: [c for c in v if s[k][c].protection.locked] for k, v in {"会議": ["C2"], "議事": ["H2", "K2", "H5", "H6", "H9", "A5", "C5", "A34"], "ガント": ["C2", "E2", "O2"], "種別": ["B2", "D2"], "偏り": ["B2"], "KPI": ["C2", "H2"], "推移": ["B2", "D2", "F2"], "原因": ["B2", "D2", "F2", "J2"], "月報": ["K1", "B68"], "予実": ["B2"], "工数": ["A6", "B305", "O305"], "計画": ["B2", "G2", "O2", "C6", "A10", "B39", "N39", "P39"], "設定": ["A5", "C6", "D6", "E6", "G5", "K8", "K27", "N5"]}.items()}
     bad += [(k, v) for k, v in un.items() if v]
 check("B5", "入力欄だけ編集でき、計算欄は保護されている", not bad, bad[:4])
@@ -381,12 +396,23 @@ check("B6", "リンク先のシートが存在する", not bad, bad[:4])
 bad = []
 for p in (JA, JAS, EN, ENS):
     s0, s1 = sheets(openpyxl.load_workbook(os.path.join(ROOT, "templates", os.path.basename(p)))), sheets(wbs[p])
-    bad += [(os.path.basename(p), c.coordinate) for c in s0["台帳"][4][:15] if c.value != s1["台帳"][c.coordinate].value] + [(os.path.basename(p), f"J{r}") for r in range(5, 28) if s0["設定"][f"J{r}"].value != s1["設定"][f"J{r}"].value]
+    bad += [(os.path.basename(p), c.coordinate) for c in s0["台帳"][4][:20] if c.value != s1["台帳"][c.coordinate].value] + [(os.path.basename(p), f"J{r}") for r in range(5, 28) if s0["設定"][f"J{r}"].value != s1["設定"][f"J{r}"].value]
 s1 = sheets(wbs[JAS])
-check("B7", "台帳のA〜O列と設定の入力位置が登録済みの版と同じ（移し替え用）", not bad, bad[:5])
+check("B7", "台帳のA〜T列と設定の入力位置が登録済みの版と同じ（移し替え用）", not bad, bad[:5])
 n = {k: len(z._charts) for k, z in sheets(openpyxl.load_workbook(JA)).items() if z._charts}; check("B8", "グラフの数", n == {"担当者": 1, "種別": 2, "KPI": 4, "推移": 3, "原因": 1, "月報": 2, "予実": 3, "比較": 2}, n)
 dv = [d_ for d_ in s1["台帳"].data_validations.dataValidation]; cols = {re.match("[A-Z]+", str(d_.sqref))[0] for d_ in dv}; check("B9", "台帳の選択肢・日付の入力制限（B,C,E,F,G,H,I,J,K,L,M,O,P,Q,R,T）", set("BCEFGHIJKLMOPQRT") <= cols, cols)
 m = sheets(val[JA]); check("B10", "空欄版にサンプルが残っていない", all(m["台帳"][f"{c}{r}"].value is None for c in "BCDEHI" for r in range(5, 30)))
+bad = []
+for p, w in wbs.items():
+    L = sheets(w)["台帳"]; h = "関連資料リンク\n（任意）" if p in (JA, JAS) else "Related Documents\n(Optional)"; st = {x.name: x for x in w._named_styles}
+    if L["U4"].value != h or L["T4"].value is None or L.column_dimensions["U"].hidden or L.auto_filter.ref != "A4:AC1004": bad.append((os.path.basename(p), "見出し・位置・フィルター"))
+    if any(L[f"U{r}"].fill.fgColor.rgb[-6:] != "FFFFFF" or L[f"U{r}"].protection.locked for r in (5, 500, 1004)): bad.append((os.path.basename(p), "白・編集可"))
+    if L.protection.insertHyperlinks or any(st[n].protection.locked for n in ("Hyperlink", "Followed Hyperlink")): bad.append((os.path.basename(p), "保護中のリンク"))
+    if any(d_.type not in (None, "none") for d_ in L.data_validations.dataValidation if str(d_.sqref).startswith("U")): bad.append((os.path.basename(p), "入力制限"))
+    if [c for c in ("AB", *[openpyxl.utils.get_column_letter(k) for k in range(30, 58)]) if not L.column_dimensions[c].hidden] or any(L.column_dimensions[c].hidden for c in ("V", "W", "X", "Y", "Z", "AA", "AC")): bad.append((os.path.basename(p), "非表示列"))
+    n = [L[f"U{r}"].hyperlink.target for r in range(5, 1005) if L[f"U{r}"].hyperlink]
+    if len(n) != (2 if p in (JAS, ENS) else 0) or any(not u.startswith("https://example.com/") for u in n): bad.append((os.path.basename(p), "サンプルのリンク"))
+check("B13", "関連資料リンク（U列の位置・見出し・白・編集可・リンクの許可・非表示列）", not bad, bad[:5])
 od = "会議 台帳 議事 ガント 担当者 月報 KPI 推移 原因 種別 偏り 予実 比較 工数 計画 設定 使い方".split(); bad = [os.path.basename(p) for p, w in wbs.items() if [next(k for k, v in NAMES.items() if n in v) for n in w.sheetnames] != od or len(set(z.sheet_properties.tabColor.rgb for z in w)) != 4 or w.active.title != w.sheetnames[0]]; check("B12", "シートの並びと、タブの色4種類", not bad, bad)
 ex = [str(sheets(wbs[JAS])["会議"]["C2"].value), sheets(wbs[JAS])["設定"]["K25"].value, sheets(wbs[JA])["設定"]["K7"].value]; check("B11", "初期値（全員、基準日=TODAY()、KPI24か月）", ex == ["全員", "=TODAY()", 24], ex)
 shutil.rmtree(TMP, ignore_errors=True)

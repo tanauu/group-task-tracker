@@ -3484,8 +3484,8 @@
   "('Actual size','Choose only if the task turned out bigger or smaller than its size. Empty = as estimated')"
  ],
  [
-  "\"対象の業務：\"&COUNTIFS({r(\"AL\")},\">0\",{pq})&\"件\"",
-  "\"Tasks: \"&COUNTIFS({r(\"AL\")},\">0\",{pq})"
+  "\"対象の業務：\"&COUNTIFS({r(\"AM\")},\">0\",{pq})&\"件\"",
+  "\"Tasks: \"&COUNTIFS({r(\"AM\")},\">0\",{pq})"
  ],
  [
   "例：10月に確保",
@@ -3756,20 +3756,20 @@
   "Copy them from your time system. One person can do it for everyone. Skip if you do not track hours."
  ],
  [
-  "業務台帳のB{R0}〜T{R0+len(SM)-1}を選び、Deleteキーで消す",
-  "In the Task Log, select B{R0}:T{R0+len(SM)-1} and press Delete"
+  "業務台帳のB{R0}〜U{R0+len(SM)-1}を選び、Deleteキーで消す",
+  "In the Task Log, select B{R0}:U{R0+len(SM)-1} and press Delete"
  ],
  [
   "「工数計画」にプロジェクト名・コード・確保工数を、「工数実績」に担当者とプロジェクトコードを入れる",
   "Enter project names, codes and hours in Budget, and assignees and project codes in Timesheet"
  ],
  [
-  "業務台帳のB〜T列と、「設定」・工数の2シートの黄色のセルを、同じ位置に値だけ貼り付ける",
-  "Paste values only into the same cells: Task Log columns B:T and the yellow cells in Settings, Timesheet and Budget"
+  "業務台帳のB〜U列と、「設定」・工数の2シートの黄色のセルを、同じ位置に値だけ貼り付ける",
+  "Paste values only into the same cells: Task Log columns B:U and the yellow cells in Settings, Timesheet and Budget"
  ],
  [
-  "業務台帳のB〜T列と、ほかのシートの黄色のセルに入力する",
-  "Type in Task Log columns B:T or the yellow cells on other sheets"
+  "業務台帳のB〜U列と、ほかのシートの黄色のセルに入力する",
+  "Type in Task Log columns B:U or the yellow cells on other sheets"
  ],
  [
   "['メンバーA'",
@@ -3810,5 +3810,37 @@
  [
   "hrow('タブの色','青＝毎日使う、緑＝月次の管理、オレンジ＝工数の管理、灰色＝準備と説明','メンバーは青のシートだけ使えばよい')",
   "hrow('Sheet tabs','Blue = daily, green = monthly review, orange = hours, gray = setup and help','Team members only need the blue sheets')"
+ ],
+ [
+  "関連資料リンク\\n（任意）",
+  "Related Documents\\n(Optional)"
+ ],
+ [
+  "('関連資料リンク','SharePointやTeamsなどのファイルかフォルダーのURL。F2を押してから貼り付けてEnterを押すと、青いリンクになる')",
+  "('Related Documents','URL of a file or folder in SharePoint, Teams, etc. Press F2, paste, then press Enter to turn it into a link')"
+ ],
+ [
+  "資料を残したいとき",
+  "To keep related files"
+ ],
+ [
+  "関連資料リンク（U列）に、ファイルかフォルダーのURLを入れる",
+  "Put the URL of the file or folder in Related Documents (column U)"
+ ],
+ [
+  "F2を押してから貼り付け、Enterを押すと青いリンクになる。空欄でもよい",
+  "Press F2, paste, then press Enter to turn it into a link. It can stay empty."
+ ],
+ [
+  "移し替えた後のリンク",
+  "Links after moving"
+ ],
+ [
+  "関連資料リンクは、値だけ貼り付けると文字に戻る。使うときにF2→Enterを押すと、リンクに戻る",
+  "Pasting values only turns links into plain text. Press F2 then Enter to make a link again"
+ ],
+ [
+  "表示名ではなくURLをそのまま入れておく（表示名にすると、移し替えでURLが消える）",
+  "Enter the URL itself, not a display name. With a display name, the URL is lost when you move the data."
  ]
 ]

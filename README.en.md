@@ -97,8 +97,9 @@ The done date is the day the requester approved the work. Cancelled tasks are no
 ## Moving to a new version
 
 1. Open the blank file of the new version
-2. Copy columns B to T of the old Task Log and paste them into the same place, **values only**
-   - v2.0.0 has no column T (Actual size), so B to S is enough
+2. Copy columns B to U of the old Task Log and paste them into the same place, **values only**
+   - **From v2.1.3 or earlier: copy B to T only.** Column U was a calculated column, so do not paste it (v2.0.0: B to S)
+   - Links in column U (Related Documents) become plain text when you paste values. Press F2 then Enter to make a link again
    - From v1: paste columns B to P into the same place, and **Memo (column Q) into column S** (v2.0.0 added Cause 2 and Cause 3)
 3. Do the same for the yellow cells in Settings, Timesheet and Budget, **except the As-of date**
 
@@ -107,6 +108,7 @@ See [CHANGELOG.md](CHANGELOG.md) (in Japanese) for changes. Do not use v1.0.0 to
 ## Good to know
 
 - Limits: 1,000 tasks, 20 categories, 15 causes (up to 3 per task), and 50 open tasks in the Gantt Chart
+- Column U of the Task Log, Related Documents, holds an optional URL of a file or folder in SharePoint, Teams, etc. Press F2, paste, then press Enter to make it a link
 - Sheets are protected to keep the formulas safe. There is no password (Review > Unprotect Sheet)
 - When several people have the file open, changing a filter such as the assignee changes it for everyone
 - Attendance and notes in Minutes stay until you change them. The task list changes every day, so send the minutes the same day
@@ -124,7 +126,7 @@ Do not edit the Excel files directly. Rebuild them from the script.
 ```
 pip install -r requirements.txt
 python build.py            # writes to dist/
-python tests/regression.py # tests dist/ (74 checks, needs LibreOffice)
+python tests/regression.py # tests dist/ (78 checks, needs LibreOffice)
 python build.py --release  # updates templates/
 ```
 
